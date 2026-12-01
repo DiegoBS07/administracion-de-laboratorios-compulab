@@ -1,4 +1,4 @@
-// Carga los datos de demostración en una base vacía (APP_DATOS_DEMO=true). Usa el mismo
+// Carga los datos de demostración en una base vacía. Usa el mismo
 // crearDatosDeDemostracion que el modo en memoria: hay una sola fuente de datos de ejemplo.
 import { type Kysely, sql } from "kysely";
 import type { BaseDeDatos } from "../compartido/infraestructura/postgres/esquema.js";

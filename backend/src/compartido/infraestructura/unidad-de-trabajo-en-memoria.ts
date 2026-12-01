@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 /**
  * Transacción en memoria: junta lo que se confirma y lo que se libera al terminar.
- * Imita el contrato de UnidadDeTrabajo (docs/08-componentes.md, 8.3): todo o nada, y los
+ * Imita el contrato de UnidadDeTrabajo: todo o nada, y los
  * bloqueos tomados dentro se liberan al terminar.
  */
 export class Transaccion {
@@ -59,7 +59,7 @@ export class UnidadDeTrabajoEnMemoria {
   }
 }
 
-/** Cerrojos por clave: quien llega segundo espera a que el primero libere (como SELECT … FOR UPDATE). */
+/** Cerrojos por clave: quien llega segundo espera a que el primero libere. */
 export class Cerrojos {
   readonly #colas = new Map<string, Promise<void>>();
 

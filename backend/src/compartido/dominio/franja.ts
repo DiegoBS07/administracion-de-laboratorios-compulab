@@ -6,7 +6,7 @@ import { Instante } from "./instante.js";
 /**
  * Intervalo de tiempo [inicio, fin): incluye el inicio y excluye el fin. Inmutable.
  * Invariante: el inicio es anterior al fin (duración mayor que cero).
- * Es la base de turnos (RN-05, RN-06, RN-09) y reservas (RN-15, RN-16).
+ * Es la base de turnos y reservas.
  */
 export class Franja {
   readonly #inicio: Instante;
@@ -31,7 +31,7 @@ export class Franja {
 
   /**
    * Une las franjas que se traslapan o que son contiguas (una termina cuando empieza otra)
-   * y devuelve el resultado ordenado. Lo usa la cobertura de un laboratorio (8.4).
+   * y devuelve el resultado ordenado. Lo usa la cobertura de un laboratorio.
    */
   static fusionar(franjas: readonly Franja[]): Franja[] {
     const ordenadas = [...franjas].sort((a, b) => a.#inicio.comparar(b.#inicio));
@@ -62,7 +62,7 @@ export class Franja {
 
   /**
    * Dos franjas se traslapan si comparten algún instante con duración mayor que cero:
-   * un turno que termina a las 10:00 no traslapa con uno que empieza a las 10:00 (RN-06).
+   * un turno que termina a las 10:00 no traslapa con uno que empieza a las 10:00.
    */
   seTraslapaCon(otra: Franja): boolean {
     return this.#inicio.esAnteriorA(otra.#fin) && otra.#inicio.esAnteriorA(this.#fin);
@@ -76,7 +76,7 @@ export class Franja {
     return !otra.#inicio.esAnteriorA(this.#inicio) && !otra.#fin.esPosteriorA(this.#fin);
   }
 
-  /** Verdadero si la franja completa queda cubierta por las otras, aunque sean varias contiguas (RN-15). */
+  /** Verdadero si la franja completa queda cubierta por las otras, aunque sean varias contiguas. */
   estaCubiertaPor(franjas: readonly Franja[]): boolean {
     return Franja.fusionar(franjas).some((f) => f.contieneFranja(this));
   }

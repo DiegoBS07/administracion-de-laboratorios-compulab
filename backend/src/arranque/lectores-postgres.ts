@@ -1,6 +1,6 @@
 // Lectores PostgreSQL de los datos que en el diseño pertenecen a módulos fuera del núcleo
 // (asistentes, asistencia, calendario académico). Hacen las veces de esos módulos detrás de los
-// puertos de horarios y liquidación, igual que sus equivalentes en memoria de puentes.ts.
+// puertos de horarios y liquidación.
 import { Fecha, type Reloj } from "../compartido/dominio/index.js";
 import { horaDe, instanteDe, type UnidadDeTrabajoPostgres } from "../compartido/infraestructura/postgres/conexion.js";
 import type * as horarios from "../modulos/horarios/index.js";
@@ -26,7 +26,7 @@ export class CatalogoDeLaboratoriosPostgres implements horarios.CatalogoDeLabora
 
 type AsistenteCompleto = horarios.AsistenteDelLaboratorio & liquidacion.DatosDeUnAsistente;
 
-/** Asistentes con su tope vigente hoy (RF-07), disponibilidad y laboratorios. */
+/** Asistentes con su tope vigente hoy, disponibilidad y laboratorios. */
 export class AsistentesPostgres implements horarios.ConsultaAsistentes, horarios.AsistentesDelLaboratorio {
   readonly #unidad: UnidadDeTrabajoPostgres;
   readonly #reloj: Reloj;
@@ -91,7 +91,7 @@ export class AsistentesPostgres implements horarios.ConsultaAsistentes, horarios
   }
 }
 
-/** El semestre que contiene la fecha de hoy, o null si hoy no hay semestre (ext 3b de CU-06). */
+/** En los datos de prueba el semestre que contiene la fecha de hoy, o null si hoy no hay semestre. */
 export class CalendarioPostgres implements horarios.CalendarioAcademico {
   readonly #unidad: UnidadDeTrabajoPostgres;
   readonly #reloj: Reloj;

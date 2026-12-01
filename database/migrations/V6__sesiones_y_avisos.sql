@@ -8,7 +8,7 @@ CREATE TABLE sesiones (
 );
 CREATE INDEX sesiones_por_vencimiento ON sesiones (vence_en);
 
--- Avisos en la app (puerto Notificador, 8.3): se registran en la transacción del caso de uso.
+-- Avisos en la app: se registran en la transacción del caso de uso.
 CREATE TABLE avisos (
   id             bigserial PRIMARY KEY,
   destinatario   text NOT NULL,

@@ -3,7 +3,6 @@ import { Fecha } from "./fecha.js";
 import { Hora } from "./hora.js";
 
 const MINUTOS_DEL_DIA = 1440;
-/** Costa Rica está en UTC−6 todo el año (no tiene horario de verano). */
 const DESFASE_COSTA_RICA_MIN = -360;
 const DESFASE_TEXTO = "-06:00";
 const PATRON_ISO = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
@@ -11,7 +10,7 @@ const PATRON_ISO = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)
 /**
  * Un momento en la hora oficial de Costa Rica, con precisión de minutos. Inmutable.
  * Invariante: corresponde a una fecha y hora válidas a partir del 1 de enero de 1970.
- * En la API viaja como ISO-8601 con desfase, por ejemplo "2026-11-24T18:00:00-06:00" (7.8).
+ * En la API viaja como ISO-8601 con desfase, por ejemplo "2026-11-24T18:00:00-06:00".
  */
 export class Instante {
   /** Minutos desde 1970-01-01 00:00 en hora de Costa Rica. */

@@ -1,7 +1,7 @@
 import { DatoInvalido } from "./errores.js";
 
 /**
- * Monto en colones costarricenses, guardado en céntimos enteros (RN-27). Inmutable.
+ * Monto en colones costarricenses, guardado en céntimos enteros. Inmutable.
  * Invariante: entero no negativo y seguro (sin decimales de punto flotante, que pierden céntimos).
  */
 export class Dinero {
@@ -26,7 +26,7 @@ export class Dinero {
 
   /**
    * Convierte una cantidad fraccionaria de céntimos (numerador / denominador) en Dinero,
-   * redondeando al céntimo y mitad hacia arriba (RN-27, SUP-25). Usa solo aritmética entera,
+   * redondeando al céntimo y mitad hacia arriba. Usa solo aritmética entera,
    * así que el resultado es exacto: por ejemplo, tarifa × minutos × (100 + recargo) / (60 × 100).
    */
   static desdeFraccionDeCentimos(numerador: number, denominador: number): Dinero {

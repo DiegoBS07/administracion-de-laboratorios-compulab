@@ -1,4 +1,4 @@
-// Puentes entre módulos y adaptadores de demostración (docs/07-arquitectura.md, 7.4 regla 4).
+// Puentes entre módulos y adaptadores de demostración.
 // Los módulos no se importan entre sí: aquí se conecta el puerto requerido de uno con la interfaz
 // provista de otro, traduciendo sus errores. También están los adaptadores que hacen las veces de
 // los módulos fuera del núcleo (asistentes, asistencia, calendario, tarifas).
@@ -10,7 +10,7 @@ import type * as liquidacion from "../modulos/liquidacion/index.js";
 import * as reservas from "../modulos/reservas/index.js";
 import type { AsistenteDeDemostracion, Marcas } from "./datos-de-demostracion.js";
 
-/** reservas.CoberturaDeLaboratorio ← horarios.ConsultarCobertura (8.5: el puente traduce el error). */
+
 export class CoberturaParaReservas implements reservas.CoberturaDeLaboratorio {
   readonly #cobertura: horarios.ConsultarCobertura;
 
@@ -28,7 +28,6 @@ export class CoberturaParaReservas implements reservas.CoberturaDeLaboratorio {
   }
 }
 
-/** horarios.Autorizacion ← roles de identidad (8.3). Registra los intentos denegados (QA-7). */
 export class AutorizacionPorRoles implements horarios.Autorizacion {
   readonly #roles: ConsultarRoles;
   readonly #bitacora: FastifyBaseLogger | null;
@@ -66,7 +65,6 @@ export class MarcasEnMemoria implements LectorDeMarcas {
   }
 }
 
-/** liquidacion.HorasTrabajadas ← horarios.TurnosProgramados + las marcas de cada turno. */
 export class HorasTrabajadasDesdeHorarios implements liquidacion.HorasTrabajadas {
   readonly #turnos: horarios.ConsultarTurnosProgramados;
   readonly #marcas: LectorDeMarcas;
@@ -172,7 +170,6 @@ export class CalendarioFijo implements horarios.CalendarioAcademico {
   }
 }
 
-/** liquidacion.TablaTarifas con las vigencias de demostración (8.6: "tarifas fijas"). */
 export class TablaTarifasFija implements liquidacion.TablaTarifas {
   readonly #vigencias: readonly liquidacion.VigenciaDeTarifas[];
 

@@ -1,5 +1,4 @@
-// Datos de demostración del núcleo ejecutable (docs/03-alcance.md, 3.3: sin base de datos ni
-// Directorio real). Se generan alrededor de la fecha de arranque para que siempre haya un mes
+// Datos de demostración del núcleo ejecutable. Se generan alrededor de la fecha de arranque para que siempre haya un mes
 // anterior por cerrar, laboratorios abiertos en los próximos días y una semana actual con turnos.
 import { Dinero, Fecha, Franja, Hora, type Instante } from "../compartido/dominio/index.js";
 import { type BloqueDeDisponibilidadDTO, type Laboratorio, Turno } from "../modulos/horarios/index.js";
@@ -7,7 +6,7 @@ import type { RolAsignado, UsuarioDeDemostracion } from "../modulos/identidad/in
 import type { TopeVigente, VigenciaDeTarifas } from "../modulos/liquidacion/index.js";
 import { Maquina, Reserva } from "../modulos/reservas/index.js";
 
-/** Contraseña de todos los usuarios de demostración (solo existe en el doble del Directorio). */
+/** Contraseña de todos los usuarios de demostración. */
 export const SECRETO_DE_DEMOSTRACION = "demo";
 
 export interface AsistenteDeDemostracion {
@@ -70,7 +69,7 @@ export function crearDatosDeDemostracion(ahora: Instante): DatosDeDemostracion {
       carne: "2021100003",
       categoria: "A",
       activo: true,
-      // el tope se corrigió a 15 h al iniciar el mes anterior (RF-07): sus turnos de 20 h dejan horas sobre el tope
+
       topes: [{ minutosPorSemana: 1200, vigenteDesde: haceTiempo }, { minutosPorSemana: 900, vigenteDesde: inicioMesAnterior }],
       disponibilidad: [...bloques(LUNES_A_VIERNES, "16:00", "21:00"), ...bloques([6], "08:00", "12:00")],
       laboratorios: ["c1"]
@@ -81,15 +80,15 @@ export function crearDatosDeDemostracion(ahora: Instante): DatosDeDemostracion {
     { id: "a7", nombre: "Laura Méndez Arias", carne: "2024100007", categoria: "A", activo: true, topes: [{ minutosPorSemana: 900, vigenteDesde: haceTiempo }], disponibilidad: bloques(LUNES_A_VIERNES, "07:00", "21:00"), laboratorios: ["c1", "c2"] }
   ];
 
-  // Excepciones del mes anterior para que el cierre muestre cada caso (CU-14 ext 3b y 3c).
+  // Excepciones del mes anterior para que el cierre muestre cada caso.
   const delMesAnterior = (diaDeLaSemana: number, numero: number) => {
     let fecha = inicioMesAnterior;
     while (fecha.diaDeLaSemana !== diaDeLaSemana) fecha = fecha.sumarDias(1);
     return fecha.sumarDias(7 * (numero - 1)).aTexto();
   };
-  const noCubierto = `${delMesAnterior(3, 2)}|a2`; // segundo miércoles: María no llegó
-  const incompleta = `${delMesAnterior(2, 3)}|a1`; // tercer martes: Diego no marcó la salida
-  const tarde = `${delMesAnterior(1, 1)}|a1`; // primer lunes: Diego llegó 10 minutos tarde
+  const noCubierto = `${delMesAnterior(3, 2)}|a2`; // En los datos de prueba el segundo miércoles: María no llegó
+  const incompleta = `${delMesAnterior(2, 3)}|a1`; // En los datos de prueba el tercer martes: Diego no marcó la salida
+  const tarde = `${delMesAnterior(1, 1)}|a1`; // En los datos de prueba el primer lunes: Diego llegó 10 minutos tarde
 
   const turnos: Turno[] = [];
   const marcas = new Map<string, Marcas>();
@@ -128,7 +127,7 @@ export function crearDatosDeDemostracion(ahora: Instante): DatosDeDemostracion {
     ...maquinasDe("sj1", 4, [])
   ];
 
-  // Luis ya tiene una reserva el próximo día hábil, para que se vea una máquina ocupada.
+  // En los datos de prueba Luis ya tiene una reserva el próximo día hábil, para que se vea una máquina ocupada.
   let diaHabil = hoy.sumarDias(1);
   while (diaHabil.diaDeLaSemana > 5) diaHabil = diaHabil.sumarDias(1);
   const reservas = [

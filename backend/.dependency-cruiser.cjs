@@ -1,7 +1,6 @@
 /**
- * Funciones de aptitud de CompuLab (docs/07-arquitectura.md, 7.5).
- * Se ejecutan con `npm run aptitud`, antes de las pruebas y antes del build:
- * si alguna regla se viola, el build falla (R-9).
+ * Testing de aptitudes. Se ejecutan con
+ * `npm run aptitud`, antes de las pruebas y del build, analiza las dedpendencias entre los modulos del frontend.
  */
 
 // Cualquier dependencia que venga de node_modules.

@@ -23,7 +23,7 @@ Este directorio es la **fuente oficial del diseño**. Nada se implementa en `bac
 | 11 | Trazabilidad | `12-trazabilidad.md` | Matriz del núcleo: alcance, RF y RN, contratos, QA y restricciones del curso hasta el código y las pruebas |
 | 12 | Evaluación grupal | `13-evaluacion-grupal.md` | Pendiente |
 | 13 | Bitácora individual | `14-bitacora-individual.md` | Pendiente |
-| 14 | Diseño UX/UI | `diseno-ux-ui.md` | Navegación por rol, rutas, flujos de las 3 pantallas del núcleo, identidad visual del TEC, prototipo navegable (`prototipo/`) y su implementación en `frontend/`; wireframes y evaluación heurística pendientes |
+| 14 | Diseño UX/UI | `diseno-ux-ui.md` | Navegación por rol, rutas, flujos de las 3 pantallas del núcleo, identidad visual del TEC, prototipo navegable (`prototipo/`) y su implementación en `frontend/`, maquetas de las pantallas fuera del núcleo, evaluación heurística y justificación de cada componente; wireframes pendientes |
 | 15 | Diseño de BD | `16-diseno-bd.md` | Principios, modelo entidad-relación, diccionario de datos, restricciones de integridad y concurrencia, tipos, desnormalizaciones, índices y operación |
 
 **Lo mínimo para empezar a programar** ya está: los tres casos de uso del núcleo ejecutable (CU-06, CU-11 y CU-14) tienen escenario, extensiones, contrato con invariantes y realización interna; los módulos tienen sus interfaces; y la API que consume el frontend está definida en `08-componentes.md`.

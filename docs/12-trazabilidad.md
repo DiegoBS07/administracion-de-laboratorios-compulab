@@ -5,7 +5,7 @@
 
 Los códigos se citan tal cual en el código (`// RN-07`, `// CU-06 paso 4`, `// ext 4a`) y en los nombres de las pruebas (`"4c · rechaza un turno que haría superar el tope semanal…"`). Por eso esta matriz se puede reconstruir buscando el código en `backend/`, `frontend/` y `database/`. Todas las rutas de archivo son relativas a la raíz del repositorio.
 
-Pruebas al cerrar la implementación: en el backend, **234 sin base de datos**; con `APP_DB_PRUEBAS` se suman las 17 de los repositorios PostgreSQL y la API completa vuelve a correr sobre la base, **277 en total**. En el frontend, **35**.
+Pruebas al cerrar la implementación: en el backend, **234 sin base de datos**; con `APP_DB_PRUEBAS` se suman las 17 de los repositorios PostgreSQL y la API completa vuelve a correr sobre la base, **277 en total**. En el frontend, **45** (10 de ellas, del presentador de las maquetas).
 
 ## 12.1 Del alcance a las pruebas
 
@@ -99,7 +99,7 @@ Cada extensión de las tablas de `04-casos-de-uso.md` (11 de CU-06, 12 de CU-11 
 | --- | --- | --- | --- |
 | QA-4 Integridad ante concurrencia | Bloqueo por asistente, `EXCLUDE`, `UNIQUE`, transacción por caso de uso, clave de solicitud (ADR-0009, ADR-0010) | `database/migrations/V3`–`V5`; repositorios `*Postgres` y `*EnMemoria` | Pruebas de concurrencia de los tres contratos; `postgres/repositorios.test.ts` |
 | QA-9 Directorio caído | Fallar cerrado; sesión propia (ADR-0008, ADR-0011) | `backend/src/modulos/identidad/` | `identidad/sesiones.test.ts` ("falla cerrado si el Directorio no responde") |
-| QA-6 Capacidad de ser probado | Puertos y adaptadores, reloj inyectado, funciones de aptitud | `.dependency-cruiser.cjs` del backend (FA-1 a FA-5) y del frontend (FF-1 a FF-4) | `aptitud/funciones-de-aptitud.test.ts` (una violación plantada por regla); todos los contratos se prueban con dobles |
+| QA-6 Capacidad de ser probado | Puertos y adaptadores, reloj inyectado, funciones de aptitud | `.dependency-cruiser.cjs` del backend (FA-1 a FA-5) y del frontend (FF-1 a FF-5) | `aptitud/funciones-de-aptitud.test.ts` (una violación plantada por regla); todos los contratos se prueban con dobles |
 | QA-2 Disponibilidad y recuperación | `restart: unless-stopped`, healthchecks; `/health` responde 503 sin base y no se cae | `docker-compose.yml`, `backend/src/arranque/servidor.ts`, `postgres/conexion.ts` | Verificado con Docker en la sección 7: base detenida → 503 sin reinicio; base de vuelta → 200 |
 | QA-7 Autorización | Puerto `Autorizacion` en CU-06; rol exigido en cada ruta; rutas protegidas en el frontend; bitácora de accesos denegados | `horarios/aplicacion/asignar-turno.ts`, `compartido/infraestructura/http.ts`, `frontend/src/app/vistas-generales.tsx` | `asignar-turno.test.ts` 2a; `api.test.ts` (403 en cada módulo); `app/navegacion.test.ts` |
 | QA-5 Modificabilidad | Tarifas como datos con vigencia; copia en cada cierre (ADR-0005) | `vigencias_tarifas`, `TarifasDelPeriodo` | `cerrar-mes.test.ts` P5, 5c |

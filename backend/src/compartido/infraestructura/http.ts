@@ -1,4 +1,4 @@
-// Piezas HTTP comunes a las rutas de todos los módulos (docs/08-componentes.md, 8.7):
+// Piezas HTTP comunes a las rutas de todos los módulos:
 // formato de error, traducción de códigos a estados, usuario de la sesión e Idempotency-Key.
 import { randomUUID } from "node:crypto";
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
@@ -33,7 +33,7 @@ export class ErrorHttp extends Error {
   }
 }
 
-/** Estado HTTP de cada código de error de dominio (tabla de 8.7). Un código sin estado responde 422. */
+/** Estado HTTP de cada código de error de dominio. Un código sin estado responde 422. */
 const ESTADO_POR_CODIGO: Readonly<Record<string, number>> = {
   SOLICITUD_INVALIDA: 400,
   FRANJA_INVALIDA: 400,
@@ -99,7 +99,7 @@ function responderError(respuesta: FastifyReply, solicitud: FastifyRequest, esta
   return respuesta.status(estado).send({ codigo, mensaje, detalle, idSolicitud: solicitud.id });
 }
 
-/** Formato de error único (8.7) y X-Request-Id en todas las respuestas. */
+/** Formato de error único y X-Request-Id en todas las respuestas. */
 export function instalarFormatoDeLaApi(app: FastifyInstance): void {
   app.decorateRequest("usuario", null);
 

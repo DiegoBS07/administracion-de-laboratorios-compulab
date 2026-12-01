@@ -1,4 +1,4 @@
-// Raíz de composición (docs/07-arquitectura.md, 7.3): conecta los módulos por sus interfaces con
+// Raíz de composición: conecta los módulos por sus interfaces con
 // los adaptadores elegidos (memoria o PostgreSQL) y levanta la API HTTP con Fastify.
 import Fastify, { type FastifyInstance } from "fastify";
 import type { Reloj } from "../compartido/dominio/index.js";
@@ -45,7 +45,7 @@ export function crearServidor(opciones: OpcionesServidor = {}): FastifyInstance 
   const turnosProgramados = new horarios.ConsultarTurnosProgramados({ turnos: a.turnos });
   const coberturaParaReservas = new CoberturaParaReservas(cobertura);
 
-  // Hora oficial (8.3): la interfaz la usa como "hoy"; la del dispositivo nunca se usa.
+
   app.get("/api/v1/hora", async () => ({ ahora: reloj.ahora().aISO() }));
 
   app.get("/health", async (_solicitud, respuesta) => {

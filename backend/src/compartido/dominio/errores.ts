@@ -1,7 +1,7 @@
 /**
- * Base de todos los errores de dominio (docs/07-arquitectura.md, 7.8 "Errores").
+ * Base de todos los errores de dominio.
  * Cada regla que falla lanza un error con nombre propio y un código estable que la capa HTTP
- * traduce a su respuesta (docs/08-componentes.md, 8.7). Nunca se responde 500 por una regla.
+ * traduce a su respuesta. Nunca se responde 500 por una regla.
  */
 export abstract class ErrorDeDominio extends Error {
   /** Código estable del contrato de la API, por ejemplo "TOPE_SEMANAL_EXCEDIDO". */
@@ -17,7 +17,7 @@ export abstract class ErrorDeDominio extends Error {
   }
 }
 
-/** Un dato con formato o valor imposible (fecha que no existe, hora "25:00", monto negativo…). */
+/** Un dato con formato o valor imposible. */
 export class DatoInvalido extends ErrorDeDominio {
   constructor(campo: string, valor: unknown, mensaje: string) {
     super("SOLICITUD_INVALIDA", mensaje, { campo, valor });

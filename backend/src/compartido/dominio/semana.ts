@@ -5,10 +5,10 @@ import { Hora } from "./hora.js";
 import { Instante } from "./instante.js";
 
 /**
- * Semana de lunes 00:00 a domingo 23:59 (SUP-05). Inmutable.
+ * Semana de lunes 00:00 a domingo 23:59. Inmutable.
  * Invariante: siempre empieza un lunes.
- * Es la unidad del tope de horas de un asistente (RN-07, RN-24) y del límite de 6 horas de
- * reservas de un estudiante (RN-17).
+ * Es la unidad del tope de horas de un asistente y del límite de 6 horas de
+ * reservas de un estudiante.
  */
 export class Semana {
   readonly #lunes: Fecha;

@@ -5,14 +5,14 @@ const PATRON = /^(\d{4})-(\d{2})-(\d{2})$/;
 const ANIO_MINIMO = 1970;
 const ANIO_MAXIMO = 9999;
 
-/** 1 = lunes … 7 = domingo. */
+
 export type DiaDeLaSemana = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 /**
  * Fecha del calendario en Costa Rica, sin hora. Inmutable.
  * Invariante: siempre es una fecha que existe (no hay 30 de febrero).
  * Internamente guarda los días transcurridos desde el 1 de enero de 1970; solo usa Date.UTC
- * para la aritmética del calendario, nunca para leer el reloj (R-6).
+ * para la aritmética del calendario, nunca para leer el reloj.
  */
 export class Fecha {
   readonly #dias: number;
@@ -37,7 +37,7 @@ export class Fecha {
     return new Fecha(ms / MS_POR_DIA);
   }
 
-  /** Lee "AAAA-MM-DD", el formato de fechas de la API (docs/08-componentes.md, 8.7). */
+  /** Lee "AAAA-MM-DD", el formato de fechas de la API. */
   static desdeTexto(texto: string): Fecha {
     const partes = PATRON.exec(texto);
     if (!partes) {
@@ -86,7 +86,7 @@ export class Fecha {
     return otra.#dias - this.#dias;
   }
 
-  /** El lunes de la semana a la que pertenece (semana de lunes a domingo, SUP-05). */
+  /** El lunes de la semana a la que pertenece. */
   lunesDeSuSemana(): Fecha {
     return this.sumarDias(1 - this.diaDeLaSemana);
   }

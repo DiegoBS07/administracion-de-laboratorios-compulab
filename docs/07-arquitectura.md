@@ -116,7 +116,8 @@ frontend/
 │   ├── funcionalidades/
 │   │   ├── horario-laboratorio/  CU-06: presentador.ts (modelo de vista, con pruebas) y pantallas.tsx
 │   │   ├── reservar-maquina/     CU-11 y Mis reservas
-│   │   └── cierre-mensual/       CU-14
+│   │   ├── cierre-mensual/       CU-14
+│   │   └── maquetas/             pantallas fuera del núcleo: datos de ejemplo, sin llamar a la API
 │   ├── compartido/
 │   │   ├── api/                  cliente HTTP (errores de 8.7, reintento con la misma Idempotency-Key), tipos del contrato
 │   │   └── ui/                   estilos del TEC (portados del prototipo), componentes y formato de fechas y colones
@@ -129,7 +130,7 @@ Las rutas, el menú de cada rol y los flujos de pantalla están definidos en `di
 
 Patrón *Humble Object*: el **presentador** convierte la respuesta de la API en un modelo de vista (fechas legibles, colones formateados, mensajes de error en lenguaje sencillo) y se prueba sin renderizar; la **vista** (componente React) solo muestra el modelo de vista.
 
-Funciones de aptitud del frontend (`frontend/.dependency-cruiser.cjs`, en `npm test` y `npm run build`): **FF-1** un `presentador.ts` no importa React ni componentes `.tsx`; **FF-2** una funcionalidad no importa a otra; **FF-3** `compartido/` no depende de `funcionalidades/` ni de `app/`; **FF-4** sin ciclos.
+Funciones de aptitud del frontend (`frontend/.dependency-cruiser.cjs`, en `npm test` y `npm run build`): **FF-1** un `presentador.ts` no importa React ni componentes `.tsx`; **FF-2** una funcionalidad no importa a otra; **FF-3** `compartido/` no depende de `funcionalidades/` ni de `app/`; **FF-4** sin ciclos; **FF-5** las maquetas (`funcionalidades/maquetas/`) no importan el cliente de la API, así que no pueden cambiar datos ni afectar a las pantallas que sí funcionan.
 
 Todas las fechas y horas salen del texto ISO con desfase `-06:00` que envía la API; nunca se convierten a la zona del dispositivo. "Hoy" es la hora del servidor (`GET /api/v1/hora`).
 

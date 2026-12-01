@@ -1,6 +1,5 @@
 // Tipos de las tablas para Kysely. Reflejan database/migrations/ (Flyway es la única fuente del
-// esquema): si cambia una migración, se cambia aquí. timestamptz se lee como Date y se escribe en
-// ISO-8601 con zona; date y time se leen como texto; bigint se lee como number (ver conexion.ts).
+// esquema): si cambia una migración, se cambia aquí.
 import type { ColumnType, Generated } from "kysely";
 
 type Instante = ColumnType<Date, string, string>;

@@ -7,8 +7,8 @@ export interface Aviso {
 }
 
 /**
- * Adaptador del puerto Notificador para el núcleo ejecutable (docs/08-componentes.md, 8.2):
- * "solo aviso en la app". Guarda los avisos en memoria; el correo real queda fuera del núcleo.
+ * Adaptador del puerto Notificador para el núcleo ejecutable:
+ * solo aviso en la app. Guarda los avisos en memoria; el correo real queda fuera del núcleo.
  */
 export class BandejaDeAvisos {
   readonly #avisos: Aviso[] = [];

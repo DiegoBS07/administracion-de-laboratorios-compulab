@@ -1,4 +1,4 @@
-// Conexión a PostgreSQL 14 con pg + Kysely (docs/06-restricciones-tecnologicas.md, 6.3).
+// Conexión a PostgreSQL 14 con pg + Kysely.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { Kysely, PostgresDialect, sql, type Transaction } from "kysely";
 import pg from "pg";
@@ -13,14 +13,12 @@ export interface ConfiguracionPostgres {
   contrasena: string;
   /** Conexiones simultáneas del pool. */
   maximoDeConexiones?: number;
-  /** search_path de cada conexión (las pruebas de integración usan un esquema propio). */
   esquema?: string;
 }
 
 const OID_DATE = 1082;
 const OID_INT8 = 20;
 
-/** date se lee tal cual ("2026-11-24", sin zona) y bigint como number (los céntimos caben). */
 const tipos = {
   getTypeParser(oid: number, formato?: "text" | "binary") {
     if (oid === OID_DATE) return (valor: string) => valor;
@@ -61,10 +59,8 @@ export function crearConexion(config: ConfiguracionPostgres): Kysely<BaseDeDatos
 /** Instante del dominio desde un timestamptz leído por pg. */
 export const instanteDe = (fecha: Date): Instante => Instante.desdeISO(fecha.toISOString());
 
-/** Hora "HH:MM" desde un time de PostgreSQL ("07:00:00", "24:00:00"). */
 export const horaDe = (valor: string): string => valor.slice(0, 5);
 
-/** Restricción de la base que rechazó una escritura: 23P01 = EXCLUDE, 23505 = UNIQUE. */
 export function restriccionViolada(error: unknown): { codigo: "23P01" | "23505"; restriccion: string } | null {
   if (typeof error !== "object" || error === null) return null;
   const { code, constraint } = error as { code?: string; constraint?: string };
@@ -72,11 +68,7 @@ export function restriccionViolada(error: unknown): { codigo: "23P01" | "23505";
   return null;
 }
 
-/**
- * Adaptador del puerto UnidadDeTrabajo (8.3) sobre transacciones de PostgreSQL. La transacción en
- * curso viaja en AsyncLocalStorage, igual que en la versión en memoria, y los repositorios la toman
- * con ejecutor(). Una llamada anidada se une a la transacción que ya existe.
- */
+
 export class UnidadDeTrabajoPostgres {
   readonly #db: Kysely<BaseDeDatos>;
   readonly #contexto = new AsyncLocalStorage<Transaction<BaseDeDatos>>();
@@ -91,12 +83,12 @@ export class UnidadDeTrabajoPostgres {
     return this.#db.transaction().execute((trx) => this.#contexto.run(trx, trabajo));
   }
 
-  /** La transacción en curso o, fuera de una, la conexión normal (para consultas). */
+  /** La transacción en curso o, fuera de una, la conexión normal. */
   ejecutor(): Kysely<BaseDeDatos> {
     return this.#contexto.getStore() ?? this.#db;
   }
 
-  /** La transacción en curso; para lo que solo tiene sentido dentro de una (FOR UPDATE). */
+  /** La transacción en curso. */
   transaccion(): Transaction<BaseDeDatos> {
     const trx = this.#contexto.getStore();
     if (!trx) throw new Error("La operación debe ejecutarse dentro de UnidadDeTrabajo.ejecutar().");
@@ -125,5 +117,4 @@ export class UnidadDeTrabajoPostgres {
   }
 }
 
-/** Date para comparar un instante del dominio contra una columna timestamptz en un WHERE. */
 export const fechaDe = (instante: Instante): Date => new Date(instante.aISO());

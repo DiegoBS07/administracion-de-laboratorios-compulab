@@ -31,7 +31,6 @@ export class Hora {
     return Hora.deMinutos(horas * 60 + minutos);
   }
 
-  /** Lee "HH:MM", el formato de horas de la API (docs/08-componentes.md, 8.7). */
   static desdeTexto(texto: string): Hora {
     const partes = PATRON.exec(texto);
     if (!partes) {
