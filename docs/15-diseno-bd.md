@@ -235,7 +235,6 @@ Con el volumen de la Escuela (decenas de laboratorios, cientos de turnos y reser
 - **Datos de demostración.** No hay datos en las migraciones. Con `APP_DATOS_DEMO=true`, el backend llena una base vacía al arrancar (`backend/src/arranque/siembra-postgres.ts`), usando los mismos datos que el modo en memoria. Un candado `pg_advisory_xact_lock` evita que dos instancias siembren a la vez.
 - **Pruebas.** `backend/tests/postgres/` crea un esquema propio por archivo, le aplica las migraciones, prueba restricciones, bloqueos y transacciones, y lo borra al terminar. Solo corren si existe `APP_DB_PRUEBAS`.
 - **Disponibilidad.** El volumen `postgres_data` conserva los datos entre reinicios; `/health` responde 503 si la base no responde, y el backend se recupera solo cuando vuelve (comprobado en la etapa de persistencia de la implementación).
-- **Respaldo.** `Context/Servicios.md` pide un respaldo diario con `pg_dump`. Es un procedimiento de operación, todavía no automatizado en `docker-compose.yml`. Ejemplo: `docker compose exec db pg_dump -U <usuario> -Fc <base> > respaldo-AAAA-MM-DD.dump`.
 - **Riesgo aceptado.** PostgreSQL 14 dejó de tener soporte comunitario en noviembre de 2026 (ADR-0006).
 - **Limpieza pendiente.** Las sesiones vencidas se borran cuando alguien intenta usarlas; una tarea programada debería borrar las demás. El índice `sesiones_por_vencimiento` ya existe para eso.
 
