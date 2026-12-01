@@ -1,6 +1,6 @@
 /**
- * Funciones de aptitud del frontend (docs/07-arquitectura.md, 7.3 "Frontend"). Se ejecutan con
- * `npm run aptitud`, antes de las pruebas y del build.
+ * Testing de aptitudes. Se ejecutan con
+ * `npm run aptitud`, antes de las pruebas y del build, analiza las dedpendencias entre los modulos del frontend.
  */
 /** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
@@ -32,6 +32,14 @@ module.exports = {
       severity: "error",
       from: { path: "^src/" },
       to: { circular: true }
+    },
+    {
+      name: "FF-5-maquetas-sin-api",
+      comment:
+        "Las maquetas (pantallas fuera del núcleo) no tienen funcionalidad: no llaman a la API, así que no pueden cambiar datos ni afectar a las pantallas que sí funcionan.",
+      severity: "error",
+      from: { path: "^src/funcionalidades/maquetas/" },
+      to: { path: "^src/compartido/api/cliente" }
     },
     {
       name: "sin-importaciones-sin-resolver",
