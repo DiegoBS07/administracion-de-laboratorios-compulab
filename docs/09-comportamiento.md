@@ -2,7 +2,7 @@
 
 > Responde: ¿qué objetos colaboran para cumplir cada caso de uso, en qué orden, y qué estados recorren las entidades?
 > Es la realización de los casos de uso: cada mensaje se rastrea a un paso del escenario o a una extensión de `02-casos-de-uso.md`. Un mensaje que no se puede rastrear sobra, o el escenario está incompleto.
-> Versión 2026-11-24. Completo para el núcleo ejecutable (CU-06, CU-11, CU-14); el resto se completará.
+> Versión 2026-11-30 (revisión final). Completo para el núcleo ejecutable (CU-06, CU-11, CU-14); el resto se completará.
 
 ## 9.1 Quién recibe cada evento del sistema
 

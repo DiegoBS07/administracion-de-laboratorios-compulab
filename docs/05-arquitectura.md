@@ -2,7 +2,7 @@
 
 > Responde: ¿cómo está armado CompuLab, qué se despliega, qué corre al mismo tiempo, cómo se organiza el código, qué reglas no se pueden romper y dónde se toca para cambiar algo?
 > Vistas según 4+1 (lógica, procesos, desarrollo, física + escenarios) y C4 (niveles 1 a 3).
-> Versión 2026-11-24 (revisión 1).
+> Versión 2026-11-24.
 
 | Pregunta de quien lee | Sección |
 | --- | --- |

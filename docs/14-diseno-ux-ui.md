@@ -2,7 +2,7 @@
 
 > Responde: ¿cómo se mueve cada actor por CompuLab, qué ve primero, por qué se organizó así y qué pasa en pantalla cuando algo falla?
 > Criterios: presentaciones de UX/UI del curso (conceptos de usabilidad, heurísticas de Nielsen y leyes de diseño, componentes de UI).
-> Versión 2026-11-30. Cubre la **arquitectura de información y el flujo de navegación** (14.1 a 14.8), la identidad visual del TEC (14.9), el prototipo navegable en `docs/prototipo/` y las maquetas (14.10), la evaluación heurística (14.11), la justificación de los componentes (14.12), los bocetos de baja fidelidad (14.13), la guía visual (14.14), la revisión de accesibilidad (14.15) y el plan de medición con usuarios (14.16).
+> Versión 2026-11-30 (revisión final). Cubre la **arquitectura de información y el flujo de navegación** (14.1 a 14.8), la identidad visual del TEC (14.9), el prototipo navegable en `docs/prototipo/` y las maquetas (14.10), la evaluación heurística (14.11), la justificación de los componentes (14.12), los bocetos de baja fidelidad (14.13), la guía visual (14.14), la revisión de accesibilidad (14.15) y el plan de medición con usuarios (14.16).
 
 ## 14.1 Principios de navegación
 

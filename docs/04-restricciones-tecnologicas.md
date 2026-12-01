@@ -1,7 +1,7 @@
 # 4. Restricciones tecnológicas
 
 > Responde: ¿qué está decidido de antemano y no se discute?
-> Versión 2026-11-24.
+> Versión 2026-11-27.
 
 ## 4.1 Restricciones del cliente (no negociables)
 

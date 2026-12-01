@@ -1,7 +1,7 @@
 # 11. Trazabilidad
 
 > Responde: ¿dónde quedó implementado cada requisito del núcleo ejecutable, y qué prueba lo demuestra?
-> Versión 2026-11-24. Cubre el núcleo ejecutable (FP-1 a FP-3); el resto de los requisitos se diseña pero no se programa en esta entrega (`01-requerimientos-contexto-y-alcance.md`).
+> Versión 2026-11-30 (revisión final). Cubre el núcleo ejecutable (FP-1 a FP-3); el resto de los requisitos se diseña pero no se programa en esta entrega (`01-requerimientos-contexto-y-alcance.md`).
 
 Los códigos se citan tal cual en el código (`// RN-07`, `// CU-06 paso 4`, `// ext 4a`) y en los nombres de las pruebas (`"4c · rechaza un turno que haría superar el tope semanal…"`). Por eso esta matriz se puede reconstruir buscando el código en `backend/`, `frontend/` y `database/`. Todas las rutas de archivo son relativas a la raíz del repositorio.
 

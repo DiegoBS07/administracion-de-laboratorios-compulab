@@ -2,7 +2,7 @@
 
 > Responde: ¿qué ofrece y qué necesita cada módulo, con qué contrato, por qué otra pieza se puede reemplazar, y cuál es el contrato entre frontend y backend?
 > Un componente es una unidad de reemplazo: tiene contrato explícito, esconde su interior y existe al menos una segunda implementación posible que se puede nombrar.
-> Versión 2026-11-24 (revisión 1). Detalle completo para los módulos del núcleo ejecutable (horarios, reservas, liquidación); el resto se completará.
+> Versión 2026-11-30 (revisión final). Detalle completo para los módulos del núcleo ejecutable (horarios, reservas, liquidación); el resto se completará.
 
 ## 7.1 Módulos del backend
 
