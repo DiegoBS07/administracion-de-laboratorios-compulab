@@ -3,7 +3,7 @@
 > Responde: ¿cómo debe comportarse CompuLab, medido de forma comprobable, y qué decisiones lo sostienen o lo ponen en riesgo?
 > Formato: escenarios de seis partes (fuente, estímulo, artefacto, entorno, respuesta, medida), clasificados según ISO/IEC 25010:2023, priorizados con un árbol de utilidad y analizados con los resultados del método ATAM.
 > Las medidas son objetivos del equipo; requieren validación con la Escuela.
-> Versión 2026-11-24 (revisión 1).
+> Versión 2026-11-26.
 
 ## 3.1 Árbol de utilidad
 

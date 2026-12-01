@@ -2,7 +2,7 @@
 
 > Responde: ¿qué objetivo viene a cumplir cada actor, qué puede salir mal y qué garantiza el sistema?
 > Formato: plantilla de Cockburn (nivel objetivo de usuario) y contratos de operación al estilo de Larman (poscondiciones en pasado).
-> Versión 2026-11-24.
+> Versión 2026-11-26.
 
 ## 2.1 Catálogo
 
