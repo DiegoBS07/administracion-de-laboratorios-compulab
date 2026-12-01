@@ -2,7 +2,7 @@ import { Fecha, Franja, Hora } from "../../../compartido/dominio/index.js";
 import { AgendaDeLaMaquina } from "../dominio/agenda-de-la-maquina.js";
 import type { CoberturaDeLaboratorio, RepositorioMaquinas, RepositorioReservas } from "./puertos.js";
 
-/** Respuesta de GET /api/v1/laboratorios/{id}/disponibilidad (docs/08-componentes.md, 8.7). */
+/** Respuesta de GET /api/v1/laboratorios/{id}/disponibilidad. */
 export interface DisponibilidadDTO {
   idLaboratorio: string;
   fecha: string;

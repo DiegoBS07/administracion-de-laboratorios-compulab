@@ -9,7 +9,7 @@ export interface DatosDeReserva {
   idMaquina: string;
   franja: Franja;
   estado: EstadoReserva;
-  /** Clave de la solicitud que la creó (ADR-0010); null en reservas creadas por otros caminos. */
+  /** Clave de la solicitud que la creó; null en reservas creadas por otros caminos. */
   claveSolicitud: string | null;
 }
 

@@ -6,7 +6,7 @@ import { ErrorAlGenerarArchivo } from "../dominio/errores.js";
 export const ENCABEZADO_BECAS = "mes,carne,nombre,categoria,horas_normales,horas_con_recargo,horas_no_pagadas,monto_colones";
 
 /**
- * Adaptador GeneradorArchivoBecas (docs/08-componentes.md, 8.6): capa anticorrupción y único
+ * Adaptador GeneradorArchivoBecas: capa anticorrupción y único
  * lugar que conoce el formato de Becas. CSV RFC 4180 (comas, CRLF, comillas dobles), una fila por
  * línea ordenada por carné, horas con dos decimales y monto en colones con dos decimales.
  * Determinista y sin escribir en disco.

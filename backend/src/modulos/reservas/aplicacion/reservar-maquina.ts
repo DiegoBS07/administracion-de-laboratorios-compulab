@@ -23,7 +23,7 @@ export interface SolicitudReserva {
   claveSolicitud: string;
 }
 
-/** Respuesta de la API para CU-11 (docs/08-componentes.md, 8.7). */
+/** Respuesta de la API para CU-11. */
 export interface ReservaDTO {
   id: string;
   idMaquina: string;
@@ -49,7 +49,7 @@ export interface DependenciasReservarMaquina {
 }
 
 /**
- * CU-11 · Reservar una máquina (docs/04-casos-de-uso.md, 4.3; realización en 10.3).
+ * CU-11 · Reservar una máquina.
  * Controlador del caso de uso: coordina; las reglas viven en el dominio.
  */
 export class ReservarMaquina {
@@ -68,7 +68,7 @@ export class ReservarMaquina {
     }
 
     return this.#d.unidadDeTrabajo.ejecutar(async () => {
-      // ext 7b · reenvío con la misma clave (ADR-0010)
+      // ext 7b · reenvío con la misma clave
       const previa = await this.#d.reservas.porClaveDeSolicitud(usuario.id, solicitud.claveSolicitud);
       if (previa) {
         const misma = previa.idMaquina === solicitud.idMaquina && previa.franja.inicio.esIgualA(inicio) && previa.franja.fin.esIgualA(fin);

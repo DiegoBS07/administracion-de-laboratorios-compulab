@@ -1,4 +1,4 @@
-// Interfaz provista del módulo identidad (docs/07-arquitectura.md, 7.3; ADR-0008 y ADR-0011).
+// Interfaz provista del módulo identidad.
 // Es lo único que src/arranque/ usa de este módulo; los demás módulos nunca lo importan (FA-2).
 export { CerrarSesion, ConsultarRoles, type DependenciasSesiones, IniciarSesion, ObtenerSesion, type SesionDTO } from "./aplicacion/sesiones.js";
 export type { DirectorioInstitucional, GeneradorDeTokens, Identidad, RepositorioRoles, RepositorioSesiones } from "./aplicacion/puertos.js";

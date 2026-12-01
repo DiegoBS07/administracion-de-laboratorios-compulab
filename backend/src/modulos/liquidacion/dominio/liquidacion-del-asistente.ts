@@ -23,7 +23,7 @@ export interface DatosDelAsistente {
 
 /**
  * Calcula la línea de un asistente para un mes (CU-14 pasos 3 a 5). Tiene los datos del asistente
- * y su historial de topes, así que el cálculo ocurre aquí y no como mensajes sueltos (10.4).
+ * y su historial de topes, así que el cálculo ocurre aquí y no como mensajes sueltos.
  * Invariantes: datos del asistente no vacíos; al menos un tope, todos enteros mayores que cero.
  */
 export class LiquidacionDelAsistente {

@@ -1,4 +1,4 @@
-// Interfaces requeridas del módulo horarios (docs/08-componentes.md, 8.3 y 8.4).
+// Interfaces requeridas del módulo horarios.
 // Se declaran aquí, en el idioma de este módulo; las implementa la infraestructura,
 // otro módulo conectado en src/arranque/, o un doble en las pruebas.
 import type { Fecha, Franja } from "../../../compartido/dominio/index.js";
@@ -9,10 +9,10 @@ export interface UsuarioActual {
 }
 
 export interface RepositorioTurnos {
-  /** ADR-0010: el turno que ese usuario ya creó con esa clave, si existe. */
+  /** El turno que ese usuario ya creó con esa clave, si existe. */
   porClaveDeSolicitud(idUsuario: string, claveSolicitud: string): Promise<Turno | null>;
   /**
-   * ADR-0009: desde aquí y hasta que termine la transacción, ninguna otra asignación de ese
+   * Desde aquí y hasta que termine la transacción, ninguna otra asignación de ese
    * asistente avanza. Así dos asignaciones simultáneas no pueden pasar juntas el tope (ext 5a).
    */
   bloquearAgendaDe(idAsistente: string): Promise<void>;
@@ -20,16 +20,16 @@ export interface RepositorioTurnos {
   delAsistenteEntre(idAsistente: string, franja: Franja): Promise<Turno[]>;
   /** Turnos del laboratorio que tocan la franja. */
   delLaboratorioEntre(idLaboratorio: string, franja: Franja): Promise<Turno[]>;
-  /** Turnos de todos los laboratorios que tocan la franja (TurnosProgramados, 8.4). */
+  /** Turnos de todos los laboratorios que tocan la franja (TurnosProgramados). */
   delPeriodo(franja: Franja): Promise<Turno[]>;
   /**
    * Guarda el turno en la transacción en curso. Si al confirmar salta una restricción de la base
-   * (segunda barrera de ADR-0009), lanza TraslapeDeTurno o FranjaOcupadaEnLaboratorio.
+   * (segunda barrera de concurrencia), lanza TraslapeDeTurno o FranjaOcupadaEnLaboratorio.
    */
   guardar(turno: Turno): Promise<void>;
 }
 
-/** Todo o nada: lo que el trabajo escribió queda confirmado junto, o nada si lanzó un error (8.3). */
+/** Todo o nada: lo que el trabajo escribió queda confirmado junto, o nada si lanzó un error. */
 export interface UnidadDeTrabajo {
   ejecutar<T>(trabajo: () => Promise<T>): Promise<T>;
 }
@@ -89,7 +89,7 @@ export interface Autorizacion {
 export type TipoDeAviso = "TURNO_PENDIENTE_ACEPTACION";
 
 export interface Notificador {
-  /** Registra el aviso en la misma transacción; el correo sale después (8.3). */
+  /** Registra el aviso en la misma transacción; el correo sale después. */
   avisar(destinatario: string, tipo: TipoDeAviso, datos: Record<string, string>): Promise<void>;
 }
 

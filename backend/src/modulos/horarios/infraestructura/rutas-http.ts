@@ -1,5 +1,5 @@
-// Rutas HTTP de CU-06 (docs/08-componentes.md, 8.7 "CU-06 · Horario y asignación de turnos").
-// Solo traducen HTTP ↔ casos de uso: las reglas viven en el dominio (7.4, regla 5).
+// Rutas HTTP de CU-06.
+// Solo traducen HTTP ↔ casos de uso: las reglas viven en el dominio.
 import type { FastifyInstance } from "fastify";
 import { claveDeSolicitud, exigirRol, exigirUsuario } from "../../../compartido/infraestructura/http.js";
 import type { AsignarTurno } from "../aplicacion/asignar-turno.js";

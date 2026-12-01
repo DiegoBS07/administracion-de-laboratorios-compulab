@@ -45,7 +45,7 @@ function aMaquina(fila: { id: string; id_laboratorio: string; codigo: string; en
 }
 
 /**
- * RepositorioReservas sobre PostgreSQL (ADR-0009, ADR-0010): la exclusión por máquina, el índice de
+ * RepositorioReservas sobre PostgreSQL: la exclusión por máquina, el índice de
  * una reserva activa por estudiante y la clave única de V4__reservas.sql se traducen a
  * MaquinaNoDisponible (ext 7a), YaTieneReservaActiva (ext 7c) y ClaveDeSolicitudReutilizada.
  */

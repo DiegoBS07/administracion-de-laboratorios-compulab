@@ -7,7 +7,7 @@ import type { Reserva } from "../dominio/reserva.js";
 
 /**
  * Repositorio de reservas en memoria: lo usa el núcleo ejecutable (sin PostgreSQL) y las pruebas.
- * Respeta el contrato de ADR-0009 y ADR-0010: lo guardado en una transacción no lo ven las demás
+ * Respeta el contrato de concurrencia e idempotencia: lo guardado en una transacción no lo ven las demás
  * hasta que confirma, y guardar actúa como las restricciones de la base (exclusión por máquina,
  * una activa por estudiante, clave única).
  */

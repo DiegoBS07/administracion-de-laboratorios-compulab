@@ -28,8 +28,8 @@ export interface MisReservasDTO {
 
 /**
  * Apoyo a CU-11 (no es un RF propio) · La reserva activa del estudiante y lo que lleva reservado en la semana. La pantalla de
- * reservar la consulta antes de ofrecer máquinas para prevenir las extensiones 6a y 6b de CU-11
- * (docs/diseno-ux-ui.md, 15.6). Es una consulta: no cambia nada.
+ * reservar la consulta antes de ofrecer máquinas para prevenir las extensiones 6a y 6b de CU-11.
+ * Es una consulta: no cambia nada.
  */
 export class ConsultarMisReservas {
   readonly #d: { reservas: RepositorioReservas; maquinas: RepositorioMaquinas; reloj: Reloj };

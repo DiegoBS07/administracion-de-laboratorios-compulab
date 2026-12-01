@@ -1,4 +1,4 @@
-// Interfaz provista del módulo horarios (docs/08-componentes.md, 8.4).
+// Interfaz provista del módulo horarios.
 // Es lo único que src/arranque/ usa de este módulo; los demás módulos nunca lo importan (FA-2).
 export {
   AsignarTurno,

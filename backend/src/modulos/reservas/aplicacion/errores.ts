@@ -14,7 +14,7 @@ export class LaboratorioNoExiste extends ErrorDeDominio {
   }
 }
 
-/** ADR-0010 · Se reutilizó una clave de solicitud con datos distintos (422). */
+/** Se reutilizó una clave de solicitud con datos distintos (422). */
 export class ClaveDeSolicitudReutilizada extends ErrorDeDominio {
   constructor(claveSolicitud: string) {
     super("CLAVE_DE_SOLICITUD_REUTILIZADA", "Esa clave de solicitud ya se usó con otros datos.", { claveSolicitud });

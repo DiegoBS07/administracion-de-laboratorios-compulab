@@ -1,4 +1,4 @@
-/** Estados de un turno (docs/10-comportamiento.md, 10.5). */
+/** Estados de un turno. */
 export const ESTADOS_TURNO = [
   "PENDIENTE_ACEPTACION",
   "ASIGNADO",

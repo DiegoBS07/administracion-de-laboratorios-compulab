@@ -1,4 +1,4 @@
-// Rutas HTTP de sesión (docs/08-componentes.md, 8.7 "Sesión").
+// Rutas HTTP de sesión.
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { CerrarSesion, IniciarSesion, ObtenerSesion } from "../aplicacion/sesiones.js";
 import { DURACION_SESION_MINUTOS } from "../dominio/sesion.js";
@@ -39,7 +39,7 @@ export function instalarGanchoDeSesion(app: FastifyInstance, obtenerSesion: Obte
 export interface CasosDeSesion {
   iniciarSesion: IniciarSesion;
   cerrarSesion: CerrarSesion;
-  /** Solo en la versión de demostración: usuarios para el selector de 15.7. */
+  /** Solo en la versión de demostración: usuarios para el selector. */
   usuariosDeDemostracion: (() => { usuario: string; nombre: string; descripcion: string }[]) | null;
 }
 

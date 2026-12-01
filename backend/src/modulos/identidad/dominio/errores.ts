@@ -7,7 +7,7 @@ export class CredencialesInvalidas extends ErrorDeDominio {
   }
 }
 
-/** ADR-0011 · El Directorio no responde: se falla cerrado (503). */
+/** El Directorio no responde: se falla cerrado (503). */
 export class DirectorioNoDisponible extends ErrorDeDominio {
   constructor() {
     super("DIRECTORIO_NO_DISPONIBLE", "El directorio institucional no responde; intente en unos minutos.");

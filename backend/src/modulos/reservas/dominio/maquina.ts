@@ -11,7 +11,7 @@ export interface DatosDeMaquina {
 
 /**
  * Máquina de un laboratorio. Solo se sabe qué máquina es y si está en servicio:
- * el inventario de hardware está fuera del alcance (docs/03-alcance.md, 3.2).
+ * el inventario de hardware está fuera del alcance.
  * Invariantes: identificador, laboratorio y código no vacíos.
  */
 export class Maquina {

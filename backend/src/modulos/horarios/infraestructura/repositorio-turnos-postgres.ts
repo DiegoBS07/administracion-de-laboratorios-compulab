@@ -21,7 +21,7 @@ function aTurno(fila: Selectable<TablaTurnos>): Turno {
 }
 
 /**
- * RepositorioTurnos sobre PostgreSQL (ADR-0009): bloquearAgendaDe toma la fila del asistente con
+ * RepositorioTurnos sobre PostgreSQL: bloquearAgendaDe toma la fila del asistente con
  * FOR UPDATE y las restricciones EXCLUDE de V3__turnos.sql son la segunda barrera; si saltan, se
  * traducen a TraslapeDeTurno o FranjaOcupadaEnLaboratorio con el turno en conflicto.
  */

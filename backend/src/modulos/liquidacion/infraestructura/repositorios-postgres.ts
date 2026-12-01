@@ -114,7 +114,7 @@ export class RepositorioCierresPostgres implements RepositorioCierres {
   }
 }
 
-/** TablaTarifas sobre PostgreSQL (contrato en 8.6): vigencias que tocan el periodo, ordenadas. */
+/** TablaTarifas sobre PostgreSQL: vigencias que tocan el periodo, ordenadas. */
 export class TablaTarifasPostgres implements TablaTarifas {
   readonly #unidad: UnidadDeTrabajoPostgres;
 

@@ -35,7 +35,7 @@ export interface DependenciasCerrarMes {
 }
 
 /**
- * CU-14 · Cerrar el mes (docs/04-casos-de-uso.md, 4.4; realización en 10.4).
+ * CU-14 · Cerrar el mes.
  * Controlador del caso de uso: coordina; el cálculo vive en LiquidacionDelAsistente.
  */
 export class CerrarMes {

@@ -1,4 +1,4 @@
-/** Estados de una reserva (docs/10-comportamiento.md, 10.5). */
+/** Estados de una reserva. */
 export const ESTADOS_RESERVA = [
   "ACTIVA",
   "EN_USO",

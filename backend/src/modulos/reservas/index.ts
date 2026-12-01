@@ -1,4 +1,4 @@
-// Interfaz provista del módulo reservas (docs/08-componentes.md, 8.5).
+// Interfaz provista del módulo reservas.
 // Es lo único que src/arranque/ usa de este módulo; los demás módulos nunca lo importan (FA-2).
 export {
   ReservarMaquina,

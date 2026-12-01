@@ -1,6 +1,6 @@
 /**
- * Límites de uso de máquinas (docs/02-requerimientos.md, RN-16 a RN-18; SUP-15).
- * Viven juntos aquí para que cambiar uno toque un solo archivo (guía de cambios, 7.10).
+ * Límites de uso de máquinas (RN-16 a RN-18, SUP-15).
+ * Viven juntos aquí para que cambiar uno toque un solo archivo.
  */
 export const POLITICA_DE_RESERVAS = Object.freeze({
   /** RN-16: una reserva dura como máximo 2 horas. */

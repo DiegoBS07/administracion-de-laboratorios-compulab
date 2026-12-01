@@ -28,7 +28,7 @@ export interface SolicitudAsignarTurno {
   claveSolicitud: string;
 }
 
-/** Respuesta de la API para CU-06 (docs/08-componentes.md, 8.7). */
+/** Respuesta de la API para CU-06. */
 export interface TurnoAsignadoDTO {
   id: string;
   idLaboratorio: string;
@@ -59,7 +59,7 @@ export interface DependenciasAsignarTurno {
 }
 
 /**
- * CU-06 · Asignar un turno a un asistente (docs/04-casos-de-uso.md, 4.2; realización en 10.2).
+ * CU-06 · Asignar un turno a un asistente.
  * Controlador del caso de uso: coordina; las reglas viven en el dominio.
  */
 export class AsignarTurno {
@@ -84,7 +84,7 @@ export class AsignarTurno {
     }
 
     return this.#d.unidadDeTrabajo.ejecutar(async () => {
-      // ext 5b · reenvío con la misma clave (ADR-0010)
+      // ext 5b · reenvío con la misma clave
       const previo = await this.#d.turnos.porClaveDeSolicitud(usuario.id, solicitud.claveSolicitud);
       if (previo) {
         return this.#reenvio(previo, solicitud, fecha, horaInicio, horaFin);
@@ -105,7 +105,7 @@ export class AsignarTurno {
         throw new AsistenteNoExiste(solicitud.idAsistente);
       }
 
-      // paso 4 · agenda bloqueada (ext 5a, ADR-0009); activo (3d), traslape (4a), tope (4c), disponibilidad (4d)
+      // paso 4 · agenda bloqueada (ext 5a); activo (3d), traslape (4a), tope (4c), disponibilidad (4d)
       await this.#d.turnos.bloquearAgendaDe(asistente.id);
       const agenda = await this.#agendaDe(asistente, fecha);
       const { dentroDeDisponibilidad } = agenda.evaluar(franja);

@@ -1,4 +1,4 @@
-// Interfaz provista del módulo liquidacion (docs/08-componentes.md, 8.6).
+// Interfaz provista del módulo liquidacion.
 // Es lo único que src/arranque/ usa de este módulo; los demás módulos nunca lo importan (FA-2).
 export { CerrarMes, type DependenciasCerrarMes, type ResultadoCerrarMes } from "./aplicacion/cerrar-mes.js";
 export { ConsultarCierre, ListarCierresDelAnio, type MesDelAnioDTO, ObtenerArchivoBecas } from "./aplicacion/consultar-cierre.js";

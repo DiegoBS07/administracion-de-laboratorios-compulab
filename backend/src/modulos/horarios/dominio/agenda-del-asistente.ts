@@ -15,8 +15,8 @@ export interface DatosAgendaDelAsistente {
 
 /**
  * Los turnos de un asistente en una semana, con su tope y su disponibilidad.
- * Es quien conoce todos sus turnos, así que es quien decide si puede tomar uno más
- * (docs/10-comportamiento.md, 10.2): RN-04, RN-06, RN-07 y RN-08.
+ * Es quien conoce todos sus turnos, así que es quien decide si puede tomar uno más:
+ * RN-04, RN-06, RN-07 y RN-08.
  * Invariantes: tope entero mayor que cero (RN-03); todos los turnos son de ese asistente y de esa semana.
  */
 export class AgendaDelAsistente {

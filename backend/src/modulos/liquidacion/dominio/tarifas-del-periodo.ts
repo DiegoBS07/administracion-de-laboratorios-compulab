@@ -1,7 +1,7 @@
 import { DatoInvalido, type Dinero, type Fecha } from "../../../compartido/dominio/index.js";
 import { TarifaNoDefinida } from "./errores.js";
 
-/** Tarifas por categoría y porcentaje de recargo vigentes entre dos fechas (ADR-0005). */
+/** Tarifas por categoría y porcentaje de recargo vigentes entre dos fechas. */
 export interface VigenciaDeTarifas {
   vigenteDesde: Fecha;
   /** Inclusive; null = sigue vigente. */

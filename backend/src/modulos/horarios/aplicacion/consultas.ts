@@ -1,4 +1,4 @@
-// Consultas del módulo horarios (docs/08-componentes.md, 8.4): no cambian nada.
+// Consultas del módulo horarios: no cambian nada.
 import { Fecha, Franja, type Instante, Semana } from "../../../compartido/dominio/index.js";
 import { AgendaDelAsistente } from "../dominio/agenda-del-asistente.js";
 import { Disponibilidad } from "../dominio/disponibilidad.js";
@@ -33,7 +33,7 @@ export class ListarLaboratorios {
   }
 }
 
-/** Respuesta de GET /api/v1/laboratorios/{id}/turnos?semana= (8.7). */
+/** Respuesta de GET /api/v1/laboratorios/{id}/turnos?semana=. */
 export interface HorarioSemanalDTO {
   idLaboratorio: string;
   semana: string;
@@ -80,7 +80,7 @@ export class ConsultarHorario {
   }
 }
 
-/** Respuesta de GET /api/v1/laboratorios/{id}/asistentes?semana= (8.7). */
+/** Respuesta de GET /api/v1/laboratorios/{id}/asistentes?semana=. */
 export interface AsistenteParaElegirDTO {
   id: string;
   nombre: string;
@@ -127,7 +127,7 @@ export class ConsultarAsistentesDelLaboratorio {
 }
 
 /**
- * Interfaz provista CoberturaDeLaboratorio (contrato en 8.4): franjas en que el laboratorio estará
+ * Interfaz provista CoberturaDeLaboratorio: franjas en que el laboratorio estará
  * abierto según sus turnos ASIGNADO o EN_CURSO (RN-15), unidas y recortadas al periodo.
  */
 export class ConsultarCobertura {
@@ -156,7 +156,7 @@ export interface TurnoProgramadoDTO {
   estado: EstadoTurno;
 }
 
-/** Interfaz provista TurnosProgramados (8.4): turnos de todos los laboratorios que empiezan en el periodo. */
+/** Interfaz provista TurnosProgramados: turnos de todos los laboratorios que empiezan en el periodo. */
 export class ConsultarTurnosProgramados {
   readonly #turnos: RepositorioTurnos;
 

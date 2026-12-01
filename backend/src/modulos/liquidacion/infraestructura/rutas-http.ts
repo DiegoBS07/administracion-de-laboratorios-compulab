@@ -1,4 +1,4 @@
-// Rutas HTTP de CU-14 (docs/08-componentes.md, 8.7 "CU-14 · Cierre mensual"). Solo el coordinador de soporte.
+// Rutas HTTP de CU-14. Solo el coordinador de soporte.
 import type { FastifyInstance } from "fastify";
 import { exigirRol } from "../../../compartido/infraestructura/http.js";
 import type { CerrarMes } from "../aplicacion/cerrar-mes.js";

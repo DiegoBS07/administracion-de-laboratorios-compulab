@@ -6,7 +6,7 @@ import type { Turno } from "../dominio/turno.js";
 
 /**
  * Repositorio de turnos en memoria: lo usa el núcleo ejecutable (sin PostgreSQL) y las pruebas.
- * Respeta el contrato de ADR-0009:
+ * Respeta el contrato de concurrencia:
  * - bloquearAgendaDe serializa las transacciones del mismo asistente;
  * - lo que una transacción guarda no lo ven las demás hasta que confirma;
  * - guardar actúa como las restricciones EXCLUDE de la base: falla si choca con lo confirmado

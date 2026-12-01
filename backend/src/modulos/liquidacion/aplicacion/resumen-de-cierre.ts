@@ -1,7 +1,7 @@
 import type { Archivo, CierreMensual } from "../dominio/cierre-mensual.js";
 import type { MotivoNoPagado } from "../dominio/linea-de-liquidacion.js";
 
-/** Respuesta de la API para CU-14 (docs/08-componentes.md, 8.7). */
+/** Respuesta de la API para CU-14. */
 export interface ResumenDeCierreDTO {
   id: string;
   anio: number;

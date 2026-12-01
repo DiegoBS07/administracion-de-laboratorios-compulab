@@ -9,7 +9,7 @@ export interface RolAsignado {
   idLaboratorio?: string;
 }
 
-/** Duración de la sesión propia de CompuLab (ADR-0008): 8 horas. */
+/** Duración de la sesión propia de CompuLab: 8 horas. */
 export const DURACION_SESION_MINUTOS = 8 * 60;
 
 export interface DatosDeSesion {
@@ -21,7 +21,7 @@ export interface DatosDeSesion {
 }
 
 /**
- * Sesión de CompuLab, emitida después de autenticar contra el Directorio (ADR-0008). Inmutable.
+ * Sesión de CompuLab, emitida después de autenticar contra el Directorio. Inmutable.
  * Invariantes: token de al menos 32 caracteres; usuario y nombre no vacíos; al menos un rol válido;
  * un coordinador de laboratorio siempre dice qué laboratorio coordina.
  */

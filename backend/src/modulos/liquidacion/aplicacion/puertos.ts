@@ -1,4 +1,4 @@
-// Interfaces requeridas del módulo liquidacion (docs/08-componentes.md, 8.6), en el idioma de este módulo.
+// Interfaces requeridas del módulo liquidacion, en el idioma de este módulo.
 import type { Fecha, Franja, Instante } from "../../../compartido/dominio/index.js";
 import type { Archivo, CierreMensual } from "../dominio/cierre-mensual.js";
 import type { TopeVigente } from "../dominio/liquidacion-del-asistente.js";
@@ -45,7 +45,7 @@ export interface DatosDeAsistentes {
 }
 
 export interface TablaTarifas {
-  /** Vigencias que tocan el periodo, ordenadas y sin traslapes; lista vacía si no hay (contrato en 8.6). */
+  /** Vigencias que tocan el periodo, ordenadas y sin traslapes; lista vacía si no hay. */
   vigenciasEntre(desde: Fecha, hasta: Fecha): Promise<VigenciaDeTarifas[]>;
 }
 

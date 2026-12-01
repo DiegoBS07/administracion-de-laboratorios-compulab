@@ -3,7 +3,7 @@ import { NoAutenticado, SinAccesoACompuLab } from "../dominio/errores.js";
 import { type RolAsignado, Sesion } from "../dominio/sesion.js";
 import type { DirectorioInstitucional, GeneradorDeTokens, RepositorioRoles, RepositorioSesiones } from "./puertos.js";
 
-/** Cuerpo de las respuestas de /api/v1/sesion (8.7). */
+/** Cuerpo de las respuestas de /api/v1/sesion. */
 export interface SesionDTO {
   id: string;
   nombre: string;
@@ -21,9 +21,9 @@ export interface DependenciasSesiones {
 }
 
 /**
- * POST /api/v1/sesion: autentica contra el Directorio y emite la sesión propia de CompuLab
- * (ADR-0008). Los estudiantes de la Escuela reciben el rol ESTUDIANTE sin registro previo;
- * los demás roles se guardan en CompuLab. Ante un Directorio caído se falla cerrado (ADR-0011).
+ * POST /api/v1/sesion: autentica contra el Directorio y emite la sesión propia de CompuLab.
+ * Los estudiantes de la Escuela reciben el rol ESTUDIANTE sin registro previo;
+ * los demás roles se guardan en CompuLab. Ante un Directorio caído se falla cerrado.
  */
 export class IniciarSesion {
   readonly #d: DependenciasSesiones;

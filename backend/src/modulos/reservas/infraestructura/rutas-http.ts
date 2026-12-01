@@ -1,4 +1,4 @@
-// Rutas HTTP de CU-11 (docs/08-componentes.md, 8.7 "CU-11 · Disponibilidad y reserva").
+// Rutas HTTP de CU-11.
 import type { FastifyInstance } from "fastify";
 import { claveDeSolicitud, exigirRol, exigirUsuario } from "../../../compartido/infraestructura/http.js";
 import type { ConsultarDisponibilidad } from "../aplicacion/consultar-disponibilidad.js";

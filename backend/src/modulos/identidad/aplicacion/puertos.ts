@@ -1,4 +1,4 @@
-// Interfaces requeridas del módulo identidad (docs/08-componentes.md, 8.3 y ADR-0008).
+// Interfaces requeridas del módulo identidad.
 import type { RolAsignado } from "../dominio/sesion.js";
 import type { Sesion } from "../dominio/sesion.js";
 
@@ -12,11 +12,11 @@ export interface Identidad {
 }
 
 export interface DirectorioInstitucional {
-  /** Lanza CredencialesInvalidas o DirectorioNoDisponible (contrato en 8.3). */
+  /** Lanza CredencialesInvalidas o DirectorioNoDisponible. */
   autenticar(usuario: string, secreto: string): Promise<Identidad>;
 }
 
-/** Roles internos de CompuLab (ADR-0008): no vienen del Directorio. */
+/** Roles internos de CompuLab: no vienen del Directorio. */
 export interface RepositorioRoles {
   de(idUsuario: string): Promise<RolAsignado[]>;
 }

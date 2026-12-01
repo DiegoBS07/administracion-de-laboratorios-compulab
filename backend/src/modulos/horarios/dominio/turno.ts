@@ -10,7 +10,7 @@ export interface DatosDeTurno {
   idAsistente: string | null;
   franja: Franja;
   estado: EstadoTurno;
-  /** Usuario que lo creó y clave de su solicitud (ADR-0010); null en turnos creados por otros caminos. */
+  /** Usuario que lo creó y clave de su solicitud; null en turnos creados por otros caminos. */
   creadoPor: string | null;
   claveSolicitud: string | null;
 }

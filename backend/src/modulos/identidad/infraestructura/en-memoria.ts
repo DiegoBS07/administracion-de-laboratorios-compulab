@@ -1,5 +1,5 @@
-// Adaptadores del módulo identidad para el núcleo ejecutable: sin Directorio real ni base de datos
-// (docs/03-alcance.md, 3.3). Se reemplazan por LDAP/OIDC y PostgreSQL sin tocar los casos de uso.
+// Adaptadores del módulo identidad para el núcleo ejecutable: sin Directorio real ni base de datos.
+// Se reemplazan por LDAP/OIDC y PostgreSQL sin tocar los casos de uso.
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { DirectorioInstitucional, GeneradorDeTokens, Identidad, RepositorioRoles, RepositorioSesiones } from "../aplicacion/puertos.js";
 import { CredencialesInvalidas } from "../dominio/errores.js";
@@ -9,13 +9,13 @@ export interface UsuarioDeDemostracion {
   usuario: string;
   secreto: string;
   identidad: Identidad;
-  /** Qué puede hacer, para el selector de 15.7. */
+  /** Qué puede hacer, para el selector de demostración. */
   descripcion: string;
 }
 
 const huella = (texto: string) => createHash("sha256").update(texto, "utf8").digest();
 
-/** Doble del Directorio institucional con usuarios fijos (8.2: "un doble con usuarios fijos"). */
+/** Doble del Directorio institucional con usuarios fijos. */
 export class DirectorioDeDemostracion implements DirectorioInstitucional {
   readonly #usuarios: ReadonlyMap<string, UsuarioDeDemostracion>;
 
@@ -31,7 +31,7 @@ export class DirectorioDeDemostracion implements DirectorioInstitucional {
     return { ...encontrado.identidad };
   }
 
-  /** Para el selector de usuarios de la versión de demostración (diseno-ux-ui.md, 15.7). */
+  /** Para el selector de usuarios de la versión de demostración. */
   get usuarios(): { usuario: string; nombre: string; descripcion: string }[] {
     return [...this.#usuarios.values()].map((u) => ({ usuario: u.usuario, nombre: u.identidad.nombre, descripcion: u.descripcion }));
   }
