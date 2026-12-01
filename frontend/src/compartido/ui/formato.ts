@@ -1,7 +1,7 @@
 // Fechas, horas y dinero en el idioma del usuario (heurística 2). Sin dependencias del navegador:
 // lo usan los presentadores, que se prueban en Node.
 //
-// La API envía los instantes en hora de Costa Rica con su desfase (2026-11-24T08:00:00-06:00, 8.7),
+// La API envía los instantes en hora de Costa Rica con su desfase (2026-11-24T08:00:00-06:00),
 // así que la fecha y la hora se leen del texto: nunca se convierten a la zona del dispositivo.
 
 export const DIAS = ["", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];

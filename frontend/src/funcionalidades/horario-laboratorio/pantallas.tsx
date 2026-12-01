@@ -1,4 +1,4 @@
-// Horario semanal del laboratorio y asignación de turnos (CU-06, docs/diseno-ux-ui.md 15.6).
+// Horario semanal del laboratorio y asignación de turnos (CU-06).
 // Vista humilde: posiciones, textos y la revisión previa salen de presentador.ts.
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
@@ -121,7 +121,7 @@ export function PantallaHorario() {
         return;
       }
       setError(mensajeDeErrorDeTurno(e, { laboratorios: laboratorios ?? [], asistentes: asistentes ?? [], idAsistente: propuesta.idAsistente }));
-      // Sin respuesta se conserva la clave: volver a pulsar "Asignar" es la misma intención (ADR-0010).
+      // Sin respuesta se conserva la clave: volver a pulsar "Asignar" es la misma intención.
       if (!(e instanceof SinRespuesta)) setClave(null);
       if (e instanceof ErrorDeApi) void cargarSemana();
     } finally {

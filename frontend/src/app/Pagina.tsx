@@ -1,4 +1,4 @@
-// Esqueleto común (docs/diseno-ux-ui.md, 15.2): menú lateral en escritorio, pestañas en el celular,
+// Esqueleto común: menú lateral en escritorio, pestañas en el celular,
 // encabezado con migas, avisos y menú de usuario. Cambia el contenido, no la forma de moverse (N-3).
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";

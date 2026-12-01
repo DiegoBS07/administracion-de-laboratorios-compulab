@@ -1,4 +1,4 @@
-// Navegación por rol (docs/diseno-ux-ui.md, 15.3 a 15.5). Lógica pura: se prueba sin renderizar.
+// Navegación por rol. Lógica pura: se prueba sin renderizar.
 import type { Rol, Sesion } from "../compartido/api/tipos";
 
 export interface ItemDeMenu {
@@ -17,7 +17,7 @@ export const NOMBRE_ROL: Record<Rol, string> = {
   COORDINADOR_SOPORTE: "Coordinación de soporte"
 };
 
-/** Un usuario con varios roles entra al inicio del de mayor responsabilidad (15.3). */
+/** Un usuario con varios roles entra al inicio del de mayor responsabilidad. */
 const PRIORIDAD: Rol[] = ["COORDINADOR_SOPORTE", "COORDINADOR_LABORATORIO", "ASISTENTE", "ESTUDIANTE"];
 
 function menuDe(rol: Rol, idLaboratorio: string | undefined): ItemDeMenu[] {
@@ -104,7 +104,7 @@ export function inicioDe(sesion: Sesion): string {
   }
 }
 
-/** El coordinador de soporte entra a cualquier laboratorio; el de laboratorio, solo al suyo (15.5). */
+/** El coordinador de soporte entra a cualquier laboratorio; el de laboratorio, solo al suyo. */
 export function puedeVerLaboratorio(sesion: Sesion, idLaboratorio: string): boolean {
   return tieneRol(sesion, "COORDINADOR_SOPORTE") || laboratorioDe(sesion) === idLaboratorio;
 }

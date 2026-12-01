@@ -1,4 +1,4 @@
-// Rutas de la aplicación (docs/diseno-ux-ui.md, 15.5). Cada ruta verifica el rol antes de mostrarse
+// Rutas de la aplicación. Cada ruta verifica el rol antes de mostrarse
 // (nivel 2 de protección); el backend vuelve a verificar el permiso en cada operación (nivel 3).
 import type { ReactElement } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";

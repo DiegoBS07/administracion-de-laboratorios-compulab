@@ -1,4 +1,4 @@
-// Pantallas de "Reservar una máquina" (CU-11, docs/diseno-ux-ui.md 15.6) y "Mis reservas".
+// Pantallas de "Reservar una máquina" (CU-11) y "Mis reservas".
 // Vistas humildes: el texto y las reglas de qué se ofrece salen de presentador.ts.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";

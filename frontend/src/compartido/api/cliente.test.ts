@@ -1,4 +1,4 @@
-// Cliente de la API: formato de error (8.7), idempotencia y reintentos con espera creciente y aleatoria.
+// Cliente de la API: formato de error, idempotencia y reintentos con espera creciente y aleatoria.
 import { describe, expect, it } from "vitest";
 import { crearClienteApi, ErrorDeApi, SinRespuesta } from "./cliente";
 
@@ -18,7 +18,7 @@ function servidorFalso(respuestas: (Response | Error)[]) {
 const json = (estado: number, cuerpo: unknown) => new Response(JSON.stringify(cuerpo), { status: estado, headers: { "content-type": "application/json" } });
 
 describe("cliente de la API", () => {
-  it("reintenta con la misma Idempotency-Key cuando la respuesta no llega (ADR-0010)", async () => {
+  it("reintenta con la misma Idempotency-Key cuando la respuesta no llega", async () => {
     const { pedir, llamadas } = servidorFalso([new TypeError("red"), json(201, { id: "r-1" })]);
     const esperas: number[] = [];
     let avisos = 0;
@@ -44,7 +44,7 @@ describe("cliente de la API", () => {
     expect(esperas[1]).toBeCloseTo(2248.5);
   });
 
-  it("no reintenta un POST sin clave ni un error de regla, y traduce el formato de error de 8.7", async () => {
+  it("no reintenta un POST sin clave ni un error de regla, y traduce el formato de error común", async () => {
     const sinClave = servidorFalso([new TypeError("red")]);
     await expect(crearClienteApi(sinClave.pedir, async () => undefined).post("/api/v1/sesion", { cuerpo: {} })).rejects.toBeInstanceOf(SinRespuesta);
     expect(sinClave.llamadas).toHaveLength(1);

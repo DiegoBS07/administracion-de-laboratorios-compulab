@@ -1,4 +1,4 @@
-// Ingreso (docs/diseno-ux-ui.md, 15.7). En la versión de demostración se elige un usuario del
+// Ingreso. En la versión de demostración se elige un usuario del
 // Directorio de demostración; sin esa lista se muestra el formulario normal de usuario y contraseña.
 import { type FormEvent, useEffect, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router";

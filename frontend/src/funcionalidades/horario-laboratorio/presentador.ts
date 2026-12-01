@@ -1,4 +1,4 @@
-// Presentador del horario y la asignación de turnos (CU-06, docs/diseno-ux-ui.md 15.6). La revisión
+// Presentador del horario y la asignación de turnos (CU-06). La revisión
 // previa usa los datos ya cargados solo para prevenir (N-7); la decisión final es del backend.
 import { ErrorDeApi, SinRespuesta } from "../../compartido/api/cliente";
 import type { AsistenteParaElegir, HorarioSemanal, Laboratorio, TurnoAsignado, TurnoDelHorario } from "../../compartido/api/tipos";
@@ -9,7 +9,7 @@ export const PRIMERA_HORA = 7;
 export const ULTIMA_HORA = 21;
 export const ALTO_DE_HORA_PX = 44;
 
-/** Un turno ocupa su franja salvo VACANTE y DESCARTADO (10.5). */
+/** Un turno ocupa su franja salvo VACANTE y DESCARTADO. */
 const ocupa = (t: TurnoDelHorario) => t.estado !== "VACANTE" && t.estado !== "DESCARTADO";
 const seTraslapan = (a1: number, b1: number, a2: number, b2: number) => a1 < b2 && a2 < b1;
 
@@ -160,7 +160,7 @@ export function revisarPropuesta(propuesta: Propuesta, horario: HorarioSemanal, 
   return { bloqueo: null, aviso: null };
 }
 
-/** Mensaje breve después de asignar (15.6). */
+/** Mensaje breve después de asignar. */
 export function confirmacionDeTurno(turno: TurnoAsignado): string {
   return turno.estado === "PENDIENTE_ACEPTACION"
     ? `El turno quedó pendiente de que ${turno.asistente.nombre} lo acepte. Se le avisó.`
@@ -172,7 +172,7 @@ export interface MensajeDeError {
   texto: string;
 }
 
-/** Tabla de mensajes de CU-06 (15.6), con nombres en lugar de identificadores. */
+/** Mensajes de los errores de CU-06, con nombres en lugar de identificadores. */
 export function mensajeDeErrorDeTurno(error: unknown, contexto: { laboratorios: Laboratorio[]; asistentes: AsistenteParaElegir[]; idAsistente: string | null }): MensajeDeError {
   const nombre = (id: unknown) => contexto.asistentes.find((a) => a.id === id)?.nombre ?? "El asistente";
   if (error instanceof ErrorDeApi) {

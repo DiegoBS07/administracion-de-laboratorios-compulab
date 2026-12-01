@@ -1,4 +1,4 @@
-// Pantallas comunes (docs/diseno-ux-ui.md, 15.5). Las que quedan fuera del núcleo ejecutable están
+// Pantallas comunes. Las que quedan fuera del núcleo ejecutable están
 // en src/funcionalidades/maquetas: muestran la versión final con datos de ejemplo y sin funcionalidad.
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
@@ -11,7 +11,7 @@ import { inicioDe, menuDeLaSesion, puedeVerLaboratorio, tieneRol } from "./naveg
 import { Pagina } from "./Pagina";
 import { useSesion } from "./sesion";
 
-/** Protección de rutas, nivel 2 de 15.5: sin sesión → /ingresar; sin el rol → /sin-permiso. */
+/** Protección de rutas, nivel 2: sin sesión → /ingresar; sin el rol → /sin-permiso. */
 export function Protegida({ roles, porLaboratorio = false, children }: { roles: Rol[] | null; porLaboratorio?: boolean; children: ReactNode }) {
   const { sesion } = useSesion();
   const { pathname, search } = useLocation();
@@ -55,7 +55,7 @@ export function Mas() {
   );
 }
 
-/** Laboratorios agrupados por sede (selector del coordinador de soporte, 15.4). */
+/** Laboratorios agrupados por sede (selector del coordinador de soporte). */
 function useLaboratorios(): Laboratorio[] | null {
   const [laboratorios, setLaboratorios] = useState<Laboratorio[] | null>(null);
   useEffect(() => {

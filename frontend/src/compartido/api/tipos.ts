@@ -1,6 +1,6 @@
-// Tipos del contrato de la API (docs/08-componentes.md, 8.7). Es el acuerdo con el backend:
+// Tipos del contrato de la API. Es el acuerdo con el backend:
 // si el contrato cambia, se cambia aquí y TypeScript señala cada pantalla afectada.
-// Los enumerados son abiertos (8.7): estado, motivo y codigo pueden recibir valores nuevos.
+// Los enumerados son abiertos: estado, motivo y codigo pueden recibir valores nuevos.
 
 export type Rol = "ESTUDIANTE" | "ASISTENTE" | "COORDINADOR_LABORATORIO" | "COORDINADOR_SOPORTE";
 

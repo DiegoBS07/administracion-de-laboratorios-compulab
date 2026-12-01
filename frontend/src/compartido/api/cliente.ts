@@ -1,8 +1,8 @@
-// Cliente HTTP de la API (docs/08-componentes.md, 8.7). Toda llamada al backend pasa por aquí:
+// Cliente HTTP de la API. Toda llamada al backend pasa por aquí:
 // traduce el formato de error común a ErrorDeApi y, en las operaciones que crean, reintenta con la
-// misma Idempotency-Key cuando la respuesta no llega (ADR-0010).
+// misma Idempotency-Key cuando la respuesta no llega.
 
-/** Error con el formato de 8.7: { codigo, mensaje, detalle, idSolicitud }. */
+/** Error con el formato común de la API: { codigo, mensaje, detalle, idSolicitud }. */
 export class ErrorDeApi extends Error {
   readonly estado: number;
   readonly codigo: string;

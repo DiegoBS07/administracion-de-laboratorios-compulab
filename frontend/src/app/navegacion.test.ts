@@ -1,4 +1,4 @@
-// Navegación por rol (docs/diseno-ux-ui.md, 15.3 a 15.5).
+// Navegación por rol.
 import { describe, expect, it } from "vitest";
 import type { Sesion } from "../compartido/api/tipos";
 import { estaActivo, inicioDe, menuDeLaSesion, pestanasDe, puedeVerLaboratorio } from "./navegacion";

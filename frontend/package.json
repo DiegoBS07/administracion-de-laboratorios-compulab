@@ -1,7 +1,7 @@
 {
   "name": "compulab-frontend",
   "version": "0.1.0",
-  "description": "Frontend de CompuLab: React + TypeScript, compilado con Vite y servido por Nginx (docs/07-arquitectura.md).",
+  "description": "Frontend de CompuLab: React + TypeScript, compilado con Vite y servido por Nginx.",
   "private": true,
   "type": "module",
   "engines": {

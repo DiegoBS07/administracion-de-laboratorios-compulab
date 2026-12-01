@@ -1,4 +1,4 @@
-// Pantallas fuera del núcleo ejecutable (docs/diseno-ux-ui.md, 15.4 y 15.10), portadas del prototipo.
+// Pantallas fuera del núcleo ejecutable, portadas del prototipo.
 // Muestran la versión final con datos de ejemplo y no tienen funcionalidad: no llaman a la API (FF-5)
 // y no comparten estado con las pantallas del núcleo.
 import { type ReactNode, useMemo } from "react";

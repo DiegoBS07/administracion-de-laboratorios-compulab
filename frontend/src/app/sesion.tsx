@@ -1,4 +1,4 @@
-// Sesión y hora oficial. La hora es la del servidor (8.3: la del dispositivo nunca se usa): se pide
+// Sesión y hora oficial. La hora es la del servidor (la del dispositivo nunca se usa): se pide
 // una vez a GET /api/v1/hora y después se avanza con el reloj local.
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
@@ -58,7 +58,7 @@ export function ProveedorDeSesion({ children }: { children: ReactNode }) {
     void cargar();
   }, [cargar]);
 
-  // Sesión vencida (401) en cualquier pantalla: a /ingresar y, al volver, de regreso aquí (15.8).
+  // Sesión vencida (401) en cualquier pantalla: a /ingresar y, al volver, de regreso aquí.
   useEffect(() => {
     api.alPerderSesion = () => {
       setSesion(null);

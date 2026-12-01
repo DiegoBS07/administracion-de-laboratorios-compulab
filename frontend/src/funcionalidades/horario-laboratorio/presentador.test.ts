@@ -95,7 +95,7 @@ describe("resultado y errores", () => {
     expect(confirmacionDeTurno({ ...turno, estado: "PENDIENTE_ACEPTACION" })).toBe("El turno quedó pendiente de que Laura lo acepte. Se le avisó.");
   });
 
-  it("explica un traslape con el nombre del asistente, la hora y el laboratorio (tabla de 15.6)", () => {
+  it("explica un traslape con el nombre del asistente, la hora y el laboratorio", () => {
     const error = new ErrorDeApi(409, "TRASLAPE_DE_TURNO", "x", {
       conflicto: { idTurno: "t1", idLaboratorio: "c2", idAsistente: "a1", inicio: "2026-11-25T07:00:00-06:00", fin: "2026-11-25T11:00:00-06:00" }
     });

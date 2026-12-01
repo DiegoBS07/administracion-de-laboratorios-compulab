@@ -1,4 +1,4 @@
-// Pantallas del cierre mensual (CU-14, docs/diseno-ux-ui.md 15.6). Vistas "humildes": muestran el
+// Pantallas del cierre mensual (CU-14). Vistas "humildes": muestran el
 // modelo de vista del presentador y llaman a la API; las decisiones de texto están en presentador.ts.
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router";

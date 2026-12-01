@@ -1,4 +1,4 @@
-// Presentador de "Reservar una máquina" (CU-11, docs/diseno-ux-ui.md 15.6). Previene los errores en
+// Presentador de "Reservar una máquina" (CU-11). Previene los errores en
 // lugar de mostrarlos (N-7): solo ofrece días del horizonte, horas dentro de franjas abiertas,
 // duraciones posibles y máquinas libres. La decisión final la toma siempre el backend.
 import { ErrorDeApi, SinRespuesta } from "../../compartido/api/cliente";
@@ -153,7 +153,7 @@ const ETIQUETA: Record<EstadoDelPuesto, string> = { libre: ", libre", ocupada: "
 
 /**
  * Plano del laboratorio en filas de 4 (dos puestos, pasillo, dos puestos). Primero se elige la hora:
- * así solo se ofrecen las máquinas libres en ese horario (15.6).
+ * así solo se ofrecen las máquinas libres en ese horario.
  */
 export function planoDelLaboratorio(disponibilidad: Disponibilidad, inicio: number | null, minutos: number | null, elegida: string | null, tieneActiva: boolean): Puesto[][] {
   const pedido = inicio !== null && minutos !== null ? { ini: inicio, fin: inicio + minutos } : null;
@@ -187,7 +187,7 @@ export function confirmacion(codigo: string, laboratorio: string, fecha: string,
   };
 }
 
-// ---------- Errores (tabla de 15.6) ----------
+// ---------- Errores ----------
 
 export type AccionDeError = "otra-maquina" | "ver-franjas" | "mis-reservas" | "acortar" | "elegir-horario" | "reintentar";
 

@@ -106,7 +106,7 @@ export interface MensajeDeError {
   irATarifas?: boolean;
 }
 
-/** Mensajes en lenguaje sencillo (N-8), según la tabla del flujo de CU-14 (15.6). */
+/** Mensajes en lenguaje sencillo (N-8), según los errores de CU-14. */
 export function mensajeDeErrorDelCierre(error: unknown): MensajeDeError {
   if (error instanceof ErrorDeApi) {
     switch (error.codigo) {

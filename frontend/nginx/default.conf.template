@@ -1,4 +1,4 @@
-# Contenedor frontend (Context/Servicios.md, punto 6): sirve el build de Vite y reenvía /api al
+# Contenedor frontend: sirve el build de Vite y reenvía /api al
 # backend, así el navegador habla con un solo origen y no hace falta CORS.
 # ${BACKEND_URL} lo reemplaza la imagen oficial de nginx al arrancar (envsubst).
 server {

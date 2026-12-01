@@ -1,4 +1,4 @@
-// Componentes visuales reutilizables (docs/07-arquitectura.md, 7.3 "compartido/ui").
+// Componentes visuales reutilizables.
 import { type ReactNode, useEffect, useRef } from "react";
 
 const ICONOS: Record<string, ReactNode> = {
