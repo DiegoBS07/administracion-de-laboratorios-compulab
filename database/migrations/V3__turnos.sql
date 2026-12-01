@@ -1,5 +1,5 @@
 -- Turnos (CU-06) y marcas de asistencia. La franja es [inicio, fin): dos turnos contiguos no se
--- traslapan. Un turno ocupa su franja en todos sus estados salvo VACANTE y DESCARTADO (10.5).
+-- traslapan. Un turno ocupa su franja en todos sus estados salvo VACANTE y DESCARTADO.
 
 CREATE TABLE turnos (
   id               text PRIMARY KEY,
@@ -16,12 +16,12 @@ CREATE TABLE turnos (
   CHECK (inicio < fin),
   -- I4 / SUP-01: exactamente un responsable, salvo cuando está vacante
   CHECK ((estado = 'VACANTE') = (id_asistente IS NULL)),
-  -- ADR-0010: una clave de solicitud por usuario
+  -- Una clave de solicitud por usuario
   CONSTRAINT turnos_clave_de_solicitud_unica UNIQUE (creado_por, clave_solicitud),
-  -- ADR-0009, segunda barrera de RN-06: un asistente no tiene dos turnos a la vez
+  -- Segunda barrera de RN-06: un asistente no tiene dos turnos a la vez
   CONSTRAINT turnos_sin_traslape_asistente EXCLUDE USING gist (id_asistente WITH =, franja WITH &&)
     WHERE (estado NOT IN ('VACANTE', 'DESCARTADO')),
-  -- ADR-0009, RN-09: un laboratorio tiene un solo turno por franja
+  -- RN-09: un laboratorio tiene un solo turno por franja
   CONSTRAINT turnos_sin_traslape_laboratorio EXCLUDE USING gist (id_laboratorio WITH =, franja WITH &&)
     WHERE (estado NOT IN ('VACANTE', 'DESCARTADO'))
 );

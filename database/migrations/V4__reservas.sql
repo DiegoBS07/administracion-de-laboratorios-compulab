@@ -13,9 +13,9 @@ CREATE TABLE reservas (
                      'CANCELADA_POR_ESTUDIANTE', 'CANCELADA_POR_SISTEMA')),
   clave_solicitud  text,
   CHECK (inicio < fin),
-  -- ADR-0010: una clave de solicitud por estudiante
+  -- Una clave de solicitud por estudiante
   CONSTRAINT reservas_clave_de_solicitud_unica UNIQUE (id_estudiante, clave_solicitud),
-  -- ADR-0009, ext 7a: una máquina no tiene dos reservas activas a la vez
+  -- Ext 7a: una máquina no tiene dos reservas activas a la vez
   CONSTRAINT reservas_sin_traslape_maquina EXCLUDE USING gist (id_maquina WITH =, franja WITH &&)
     WHERE (estado IN ('ACTIVA', 'EN_USO'))
 );

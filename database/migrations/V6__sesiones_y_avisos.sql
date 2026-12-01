@@ -1,4 +1,4 @@
--- Sesiones propias de CompuLab (ADR-0008). Se guarda la huella SHA-256 del token, nunca el token.
+-- Sesiones propias de CompuLab. Se guarda la huella SHA-256 del token, nunca el token.
 CREATE TABLE sesiones (
   huella_token  text PRIMARY KEY,
   id_usuario    text NOT NULL,

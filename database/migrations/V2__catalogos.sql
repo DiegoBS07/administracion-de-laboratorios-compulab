@@ -1,5 +1,5 @@
 -- Catálogos que usan los módulos del núcleo: laboratorios, máquinas, asistentes, calendario,
--- tarifas y roles internos (docs/08-componentes.md). Las horas van como time (admite 24:00) y
+-- tarifas y roles internos. Las horas van como time (admite 24:00) y
 -- las fechas como date; el dinero en céntimos enteros (RN-27).
 
 CREATE TABLE laboratorios (
@@ -57,7 +57,7 @@ CREATE TABLE semestres (
   CONSTRAINT semestres_sin_traslape EXCLUDE USING gist (daterange(inicio, fin, '[]') WITH &&)
 );
 
--- Tarifas versionadas como datos (ADR-0005): una vigencia nunca se traslapa con otra.
+-- Tarifas versionadas como datos: una vigencia nunca se traslapa con otra.
 CREATE TABLE vigencias_tarifas (
   vigente_desde       date PRIMARY KEY,
   vigente_hasta       date,
@@ -73,7 +73,7 @@ CREATE TABLE tarifas_por_categoria (
   PRIMARY KEY (vigente_desde, categoria)
 );
 
--- Roles internos de CompuLab (ADR-0008): no vienen del Directorio.
+-- Roles internos de CompuLab: no vienen del Directorio.
 CREATE TABLE roles_usuarios (
   id_usuario      text NOT NULL,
   rol             text NOT NULL CHECK (rol IN ('ESTUDIANTE', 'ASISTENTE', 'COORDINADOR_LABORATORIO', 'COORDINADOR_SOPORTE')),
