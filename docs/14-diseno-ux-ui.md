@@ -1,10 +1,10 @@
-# 15. Diseño UX/UI
+# 14. Diseño UX/UI
 
 > Responde: ¿cómo se mueve cada actor por CompuLab, qué ve primero, por qué se organizó así y qué pasa en pantalla cuando algo falla?
 > Criterios: presentaciones de UX/UI del curso (conceptos de usabilidad, heurísticas de Nielsen y leyes de diseño, componentes de UI).
-> Versión 2026-11-24. Esta primera parte cubre la **arquitectura de información y el flujo de navegación**. La identidad visual del TEC está en 15.9 y el prototipo navegable en `docs/prototipo/` (15.10); la evaluación heurística de las maquetas está en 15.11 y la justificación de los componentes en 15.12; la guía visual completa se agregará después (15.13).
+> Versión 2026-11-30. Cubre la **arquitectura de información y el flujo de navegación** (14.1 a 14.8), la identidad visual del TEC (14.9), el prototipo navegable en `docs/prototipo/` y las maquetas (14.10), la evaluación heurística (14.11), la justificación de los componentes (14.12), los bocetos de baja fidelidad (14.13), la guía visual (14.14), la revisión de accesibilidad (14.15) y el plan de medición con usuarios (14.16).
 
-## 15.1 Principios de navegación
+## 14.1 Principios de navegación
 
 | # | Decisión | Fundamento del curso |
 | --- | --- | --- |
@@ -19,7 +19,7 @@
 | N-9 | Las acciones **irreversibles** (cerrar el mes) piden confirmación en un modal con salida clara. | Heurística 5; regla de uso de modales de la presentación de componentes. |
 | N-10 | Las vistas del **estudiante y el asistente** se diseñan primero para el celular; las de los **coordinadores**, para escritorio. | Contexto de uso (ISO 9241-11); QA-8. |
 
-## 15.2 Esqueleto común
+## 14.2 Esqueleto común
 
 | Zona | Celular (< 768 px) | Tableta (768–1023 px) | Escritorio (≥ 1024 px) |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@
 
 Comunes a todos los roles: **Avisos** (campana con contador), **menú de usuario** (nombre, roles, cerrar sesión), objetivos táctiles de al menos 44×44 px y foco visible para navegar con teclado (WCAG 2.2).
 
-## 15.3 Mapa general de navegación
+## 14.3 Mapa general de navegación
 
 ```mermaid
 ---
@@ -50,7 +50,7 @@ Leyenda: rectángulo = pantalla con su ruta; rombo = decisión; flecha continua 
 
 Un usuario con varios roles entra a la pantalla de inicio de su rol de mayor responsabilidad (soporte > laboratorio > asistente > estudiante) y ve un menú **combinado** con las opciones de todos sus roles (SUP-20). Solo si el menú combinado superara el límite de N-4 se ofrece un selector "Entrar como…" en el menú de usuario.
 
-## 15.4 Navegación por rol
+## 14.4 Navegación por rol
 
 ### Estudiante · celular primero
 
@@ -123,11 +123,11 @@ flowchart LR
 
 Leyenda: recuadro = rol; rectángulo = opción de la navegación principal, en orden; ★ = pantalla del núcleo ejecutable; \* = visible solo con convocatoria abierta o postulación enviada; flecha = el coordinador de soporte llega a las pantallas del laboratorio mediante el selector.
 
-## 15.5 Tabla de rutas
+## 14.5 Tabla de rutas
 
-| Ruta | Pantalla | Roles que pueden entrar | API que consume (`08-componentes.md`) | Núcleo |
+| Ruta | Pantalla | Roles que pueden entrar | API que consume (`07-componentes.md`) | Núcleo |
 | --- | --- | --- | --- | --- |
-| `/ingresar` | Ingreso (en el núcleo: selector de rol simulado, 15.7) | Sin sesión | `POST /api/v1/sesion` | ✔ (simulado) |
+| `/ingresar` | Ingreso (en el núcleo: selector de rol simulado, 14.7) | Sin sesión | `POST /api/v1/sesion` | ✔ (simulado) |
 | `/` | Redirige al inicio del rol | Con sesión | `GET /api/v1/sesion` | ✔ |
 | `/reservar` | Disponibilidad y reserva | Estudiante, asistente | `GET /laboratorios`, `GET /laboratorios/{id}/disponibilidad`, `GET /reservas/mias`, `POST /reservas` | ✔ |
 | `/mis-reservas` | Mis reservas | Estudiante, asistente | `GET /reservas/mias` | ✔ (consulta; cancelar y confirmar presentación quedan fuera) |
@@ -144,7 +144,7 @@ Leyenda: recuadro = rol; rectángulo = opción de la navegación principal, en o
 
 **Protección en tres niveles:** (1) el menú solo muestra lo que el rol puede usar; (2) cada ruta verifica el rol antes de mostrarse y, si no corresponde, lleva a `/sin-permiso`; (3) el backend vuelve a verificar el permiso en cada operación (QA-7). Los dos primeros mejoran la experiencia; solo el tercero protege.
 
-## 15.6 Flujos de las pantallas del núcleo ejecutable
+## 14.6 Flujos de las pantallas del núcleo ejecutable
 
 ### Reservar una máquina (CU-11)
 
@@ -234,11 +234,11 @@ flowchart TB
 
 Leyenda: igual que los flujos anteriores. La tabla se usa porque el coordinador necesita comparar valores exactos (guía de tablas de datos de la presentación de componentes); las horas no pagadas se resaltan porque son lo que el coordinador debe atender (RN-24).
 
-## 15.7 Ingreso en el núcleo ejecutable (selector de rol simulado)
+## 14.7 Ingreso en el núcleo ejecutable (selector de rol simulado)
 
 En el núcleo no hay Directorio real. `/ingresar` muestra tarjetas con usuarios de demostración, uno por rol (estudiante, coordinador de un laboratorio y coordinador de soporte; opcionalmente un asistente). Al elegir uno, el frontend guarda una sesión simulada con sus roles y laboratorio, y navega a su inicio como lo haría con una sesión real. Este selector existe solo en la versión de demostración y se reemplaza por el formulario real sin cambiar el resto de la navegación.
 
-## 15.8 Comportamientos comunes
+## 14.8 Comportamientos comunes
 
 | Situación | Comportamiento | Fundamento |
 | --- | --- | --- |
@@ -250,7 +250,7 @@ En el núcleo no hay Directorio real. `/ingresar` muestra tarjetas con usuarios 
 | Error interno (`500`) | Mensaje genérico con el número de la solicitud (`idSolicitud`) para reportarlo | Heurística 9; trazas correlacionadas |
 | Lista vacía | Texto que explica por qué está vacía y qué hacer (por ejemplo, "No hay laboratorios abiertos este día; prueba otro día") | Heurística 1 |
 
-## 15.9 Identidad visual institucional
+## 14.9 Identidad visual institucional
 
 CompuLab es una aplicación del Tecnológico de Costa Rica, así que usa la identidad del TEC. Fuente: *Manual de Identidad Institucional del Tecnológico de Costa Rica*, Oficina de Comunicación y Mercadeo, versión de enero de 2025, páginas 16 a 19 y 72 a 73.
 
@@ -306,13 +306,13 @@ El prototipo **no** reproduce el logotipo del TEC: escribe "Tecnológico de Cost
 
 El rojo no se usa para texto, porque a 4,0 : 1 no alcanza el 4,5 : 1 que exige el texto normal. Por eso los errores se escriben en azul y se marcan con una barra o un punto rojo. Además, ningún estado depende solo del color: cada uno tiene una forma distinta (punto lleno, círculo vacío o cuadro rojo) y su texto.
 
-## 15.10 Prototipo
+## 14.10 Prototipo
 
-El prototipo navegable de alta fidelidad está en `docs/prototipo/` (instrucciones, paleta y exportación a Figma en su `README.md`). Implementa el selector de rol simulado, el esqueleto por rol de 15.2 a 15.4, los tres flujos de 15.6 y la identidad visual de 15.9, con un control para simular respuestas del servidor (normal, conflicto y sin respuesta).
+El prototipo navegable de alta fidelidad está en `docs/prototipo/` (instrucciones, paleta y exportación a Figma en su `README.md`). Implementa el selector de rol simulado, el esqueleto por rol de 14.2 a 14.4, los tres flujos de 14.6 y la identidad visual de 14.9, con un control para simular respuestas del servidor (normal, conflicto y sin respuesta).
 
 También maqueta las pantallas fuera del núcleo para mostrar cómo se verá la versión final: postulación, mis turnos, ofertas, reportar y reparar una máquina, cambios por aprobar, cobertura, máquinas del laboratorio, administración de laboratorios, selección de asistentes con entrevista y decisión, asistentes con corrección de tope y baja, tarifas y uso de máquinas. Usan los mismos componentes y reglas de diseño que las del núcleo, entre ellas la prevención de errores (N-7): por ejemplo, "Tomar este turno" aparece deshabilitado si dejaría al asistente sobre su tope. Pero no tienen funcionalidad: cada una lo dice en un recuadro al inicio, y sus botones solo muestran el aviso "esta acción no se ejecuta en el prototipo".
 
-La aplicación real está en `frontend/` (React + TypeScript). Porta la hoja de estilos y la estructura de las pantallas del prototipo, pero con datos de la API: el selector de 15.7 lista los usuarios del Directorio de demostración, y los reintentos con la misma clave de solicitud son reales (ADR-0010). Diferencias: el panel del coordinador de soporte muestra solo los meses por cerrar y los laboratorios, y la tipografía Roboto se sirve desde el propio sitio en lugar de Google Fonts (R-3).
+La aplicación real está en `frontend/` (React + TypeScript). Porta la hoja de estilos y la estructura de las pantallas del prototipo, pero con datos de la API: el selector de 14.7 lista los usuarios del Directorio de demostración, y los reintentos con la misma clave de solicitud son reales (ADR-0010). Diferencias: el panel del coordinador de soporte muestra solo los meses por cerrar y los laboratorios, y la tipografía Roboto se sirve desde el propio sitio en lugar de Google Fonts (R-3).
 
 El frontend también incluye las maquetas, en `frontend/src/funcionalidades/maquetas/`, con las mismas pantallas que el prototipo más Mi turno, Pendientes del laboratorio y Avisos. Se ven como la versión final y se protegen con los roles que tendrán, pero no tienen funcionalidad:
 - **No llaman a la API.** La función de aptitud FF-5 impide que importen el cliente HTTP, así que no pueden cambiar datos de la base ni de las pantallas del núcleo.
@@ -321,7 +321,7 @@ El frontend también incluye las maquetas, en `frontend/src/funcionalidades/maqu
 - **Sus estilos de formulario van dentro del contenedor `.maqueta`**, para no alterar los formularios que sí funcionan.
 - **Las reglas de prevención** (traslape, tope semanal, plazo de 24 horas para ofrecer un turno) están en un presentador con pruebas propias.
 
-## 15.11 Evaluación heurística de las maquetas
+## 14.11 Evaluación heurística de las maquetas
 
 Antes de portar las maquetas al frontend se revisaron contra el material del curso: las 10 heurísticas de Nielsen, las leyes de Fitts, Hick, Miller y Jakob, los principios de Norman, la guía de componentes (un solo botón principal por pantalla, modal con salida clara, aviso flotante para confirmar sin interrumpir, botones de ícono con descripción, estados vacíos), la guía de tablas y reportes (cifras alineadas a la derecha, barras desde cero en lugar de gráficos de pastel, fecha y fuente de los datos, "sin datos" en lugar de un 0 engañoso) y WCAG 2.2 (contraste, objetivos táctiles, foco con teclado y estados que no dependen solo del color).
 
@@ -332,7 +332,7 @@ Severidad según la escala de Nielsen: 0 no es un problema, 1 cosmético, 2 meno
 | H-1 | Acciones irreversibles sin confirmación | Heurística 3 (control y libertad), heurística 5; N-9 | Rechazar un turno, marcar una máquina fuera de servicio, cerrar la convocatoria, rechazar una postulación, dar de baja | 3 | Modal que explica la consecuencia, con "Volver" como primer botón y el foco en él |
 | H-2 | El tablero de uso no decía de cuándo ni de dónde salen los datos, abreviaba "pts" y no distinguía un laboratorio sin datos de uno con 0 % | Heurística 1; guía de reportes (Few, Tufte) | Uso de máquinas | 2 | Línea con la fecha de cierre y la fuente, "puntos" completo y "Sin datos esta semana" sin barra |
 | H-3 | Varios botones principales en una misma lista | Heurística 8; ley de Hick; un solo botón principal por pantalla | Ofertas ("Tomar este turno"), Cambios por aprobar ("Aprobar") | 2 | Botones de cada elemento como secundarios |
-| H-4 | Celdas de la cuadrícula de 26 px: cumplen el mínimo de WCAG 2.2 (24 px), no el compromiso de 44 px para el celular | Ley de Fitts; WCAG 2.2; 15.2 | Postulación y detalle de una postulación | 2 | En pantallas táctiles (`pointer: coarse`) cada celda mide 44 px |
+| H-4 | Celdas de la cuadrícula de 26 px: cumplen el mínimo de WCAG 2.2 (24 px), no el compromiso de 44 px para el celular | Ley de Fitts; WCAG 2.2; 14.2 | Postulación y detalle de una postulación | 2 | En pantallas táctiles (`pointer: coarse`) cada celda mide 44 px |
 | H-5 | Flechas de semana solo con ícono, sin descripción al pasar el puntero | Heurística 6; guía de botones de ícono | Cobertura, Uso de máquinas | 1 | Descripción ("Semana anterior", "Semana siguiente") además de la etiqueta accesible |
 | H-6 | Un asistente con más horas programadas que su tope (su tope bajó a mitad de semestre, como en los datos de demostración del backend) aparecía sin ninguna advertencia | Heurística 1 (visibilidad del estado); heurística 9 | Asistentes y detalle de un asistente | 2 | Etiqueta "Sobre el tope" en la tabla y, en el detalle, un aviso que dice desde cuándo rige el tope, que esas horas no se pagan y qué hacer |
 | H-7 | Un texto trataba de usted y el resto de la aplicación tutea | Heurística 4 (consistencia) | Detalle de un asistente | 1 | "Úsalo cuando…" |
@@ -341,9 +341,9 @@ Severidad según la escala de Nielsen: 0 no es un problema, 1 cosmético, 2 meno
 
 Se verificó en el navegador que todas las rutas de las maquetas se muestran sin errores, que la confirmación enfoca "Volver" y devuelve el foco al cerrarse, que el aviso flotante aparece y desaparece solo, que a 375 px no hay desplazamiento horizontal y que las pantallas del núcleo (reservar, horario y cierre) siguen funcionando igual.
 
-## 15.12 Justificación de los componentes visuales
+## 14.12 Justificación de los componentes visuales
 
-Cada componente de las pantallas se eligió por un principio del curso. La tabla dice dónde aparece y por qué; la navegación ya se justificó en 15.1, los comportamientos comunes en 15.8 y los colores en 15.9.
+Cada componente de las pantallas se eligió por un principio del curso. La tabla dice dónde aparece y por qué; la navegación ya se justificó en 14.1, los comportamientos comunes en 14.8 y los colores en 14.9.
 
 | Componente | Dónde | Decisión | Fundamento |
 | --- | --- | --- | --- |
@@ -360,16 +360,190 @@ Cada componente de las pantallas se eligió por un principio del curso. La tabla
 | Hoja de confirmación (modal) | Cerrar el mes y las acciones irreversibles de las maquetas | Dice la consecuencia en una frase; "Volver" va primero y recibe el foco; se cierra con Escape o tocando fuera | Heurísticas 3 y 5; N-9; guía de modales (salida clara) |
 | Confirmación en la misma pantalla | Reserva creada, turno asignado, mes cerrado | El resultado reemplaza al formulario con los datos de lo que se hizo y la siguiente acción posible | Heurística 1; Norman (retroalimentación) |
 | Aviso flotante | Botones de las maquetas | Mensaje breve que no bloquea y desaparece solo | Guía de componentes (aviso no intrusivo para confirmar) |
-| Mensajes | Errores y avisos | Barra lateral de color más un texto en lenguaje sencillo con la salida; el rojo nunca es el texto | Heurística 9 y N-8; contraste de 15.9 |
+| Mensajes | Errores y avisos | Barra lateral de color más un texto en lenguaje sencillo con la salida; el rojo nunca es el texto | Heurística 9 y N-8; contraste de 14.9 |
 | Estado vacío | Listas sin elementos | Explica por qué está vacía y qué hacer, con un botón cuando hay una salida | Heurística 1; heurística 10 (ayuda en contexto) |
 | Tabla del cierre | Cierre de un mes | Cifras alineadas a la derecha y con dígitos del mismo ancho, líneas horizontales suaves, total al pie y la fila con horas sobre el tope resaltada con una marca, no solo color | Guía de tablas (Tufte: tinta para los datos); heurística 1 |
 | Barras de uso | Uso de máquinas | Barras horizontales desde cero con un solo color, la cifra al lado, el cambio contra la semana anterior y la fecha y fuente de los datos | Guía de reportes (Few: entender de un vistazo; barras, no pastel) |
 | Migas de pan y título | Escritorio | Dicen dónde está y permiten subir un nivel sin el botón atrás | Heurística 3 y N-5 |
 | Escala tipográfica | Todas | Roboto con una escala corta de tamaños; los títulos se distinguen por tamaño y peso, no por color | Jerarquía visual; legibilidad (ISO 9241-11, eficiencia) |
 
-## 15.13 Pendiente en esta sección
-- Prototipos de baja fidelidad (wireframes) para documentar la evolución del diseño.
-- Guía visual completa: grilla y componentes (Atomic Design).
-- Accesibilidad: textos alternativos y revisión con lector de pantalla según WCAG 2.2 (el contraste ya está en 15.9).
-- Confirmar con la Oficina de Comunicación y Mercadeo las reglas del "Manual de Web Institucional" y obtener el logotipo oficial.
-- Plan de medición con usuarios (tasa de éxito, tiempo en tarea y cuestionario SUS).
+## 14.13 Prototipos de baja fidelidad (wireframes)
+
+Antes del prototipo de alta fidelidad se bocetaron en baja fidelidad las tres pantallas del núcleo, sin color ni tipografía, para decidir solo la estructura: qué información va primero, qué se elige en qué orden y dónde queda la acción principal. Se muestran como quedaron después de la primera revisión.
+
+### Reservar una máquina (celular, 375 px)
+
+```text
+┌─────────────────────────────────┐
+│ Laboratorio 1 · Edificio B3  🔔 👤│  ← título y contexto
+├─────────────────────────────────┤
+│ Lunes 30 nov. Abierto 11–15 y   │  ← cuándo está abierto (N-2)
+│ 17–21.                          │
+│ Te quedan 6 h esta semana.      │  ← cupo antes de elegir
+│                                 │
+│ ¿A qué hora llegas?             │
+│ (11:30) (12:00) (12:30) (13:00) │  ← solo horas abiertas
+│ ¿Cuánto tiempo?                 │
+│ (30 min) (1 h) (1 h 30) (2 h)   │  ← solo duraciones posibles
+│                                 │
+│ Elige una máquina               │
+│ ┌──────── Pizarra ────────┐     │
+│ │ [01] [02]   [03] [04]   │     │  ← plano como la sala
+│ │ [05] [06]   [07] [▒08]  │     │     ▒ = fuera de servicio
+│ └─────────────────────────┘     │
+├─────────────────────────────────┤
+│ C1-03 · 17:00 a 19:00 [Reservar]│  ← barra fija: un solo botón
+├─────────────────────────────────┤
+│ Reservar  Mis reservas  Avisos  │  ← pestañas (≤ 5)
+└─────────────────────────────────┘
+```
+
+### Horario y asignación (escritorio, 1280 px)
+
+```text
+┌──────────┬───────────────────────────────────────────────────────────┐
+│ CompuLab │ Laboratorio 1 › Horario                         🔔  👤     │
+│          ├───────────────────────────────────────────────────────────┤
+│ Pendient.│ ‹ Semana del 30 nov al 6 dic ›              [Asignar turno]│
+│▌Horario  │ ■ Asignado  ▨ Pendiente  □ Libre  ▧ Ya pasó               │
+│ Cambios  │      lun   mar   mié   jue   vie   sáb   │ Asignar turno  │
+│ Cobertura│ 7:00 ████  ████  ████  ████  ████        │ Día  [mié 2  ▾]│
+│ Máquinas │ 11:00████  ████  ████  ████  ████        │ De [15▾] a [17▾]│
+│          │ 15:00 □    ████   ▓▓   ████   □          │ ○ Andrés · 8 h │
+│          │ 17:00████  ████  ████  ████  ████        │   fuera de disp.│
+│          │                                          │ ● Laura · 0 h  │
+│          │                                          │   disponible   │
+│          │                                          │ [Asignar turno]│
+└──────────┴──────────────────────────────────────────┴────────────────┘
+```
+
+### Cierre de un mes (escritorio)
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ Cierre mensual › Octubre de 2026                             │
+├─────────────────────────────────────────────────────────────┤
+│ ₡772 416,67   Total a 5 asistentes   [Descargar archivo]     │  ← la cifra primero
+│ ▌2 asistentes tienen horas que no se pagan.                  │  ← lo que requiere atención
+│ Asistente        Cat.  Normales  Recargo  No pagadas   Monto │
+│ ▌José Brenes      A       68 h      0 h      20 h   146 200  │  ← fila marcada con texto
+│   5 h sobre su tope en la semana del 5 oct.                  │
+│ María Solano      A       84 h      0 h       0 h   180 600  │
+│ Total                                               772 416  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Qué cambió del boceto a la alta fidelidad
+
+| Decisión del boceto | Cambio en la alta fidelidad | Por qué |
+| --- | --- | --- |
+| La máquina se elegía antes que la hora | Primero hora y duración, después la máquina | Con la hora elegida el plano solo ofrece máquinas libres (heurística 5) |
+| El formulario de asignación ocupaba toda la pantalla | Panel lateral que deja ver la cuadrícula | El coordinador ve la semana mientras decide (heurística 6) |
+| La lista de asistentes no decía nada de cada uno | Cada asistente muestra horas, tope y si la franja le calza | Prevenir el error antes de enviar (N-7) |
+| El cierre mostraba la tabla primero | El total y el aviso de horas no pagadas van arriba | Lectura de un vistazo (guía de reportes) |
+
+## 14.14 Guía visual: grilla, tokens y componentes
+
+La guía describe lo que ya está en `frontend/src/compartido/ui/estilos.css`; los colores y su contraste están en 14.9.
+
+### Grilla y puntos de quiebre
+
+| Ancho | Navegación | Contenido |
+| --- | --- | --- |
+| Menos de 768 px (celular) | Pestañas inferiores fijas, como máximo 5 | Una columna; margen lateral de 16 px; las acciones principales en una barra fija sobre las pestañas |
+| 768 a 1023 px (tableta) | Pestañas inferiores | Dos columnas cuando la pantalla lo pide (por ejemplo, los dos formularios de una decisión) |
+| 1024 px o más (escritorio) | Menú lateral fijo de 248 px | Contenido de hasta 1200 px; la cuadrícula del horario y su panel lado a lado |
+
+Además: `pointer: coarse` sube a 44 px los objetivos de la cuadrícula de disponibilidad y `prefers-reduced-motion` quita las animaciones.
+
+### Tokens
+
+| Grupo | Valores | Uso |
+| --- | --- | --- |
+| Tipografía | Roboto (servida desde el propio sitio); escala de 13, 14, 16, 20, 28 y 44 px (`--t-xs` a `--t-xxl`) | 16 px el texto; 20 y 28 px los títulos; 44 px solo para la hora del turno y el total del cierre |
+| Espaciado | 4, 8, 12, 16 y 28 px | 8 px entre botones y chips; 16 px entre elementos de una sección (`.pila`); 28 px entre secciones (`.pila-l`) |
+| Radio | 6 px (`--radio`) | Botones, campos, tarjetas y paneles |
+| Alto de una hora en el horario | 44 px (`--hora-alto`) | Cada franja es un objetivo táctil válido |
+| Color por rol | `--texto-color`, `--texto-suave`, `--tenue`, `--linea`, `--accion`, `--seleccion` y el rojo solo como acento | Las pantallas usan roles, no valores, para que un cambio de paleta toque un solo lugar |
+
+### Inventario de componentes (Atomic Design)
+
+| Nivel | Componentes | Dónde están |
+| --- | --- | --- |
+| Átomos | Botón (principal, secundario, texto, peligro), botón de ícono, ícono, chip, campo (`input`, `select`, `textarea`), etiqueta de estado, punto de leyenda | Clases `.boton`, `.icono-boton`, `.chip`, `.campo`, `.etiqueta`; componente `Icono` |
+| Moléculas | Selector segmentado, grupo de chips, medidor de cupo, mensaje (información, pendiente, error), puesto del plano con su cinta, celda del horario, fila de persona con su revisión | `.segmentado`, `.chips`, `.medidor`, `Mensaje`, `.puesto`, `.persona` |
+| Organismos | Plano del laboratorio, cuadrícula del horario, panel de asignación, tabla del cierre, hoja de confirmación, barra de acción, estado vacío, barras de uso | `.plano`, `.horario`, `.panel`, `table`, `Hoja`, `.barra-accion`, `Vacio`, `.barras` |
+| Plantillas | Esqueleto común: menú lateral o pestañas, encabezado con título, migas, campana y usuario | `Pagina` |
+| Páginas | Las pantallas de 14.5 con datos reales (núcleo) o de ejemplo (maquetas) | `funcionalidades/*/pantallas.tsx` |
+
+Regla para agregar una pantalla: se arma con piezas existentes; si hace falta una nueva, se agrega a `compartido/ui/` con su clase y se documenta en esta tabla, nunca con estilos sueltos dentro de la pantalla.
+
+## 14.15 Revisión de accesibilidad con lector de pantalla
+
+**Método.** Con la pila completa levantada en Docker se recorrieron las cuatro pantallas del núcleo (ingreso, reservar, horario y cierre del mes) y se inspeccionó el árbol de accesibilidad del navegador, que es lo que lee un lector de pantalla: nombre accesible de cada botón y enlace visible, etiqueta de cada campo, orden de los títulos, regiones (`main`, `nav`, `header`), regiones vivas, diálogos, tablas, íconos y foco con teclado.
+
+**Lo que cumple:**
+- Idioma de la página declarado (`lang="es"`) y un título distinto por pantalla ("Horario | CompuLab").
+- Un solo `h1` por pantalla y sin saltos de nivel en los títulos.
+- Todos los botones y enlaces visibles tienen nombre. Los que no tienen texto lo dicen con `aria-label`: cada puesto del plano dice su código y su estado ("C1-03, libre"), y cada celda libre del horario dice día, hora y estado ("lunes 30 de noviembre, 15:00, asignar turno").
+- Todos los campos tienen etiqueta asociada.
+- Los íconos son decorativos y están ocultos para el lector (`aria-hidden`); ninguna información depende solo de un ícono o un color.
+- Cada columna del horario es un grupo con el nombre del día, así el lector anuncia el día al entrar a sus turnos.
+- La hoja de confirmación es un diálogo modal (`role="dialog"`, `aria-modal`, título asociado), recibe el foco en "Volver" y lo devuelve al cerrarse.
+- Los mensajes usan `role="status"` y los errores `role="alert"`.
+- La tabla del cierre tiene título (`caption`) y encabezados con `scope`, y la fila con horas no pagadas lleva una nota en texto además de la marca visual.
+- El foco es visible al navegar con teclado (`:focus-visible`).
+
+**Hallazgos.** Severidad en la misma escala de 14.11.
+
+| # | Hallazgo | Criterio WCAG 2.2 | Severidad | Recomendación |
+| --- | --- | --- | --- | --- |
+| A-1 | No hay enlace "Saltar al contenido": con teclado hay que recorrer el menú lateral en cada pantalla. Las regiones `main` y `nav` sí permiten saltar con un lector de pantalla. | 2.4.1 Evitar bloques | 2 | Agregar un enlace oculto hasta recibir el foco, como primer elemento de `Pagina` |
+| A-2 | Algunos mensajes de resultado aparecen como un elemento nuevo con `role="status"`. Algunos lectores solo anuncian cambios dentro de una región viva que ya existía. | 4.1.3 Mensajes de estado | 2 | Una región viva permanente en `Pagina` que reciba el texto del resultado |
+| A-3 | Los turnos de la cuadrícula del horario no reciben el foco. Se leen al recorrer la página con el lector, pero no con la tecla Tab. En el núcleo no tienen acción, por eso no es una barrera. | 2.1.1 Teclado | 1 | Cuando los turnos tengan acciones (reasignar, ver detalle), hacerlos botones |
+
+Queda por hacer una prueba con lectores de pantalla reales (NVDA en Windows y TalkBack en Android) y con personas que los usan a diario. Va dentro del plan de 14.16.
+
+## 14.16 Plan de medición con usuarios
+
+**Objetivo.** Comprobar con usuarios reales que las tres tareas del núcleo cumplen los atributos de usabilidad del curso (ISO 9241-11: eficacia, eficiencia y satisfacción) y encontrar los problemas que la evaluación heurística no ve.
+
+**Participantes.** Cinco por perfil, que según Nielsen bastan para encontrar la mayoría de los problemas de una ronda: estudiantes de la Escuela, asistentes, coordinadores de laboratorio y el coordinador de soporte (o quien lo reemplace). Se incluye al menos una persona que use lector de pantalla.
+
+**Tareas y metas.**
+
+| Perfil | Tarea | Éxito | Tiempo meta |
+| --- | --- | --- | --- |
+| Estudiante | Reservar una máquina para mañana de 17:00 a 19:00 | La reserva queda creada para esa franja | ≤ 90 s |
+| Estudiante | Encontrar a qué hora tiene que presentarse | Dice la hora límite sin ayuda | ≤ 30 s |
+| Coordinador de laboratorio | Asignar un turno libre a un asistente que no pase su tope | El turno queda asignado a alguien válido al primer intento | ≤ 2 min |
+| Coordinador de laboratorio | Explicar por qué no puede asignar un turno a cierto asistente | Nombra la regla (tope, traslape o disponibilidad) | ≤ 30 s |
+| Coordinador de soporte | Cerrar el mes anterior y descargar el archivo para Becas | Cierre hecho y archivo descargado | ≤ 2 min |
+| Coordinador de soporte | Decir quién tiene horas que no se pagan y por qué | Nombra a los asistentes y el motivo | ≤ 45 s |
+
+**Métricas.**
+- **Eficacia:** tasa de éxito por tarea (meta ≥ 80 %) y errores por tarea.
+- **Eficiencia:** tiempo en tarea (mediana contra la meta de la tabla).
+- **Satisfacción:** una pregunta de facilidad después de cada tarea (escala de 1 a 7) y el cuestionario SUS al final.
+
+**Cuestionario SUS.** Diez afirmaciones con escala de 1 (muy en desacuerdo) a 5 (muy de acuerdo):
+1. Creo que me gustaría usar CompuLab con frecuencia.
+2. Encontré CompuLab innecesariamente complicado.
+3. Me pareció fácil de usar.
+4. Creo que necesitaría ayuda de alguien con conocimientos técnicos para usarlo.
+5. Las funciones de CompuLab están bien integradas.
+6. Encontré demasiadas inconsistencias.
+7. Creo que la mayoría de las personas aprendería a usarlo muy rápido.
+8. Me pareció muy incómodo de usar.
+9. Me sentí con confianza al usarlo.
+10. Tuve que aprender muchas cosas antes de poder usarlo.
+
+Puntaje: a las afirmaciones impares se les resta 1 y a 5 se le resta el valor de las pares; la suma se multiplica por 2,5 (de 0 a 100). Meta: promedio ≥ 75; menos de 68 (el promedio de referencia) obliga a rediseñar antes de la siguiente versión.
+
+**Procedimiento.** Sesiones individuales de 30 minutos, en el celular para estudiantes y asistentes y en computadora para los coordinadores, con la versión de demostración y su hora simulada. Se pide pensar en voz alta y el moderador no ayuda salvo que la persona se rinda (cuenta como fracaso). Antes se pide consentimiento para tomar notas; no se graban caras ni se guardan datos personales.
+
+**Análisis.** Cada problema observado se registra con la tarea, cuántos participantes lo tuvieron y su severidad (escala de 14.11). Los de severidad 3 y 4 se corrigen antes de la siguiente versión y se vuelve a medir con otros cinco participantes.
+
+## 14.17 Pendiente en esta sección
+- Confirmar con la Oficina de Comunicación y Mercadeo del TEC las reglas del "Manual de Web Institucional" y obtener el logotipo oficial. Depende de una gestión de la Escuela con esa oficina.
+- Ejecutar el plan de 14.16 con usuarios reales, incluida la prueba con NVDA y TalkBack, y corregir los hallazgos A-1 y A-2 de 14.15.

@@ -1,10 +1,10 @@
-# 4. Casos de uso
+# 2. Casos de uso
 
 > Responde: ¿qué objetivo viene a cumplir cada actor, qué puede salir mal y qué garantiza el sistema?
 > Formato: plantilla de Cockburn (nivel objetivo de usuario) y contratos de operación al estilo de Larman (poscondiciones en pasado).
 > Versión 2026-11-24.
 
-## 4.1 Catálogo
+## 2.1 Catálogo
 
 Todos los casos están al nivel **objetivo de usuario**: un actor, un objetivo, una sentada. Iniciar sesión, validar el carné o vencer una oferta no son casos de uso sino pasos o reglas (RF-01, RN-11, RN-18).
 
@@ -70,11 +70,11 @@ flowchart LR
     REL --- CU14
 ```
 
-Leyenda: figura rectangular = actor; óvalo = caso de uso; línea = el actor participa en el caso de uso; recuadro = frontera del sistema; ★ = núcleo ejecutable. El coordinador de soporte puede hacer todo lo del coordinador de laboratorio sobre cualquier laboratorio (2.3 de `02-requerimientos.md`); no se dibuja para no saturar el diagrama.
+Leyenda: figura rectangular = actor; óvalo = caso de uso; línea = el actor participa en el caso de uso; recuadro = frontera del sistema; ★ = núcleo ejecutable. El coordinador de soporte puede hacer todo lo del coordinador de laboratorio sobre cualquier laboratorio (1.2.3 de `01-requerimientos-contexto-y-alcance.md`); no se dibuja para no saturar el diagrama.
 
 ---
 
-## 4.2 CU-06 · Asignar un turno a un asistente
+## 2.2 CU-06 · Asignar un turno a un asistente
 
 | Campo | Contenido |
 | --- | --- |
@@ -140,7 +140,7 @@ Una sola operación del sistema para el caso de uso. La aceptación del asistent
 | Caso de uso | CU-06 Asignar un turno a un asistente |
 | Precondiciones | El actor está autenticado. Existen un laboratorio con `idLaboratorio` y un asistente con `idAsistente`. `claveSolicitud` no viene vacía. |
 | Poscondiciones (si no existía un turno con esa `claveSolicitud`; si existía, no cambia nada y se devuelve ese turno) | **P1** Se creó una instancia `t` de `Turno`.<br>**P2** `t.fecha`, `t.horaInicio` y `t.horaFin` fueron asignados con los valores recibidos.<br>**P3** Se formó una asociación entre `t` y el laboratorio.<br>**P4** Se formó una asociación entre `t` y el asistente, como único responsable.<br>**P5** `t.estado` fue asignado a `ASIGNADO` si la franja está dentro de la disponibilidad declarada, o a `PENDIENTE_ACEPTACION` si no lo está.<br>**P6** Si `t.estado` es `PENDIENTE_ACEPTACION`, se creó un aviso para el asistente.<br>**P7** `t.claveSolicitud` fue asignada con la clave recibida. |
-| Invariantes (se mantienen aun con solicitudes simultáneas, ADR-0009) | **I1** Ningún asistente tiene dos turnos que se traslapen entre los que ocupan su franja (todos los estados salvo `VACANTE` y `DESCARTADO`, 10.5).<br>**I2** En ninguna semana la suma de esos turnos de un asistente supera su tope.<br>**I3** Ningún laboratorio tiene dos turnos que se traslapen.<br>**I4** Todo turno tiene exactamente un responsable.<br>**I5** No existen dos turnos con la misma clave de solicitud del mismo usuario. |
+| Invariantes (se mantienen aun con solicitudes simultáneas, ADR-0009) | **I1** Ningún asistente tiene dos turnos que se traslapen entre los que ocupan su franja (todos los estados salvo `VACANTE` y `DESCARTADO`, 9.5).<br>**I2** En ninguna semana la suma de esos turnos de un asistente supera su tope.<br>**I3** Ningún laboratorio tiene dos turnos que se traslapen.<br>**I4** Todo turno tiene exactamente un responsable.<br>**I5** No existen dos turnos con la misma clave de solicitud del mismo usuario. |
 | Excepciones | Las de la tabla de extensiones. Ninguna deja un turno a medio registrar y todas llegan al usuario como respuesta de negocio (403, 409 o 422), nunca como error interno. |
 
 ### Pruebas que se derivan
@@ -148,7 +148,7 @@ Al menos 1 (escenario) + 7 (poscondiciones) + 11 (extensiones): `test_cu06_escen
 
 ---
 
-## 4.3 CU-11 · Reservar una máquina
+## 2.3 CU-11 · Reservar una máquina
 
 | Campo | Contenido |
 | --- | --- |
@@ -225,7 +225,7 @@ Al menos 1 (escenario) + 7 (poscondiciones) + 12 (extensiones): `test_cu11_escen
 
 ---
 
-## 4.4 CU-14 · Cerrar el mes
+## 2.4 CU-14 · Cerrar el mes
 
 | Campo | Contenido |
 | --- | --- |
@@ -302,7 +302,7 @@ Al menos 1 (escenario) + 8 (poscondiciones) + 12 (extensiones): `test_cu14_escen
 
 ---
 
-## 4.5 Fichas breves (se diseñan, no se programan en esta entrega)
+## 2.5 Fichas breves (se diseñan, no se programan en esta entrega)
 
 Se completarán con escenario y extensiones conforme avance el diseño.
 

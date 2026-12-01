@@ -1,5 +1,5 @@
 /* CompuLab · prototipo navegable
-   Implementa la navegación por rol de docs/diseno-ux-ui.md con rutas por hash (#/ruta),
+   Implementa la navegación por rol con rutas por hash (#/ruta),
    para que funcione abriendo index.html directamente y cada pantalla tenga su propia URL. */
 (function () {
   "use strict";
@@ -280,7 +280,7 @@
   }
   function opcion(v, t) { return '<option value="' + v + '"' + (estado.escenario === v ? " selected" : "") + ">" + t + "</option>"; }
 
-  /* ================= Ingreso (selector de rol simulado, 15.7) ================= */
+  /* ================= Ingreso (selector de rol simulado) ================= */
 
   function vIngresar() {
     return '<main class="ingreso"><div class="ingreso__caja">' +
@@ -1334,7 +1334,7 @@
     servidor(null, { titulo: "Alguien acaba de reservar " + idM + " para ese horario.", texto: "Elige otra máquina; la lista ya está actualizada." })
       .then(function manejarRespuesta(res) {
         if (res.reintentar) {
-          // Mismo intento, misma clave (ADR-0010): el servidor devuelve la reserva sin duplicarla.
+          // Mismo intento, misma clave: el servidor devuelve la reserva sin duplicarla.
           R.reintento = true; render();
           return servidor(null, null, true).then(function (r2) { R.reintento = false; return manejarRespuesta(r2); });
         }

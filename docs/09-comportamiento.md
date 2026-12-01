@@ -1,10 +1,10 @@
-# 10. Comportamiento
+# 9. Comportamiento
 
 > Responde: ¿qué objetos colaboran para cumplir cada caso de uso, en qué orden, y qué estados recorren las entidades?
-> Es la realización de los casos de uso: cada mensaje se rastrea a un paso del escenario o a una extensión de `04-casos-de-uso.md`. Un mensaje que no se puede rastrear sobra, o el escenario está incompleto.
+> Es la realización de los casos de uso: cada mensaje se rastrea a un paso del escenario o a una extensión de `02-casos-de-uso.md`. Un mensaje que no se puede rastrear sobra, o el escenario está incompleto.
 > Versión 2026-11-24. Completo para el núcleo ejecutable (CU-06, CU-11, CU-14); el resto se completará.
 
-## 10.1 Quién recibe cada evento del sistema
+## 9.1 Quién recibe cada evento del sistema
 
 Un controlador por caso de uso (patrón Controlador de GRASP): una clase de la capa de aplicación con un único método público `ejecutar()`. Coordina; las reglas viven en el dominio.
 
@@ -16,7 +16,7 @@ Un controlador por caso de uso (patrón Controlador de GRASP): una clase de la c
 
 `AsignarTurno` y `CerrarMes` tienen siete dependencias, por encima de las cinco que el material marca como señal de alerta. Se revisó: `UnidadDeTrabajo`, `Notificador` y `Reloj` son técnicas y comunes a todo caso de uso que cambia estado; las otras cuatro son las que el caso de uso necesita. No se parten en dos casos de uso porque el actor tiene un solo objetivo.
 
-## 10.2 CU-06 · Asignar un turno
+## 9.2 CU-06 · Asignar un turno
 
 ```mermaid
 ---
@@ -89,7 +89,7 @@ sequenceDiagram
 
 Dónde vive cada regla: traslape y tope en `AgendaDelAsistente` (es quien conoce todos los turnos del asistente en la semana); franja ocupada en `AgendaDelLaboratorio`; forma válida del turno (un responsable, inicio < fin, mismo día) en el constructor de `Turno`. `AsignarTurno` solo coordina.
 
-## 10.3 CU-11 · Reservar una máquina
+## 9.3 CU-11 · Reservar una máquina
 
 ```mermaid
 ---
@@ -151,7 +151,7 @@ sequenceDiagram
 
 Los pasos 1 y 2 del escenario (consultar disponibilidad) son otra operación del sistema, `ConsultarDisponibilidad`, sin cambio de estado.
 
-## 10.4 CU-14 · Cerrar el mes
+## 9.4 CU-14 · Cerrar el mes
 
 ```mermaid
 ---
@@ -212,7 +212,7 @@ sequenceDiagram
 
 El archivo se genera **antes** de guardar para que el cierre quede completo o no quede (garantía mínima), y el aviso va **de último** porque es lo único que no se puede deshacer. El cálculo no aparece como mensajes sueltos: ocurre dentro de `LiquidacionDelAsistente`, que tiene los datos.
 
-## 10.5 Máquinas de estado
+## 9.5 Máquinas de estado
 
 ### Turno
 

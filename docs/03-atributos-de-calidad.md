@@ -1,11 +1,11 @@
-# 5. Atributos de calidad
+# 3. Atributos de calidad
 
 > Responde: ¿cómo debe comportarse CompuLab, medido de forma comprobable, y qué decisiones lo sostienen o lo ponen en riesgo?
 > Formato: escenarios de seis partes (fuente, estímulo, artefacto, entorno, respuesta, medida), clasificados según ISO/IEC 25010:2023, priorizados con un árbol de utilidad y analizados con los resultados del método ATAM.
 > Las medidas son objetivos del equipo; requieren validación con la Escuela.
 > Versión 2026-11-24 (revisión 1).
 
-## 5.1 Árbol de utilidad
+## 3.1 Árbol de utilidad
 
 Cada hoja lleva (importancia para el negocio, dificultad técnica). Las (A, A) reciben atención temprana.
 
@@ -45,7 +45,7 @@ Leyenda: óvalo = raíz; rectángulo = característica ISO 25010 o escenario (ho
 | QA-5 | Mantenibilidad · modificabilidad | A | B | Sí (ADR-0005) |
 | QA-8 | Capacidad de interacción · uso en móvil | M | B | Parcial (frontend) |
 
-## 5.2 Escenarios
+## 3.2 Escenarios
 
 ### QA-1 · Tiempo de respuesta
 | Parte | Valor |
@@ -55,7 +55,18 @@ Leyenda: óvalo = raíz; rectángulo = característica ISO 25010 o escenario (ho
 | Artefacto | Backend de CompuLab |
 | Entorno | Operación normal en semestre, 100 usuarios concurrentes |
 | Respuesta | Procesa la operación y responde con el resultado o el error de regla |
-| Medida | p95 ≤ 1 s; consultas de horario y disponibilidad p95 ≤ 500 ms. Presupuesto de latencia en `07-arquitectura.md` (7.6) |
+| Medida | p95 ≤ 1 s; consultas de horario y disponibilidad p95 ≤ 500 ms. Presupuesto de latencia en `05-arquitectura.md` (5.6) |
+
+**Medición (2026-11-30).** Con `backend/scripts/medir-tiempos.mjs` contra la pila completa de Docker (Nginx, backend y PostgreSQL 14 con los datos de demostración), en una computadora de desarrollo con 12 núcleos y 8 GB para Docker. Se mantuvieron 100 solicitudes en curso a la vez, sin pausas entre una y otra: más exigente que 100 personas, que piensan entre clic y clic. Fueron 1000 solicitudes por escenario. Las reservas y asignaciones que chocaban con una regla respondieron con su error (409 o 422), que también es una respuesta completa según el escenario.
+
+| Escenario | p50 | p95 | p99 | Máximo | Meta p95 | Resultado |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Consultar disponibilidad | 290 ms | 362 ms | 466 ms | 515 ms | 500 ms | Cumple |
+| Consultar el horario | 295 ms | 396 ms | 414 ms | 418 ms | 500 ms | Cumple |
+| Reservar una máquina | 207 ms | 226 ms | 236 ms | 247 ms | 1 s | Cumple |
+| Asignar un turno | 223 ms | 244 ms | 250 ms | 260 ms | 1 s | Cumple |
+
+Para repetirla: levantar la pila con `docker compose up` y correr `node scripts/medir-tiempos.mjs http://localhost:8080 100 1000` dentro de `backend/`, siempre contra una base de pruebas, porque guarda las reservas y turnos que pasan las reglas. No mide la red del usuario ni la latencia del Directorio real (RA-1).
 
 ### QA-2 · Disponibilidad y recuperación
 | Parte | Valor |
@@ -115,7 +126,7 @@ Leyenda: óvalo = raíz; rectángulo = característica ISO 25010 o escenario (ho
 | Artefacto | Backend (capa de aplicación) |
 | Entorno | Operación normal |
 | Respuesta | Rechaza la operación sin cambiar nada, aunque la petición no venga de la interfaz, y registra el intento en la bitácora de seguridad (usuario, operación, recurso, hora e identificador de solicitud) |
-| Medida | 100 % de los intentos de la matriz 2.3 denegados y 100 % registrados, verificado con pruebas de permisos |
+| Medida | 100 % de los intentos de la matriz 1.2.3 denegados y 100 % registrados, verificado con pruebas de permisos |
 
 ### QA-8 · Uso en el celular
 | Parte | Valor |
@@ -137,7 +148,7 @@ Leyenda: óvalo = raíz; rectángulo = característica ISO 25010 o escenario (ho
 | Respuesta | Quien ya tiene sesión sigue operando sin interrupción. Los nuevos inicios de sesión fallan cerrado con un mensaje claro; tras 5 fallos seguidos se abre el interruptor 30 s y se responde al instante (ADR-0011) |
 | Medida | 100 % de las operaciones de usuarios con sesión siguen funcionando; el rechazo de un nuevo inicio llega en ≤ 3 s (≤ 100 ms con el interruptor abierto); 0 accesos sin identidad verificada |
 
-## 5.3 Resultados del análisis (ATAM)
+## 3.3 Resultados del análisis (ATAM)
 
 ### Riesgos — decisiones o incertidumbres que pueden impedir un escenario
 | ID | Riesgo | Escenario | Tratamiento |
@@ -172,16 +183,16 @@ Leyenda: óvalo = raíz; rectángulo = característica ISO 25010 o escenario (ho
 | C-3 | Disponibilidad (QA-2) frente a la simplicidad pedida | Reinicio automático sin réplicas; recuperación de hasta 1 minuto (ADR-0004). |
 | C-4 | Comprobabilidad (QA-6) frente a cantidad de archivos | Puertos e interfaces en cada módulo (ADR-0001). |
 
-## 5.4 Tácticas asociadas
+## 3.4 Tácticas asociadas
 
 | QA | Tácticas | Dónde se ve |
 | --- | --- | --- |
-| QA-1 | Índices por asistente-fecha, laboratorio-fecha y máquina-fecha; transacciones cortas; presupuesto de latencia | `07-arquitectura.md` (7.6) y `16-diseno-bd.md` (16.7) |
+| QA-1 | Índices por asistente-fecha, laboratorio-fecha y máquina-fecha; transacciones cortas; presupuesto de latencia | `05-arquitectura.md` (5.6) y `15-diseno-bd.md` (15.7) |
 | QA-2 | `restart: unless-stopped`, healthchecks, volumen persistente, respaldo diario, tareas que procesan lo pendiente | `docker-compose.yml`, ADR-0003, ADR-0004 |
-| QA-3 | Base de datos y contenedores dedicados, límites de memoria, sesión propia | `07-arquitectura.md`, ADR-0008 |
+| QA-3 | Base de datos y contenedores dedicados, límites de memoria, sesión propia | `05-arquitectura.md`, ADR-0008 |
 | QA-4 | Bloqueo por asistente, restricciones `EXCLUDE` y de unicidad, transacción por caso de uso, claves de solicitud | ADR-0009, ADR-0010 |
 | QA-5 | Tarifas y recargo como datos con vigencia; copia en cada cierre | ADR-0005 |
-| QA-6 | Puertos y adaptadores; reloj inyectado; funciones de aptitud | ADR-0001, `07-arquitectura.md` (7.5) |
-| QA-7 | Verificación de rol y laboratorio en cada caso de uso; bitácora de seguridad con identificador de solicitud | `08-componentes.md`, `07-arquitectura.md` (7.8) |
-| QA-8 | Diseño móvil primero para la vista del asistente | `diseno-ux-ui.md` (N-10, 15.2) y `frontend/` |
-| QA-9 | Tiempo de espera, un reintento con espera aleatoria, interruptor, fallar cerrado, sesión propia | ADR-0008, ADR-0011, `08-componentes.md` |
+| QA-6 | Puertos y adaptadores; reloj inyectado; funciones de aptitud | ADR-0001, `05-arquitectura.md` (5.5) |
+| QA-7 | Verificación de rol y laboratorio en cada caso de uso; bitácora de seguridad con identificador de solicitud | `07-componentes.md`, `05-arquitectura.md` (5.8) |
+| QA-8 | Diseño móvil primero para la vista del asistente | `14-diseno-ux-ui.md` (N-10, 14.2) y `frontend/` |
+| QA-9 | Tiempo de espera, un reintento con espera aleatoria, interruptor, fallar cerrado, sesión propia | ADR-0008, ADR-0011, `07-componentes.md` |

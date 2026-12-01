@@ -525,7 +525,7 @@ a.mes:hover { border-color: var(--azul); background: var(--seleccion); }
 }
 .aviso-flotante[hidden] { display: none; }
 @media (min-width: 1024px) { .aviso-flotante { bottom: 24px; } }
-/* En pantallas táctiles, cada celda llega a 44 px de alto (15.2); con mouse basta el mínimo de WCAG 2.2 (24 px). */
+/* En pantallas táctiles, cada celda llega a 44 px de alto; con mouse basta el mínimo de WCAG 2.2 (24 px). */
 @media (pointer: coarse) {
   .cuadricula button { height: 44px; }
   .cuadricula__hora { line-height: 44px; }

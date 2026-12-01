@@ -1,4 +1,4 @@
-# 7. Arquitectura
+# 5. Arquitectura
 
 > Responde: ¿cómo está armado CompuLab, qué se despliega, qué corre al mismo tiempo, cómo se organiza el código, qué reglas no se pueden romper y dónde se toca para cambiar algo?
 > Vistas según 4+1 (lógica, procesos, desarrollo, física + escenarios) y C4 (niveles 1 a 3).
@@ -6,14 +6,14 @@
 
 | Pregunta de quien lee | Sección |
 | --- | --- |
-| ¿Qué se despliega y con qué se habla? | 7.2 Contenedores (C4 nivel 2) |
-| ¿Dónde toco para cambiar esto? | 7.3 Desarrollo y 7.10 Guía de cambios frecuentes |
-| ¿Qué corre al mismo tiempo y cuánto tarda? | 7.6 Procesos |
-| ¿Qué pasa si se cae algo? | 7.7 Física y `05-atributos-de-calidad.md` |
-| ¿Qué hace cada pieza por dentro? | `08-componentes.md` (vista lógica, C4 nivel 3) |
+| ¿Qué se despliega y con qué se habla? | 5.2 Contenedores (C4 nivel 2) |
+| ¿Dónde toco para cambiar esto? | 5.3 Desarrollo y 5.10 Guía de cambios frecuentes |
+| ¿Qué corre al mismo tiempo y cuánto tarda? | 5.6 Procesos |
+| ¿Qué pasa si se cae algo? | 5.7 Física y `03-atributos-de-calidad.md` |
+| ¿Qué hace cada pieza por dentro? | `07-componentes.md` (vista lógica, C4 nivel 3) |
 | ¿Por qué se hizo así? | `adr/` |
 
-## 7.1 Estilo arquitectónico
+## 5.1 Estilo arquitectónico
 
 Se combinan tres estilos, cada uno elegido por un driver:
 
@@ -25,7 +25,7 @@ Se combinan tres estilos, cada uno elegido por un driver:
 
 Otras decisiones estructurales: tareas programadas dentro del backend (ADR-0003), disponibilidad con reinicio automático sin réplicas (ADR-0004), control de concurrencia por asistente y con restricciones en la base (ADR-0009).
 
-## 7.2 Vista de contenedores (C4 nivel 2)
+## 5.2 Vista de contenedores (C4 nivel 2)
 
 ```mermaid
 ---
@@ -71,7 +71,7 @@ Leyenda: rectángulo = contenedor o sistema; cilindro = base de datos; línea co
 | Oficina de Becas / Planilla | Transferencia de archivo (CSV) | Becas no usa el sistema ni expone API; recibe un archivo al mes. | No hay confirmación automática de recepción; la entrega la hace el coordinador de soporte. | ADR-0007 |
 | Correo institucional (SMTP) | Envío diferido (el aviso se guarda en la transacción y se envía después) | Nadie debe esperar a que salga un correo, y una caída del correo no debe impedir reservar. | Estado intermedio "aviso pendiente"; un correo enviado no se puede deshacer, por eso se envía después de confirmar. | — |
 
-## 7.3 Vista de desarrollo: organización del código
+## 5.3 Vista de desarrollo: organización del código
 
 La estructura de carpetas dice qué hace el sistema: se organiza por módulo de negocio, no por tipo técnico.
 
@@ -119,14 +119,14 @@ frontend/
 │   │   ├── cierre-mensual/       CU-14
 │   │   └── maquetas/             pantallas fuera del núcleo: datos de ejemplo, sin llamar a la API
 │   ├── compartido/
-│   │   ├── api/                  cliente HTTP (errores de 8.7, reintento con la misma Idempotency-Key), tipos del contrato
+│   │   ├── api/                  cliente HTTP (errores de 7.7, reintento con la misma Idempotency-Key), tipos del contrato
 │   │   └── ui/                   estilos del TEC (portados del prototipo), componentes y formato de fechas y colones
 │   └── app/                      rutas, sesión, hora oficial, navegación por rol y esqueleto
 ├── nginx/                        configuración: sirve el build, reenvía /api al backend, cabeceras de seguridad
 └── Dockerfile                    compila con Vite y sirve con nginx:1.28-alpine
 ```
 
-Las rutas, el menú de cada rol y los flujos de pantalla están definidos en `diseno-ux-ui.md`.
+Las rutas, el menú de cada rol y los flujos de pantalla están definidos en `14-diseno-ux-ui.md`.
 
 Patrón *Humble Object*: el **presentador** convierte la respuesta de la API en un modelo de vista (fechas legibles, colones formateados, mensajes de error en lenguaje sencillo) y se prueba sin renderizar; la **vista** (componente React) solo muestra el modelo de vista.
 
@@ -141,7 +141,7 @@ Todas las fechas y horas salen del texto ISO con desfase `-06:00` que envía la 
 | `database/migrations/` | Scripts Flyway `V1__descripcion.sql`, `V2__…`. Única fuente del esquema. |
 | `docs/` | Este documento de diseño, `docs/adr/` con las decisiones y `docs/prototipo/` con el prototipo navegable. |
 
-## 7.4 Regla de dependencias
+## 5.4 Regla de dependencias
 
 ```mermaid
 ---
@@ -162,7 +162,7 @@ Leyenda: rectángulo = capa o paquete; flecha = dependencia de código fuente (q
 4. Un módulo **no importa a otro módulo**. Si `reservas` necesita saber si un laboratorio está abierto, declara un puerto requerido (`CoberturaDeLaboratorio`) y `arranque/` lo conecta con la interfaz provista de `horarios`. Así cada módulo se prueba solo y no hay ciclos.
 5. Entre capas solo viajan **DTOs simples**: ni objetos de Fastify ni filas de la base llegan a los casos de uso.
 
-## 7.5 Funciones de aptitud
+## 5.5 Funciones de aptitud
 
 Se verifican con dependency-cruiser en `npm test`; si alguna falla, el build falla. Cada una tiene una prueba en `tests/aptitud/` que crea un archivo con una violación a propósito y exige que la herramienta la reporte.
 
@@ -176,7 +176,7 @@ Se verifican con dependency-cruiser en `npm test`; si alguna falla, el build fal
 
 El núcleo ejecutable implementa al menos FA-1 y FA-2 (R-9).
 
-## 7.6 Vista de procesos
+## 5.6 Vista de procesos
 
 ### Qué corre y cuándo
 | Elemento en ejecución | Dónde | Concurrencia |
@@ -235,7 +235,7 @@ Leyenda: participante = proceso o componente en ejecución; flecha continua = ll
 | Serialización de la respuesta | 10 ms |
 | Margen (espera por bloqueo, picos) | 680 ms |
 
-## 7.7 Vista física (despliegue)
+## 5.7 Vista física (despliegue)
 
 ```mermaid
 ---
@@ -265,39 +265,39 @@ Leyenda: recuadro exterior = servidor físico; recuadro interior = red de Docker
 - Respaldo diario con `pg_dump` (QA-2).
 - Variables de entorno en `.env` (no se versiona); plantilla en `.env.example`.
 
-## 7.8 Decisiones transversales
+## 5.8 Decisiones transversales
 
 | Tema | Decisión |
 | --- | --- |
 | Hora oficial | El puerto `Reloj` devuelve la hora del **sistema operativo del servidor del backend, sincronizado por NTP** con el servidor de hora del TEC, expresada en `America/Costa_Rica` (UTC−6, sin horario de verano). Las marcas de asistencia, las reservas y los vencimientos usan la hora del servidor al recibir la solicitud, **nunca la del celular**. En la API las fechas viajan en ISO-8601 con desfase (`2026-11-24T18:00:00-06:00`); en la base, `timestamptz`. |
 | Dinero | Colones en céntimos enteros (`Dinero`), nunca números de punto flotante (RN-27); toda cifra de dinero viaja con su moneda (`CRC`). |
-| Errores | Cada regla que falla lanza un error de dominio con nombre propio (los de las tablas de extensiones). La capa HTTP lo traduce a un código y un cuerpo JSON uniforme (`08-componentes.md`); nunca se responde 500 por una regla de negocio. |
+| Errores | Cada regla que falla lanza un error de dominio con nombre propio (los de las tablas de extensiones). La capa HTTP lo traduce a un código y un cuerpo JSON uniforme (`07-componentes.md`); nunca se responde 500 por una regla de negocio. |
 | Concurrencia | Una transacción por caso de uso que cambia estado; bloqueo por asistente y restricciones en la base según ADR-0009. |
 | Idempotencia | Las operaciones de creación llevan una clave de solicitud generada por el frontend (ADR-0010). |
 | Identidad y autorización | El backend autentica contra el Directorio, emite su propia sesión de 8 h (cookie `httpOnly`) y guarda los roles (ADR-0008, ADR-0011). Cada caso de uso recibe el usuario actual y verifica su permiso (QA-7). En el núcleo ejecutable el usuario actual lo provee un doble. |
 | Trazas correlacionadas | Nginx genera `X-Request-Id` si no viene; el backend lo propaga, lo escribe en cada línea de bitácora (pino, JSON) y lo devuelve en la cabecera y en el cuerpo de error (`idSolicitud`). Con ese número se encuentra una operación en segundos. |
 | Bitácora de seguridad | Cada intento denegado por permisos se registra con usuario, operación, recurso, hora e `idSolicitud` (QA-7). |
-| Avisos | Los casos de uso llaman al puerto `Notificador`; el aviso se guarda en la misma transacción y el correo sale después con reintentos (7.6). |
+| Avisos | Los casos de uso llaman al puerto `Notificador`; el aviso se guarda en la misma transacción y el correo sale después con reintentos (5.6). |
 | Trazabilidad en el código | Comentarios `// CU-06 paso 4`, `// ext 4a`, `// RN-07`; nombres de pruebas con el código del camino que cubren. |
 
-## 7.9 Escenario que amarra las vistas (+1)
+## 5.9 Escenario que amarra las vistas (+1)
 
 **CU-11 bajo QA-4:** dos estudiantes reservan la misma máquina en la misma franja en el mismo segundo.
 
 | Vista | Cómo se ve el escenario |
 | --- | --- |
-| Lógica (`08-componentes.md`) | `ReservarMaquina` (módulo reservas) pide la cobertura a `CoberturaDeLaboratorio` (horarios) y guarda por `RepositorioReservas`; la regla "máquina libre" vive en el dominio de reservas. |
-| Procesos (7.6) | Dos peticiones concurrentes, cada una en su transacción. Ambas validan con éxito; al confirmar, la restricción `EXCLUDE` por máquina rechaza a la segunda, que se traduce a `MaquinaNoDisponible` (409). |
-| Desarrollo (7.3) | El código está en `src/modulos/reservas/`; el puente hacia horarios en `src/arranque/`. Ninguno importa al otro (FA-2). |
-| Física (7.7) | Ambas peticiones llegan al único contenedor `backend` y la restricción vive en el contenedor `db`. |
+| Lógica (`07-componentes.md`) | `ReservarMaquina` (módulo reservas) pide la cobertura a `CoberturaDeLaboratorio` (horarios) y guarda por `RepositorioReservas`; la regla "máquina libre" vive en el dominio de reservas. |
+| Procesos (5.6) | Dos peticiones concurrentes, cada una en su transacción. Ambas validan con éxito; al confirmar, la restricción `EXCLUDE` por máquina rechaza a la segunda, que se traduce a `MaquinaNoDisponible` (409). |
+| Desarrollo (5.3) | El código está en `src/modulos/reservas/`; el puente hacia horarios en `src/arranque/`. Ninguno importa al otro (FA-2). |
+| Física (5.7) | Ambas peticiones llegan al único contenedor `backend` y la restricción vive en el contenedor `db`. |
 
-## 7.10 Guía de cambios frecuentes
+## 5.10 Guía de cambios frecuentes
 
 | Si cambia… | Se toca | No se toca | Pruebas a correr o agregar |
 | --- | --- | --- | --- |
 | Las tarifas o el porcentaje de recargo | Nada de código: el coordinador de soporte los registra con su vigencia (CU-15). | Todo el código | Ninguna |
 | El formato del archivo de Becas | `src/modulos/liquidacion/infraestructura/` (adaptador `GeneradorArchivoBecas`) | Dominio de liquidación | Pruebas del adaptador |
-| Un límite de reservas (2 h, 6 h, 15 min, 7 días) | `src/modulos/reservas/dominio/` (política de reservas) y RN correspondiente en `02-requerimientos.md` | Otros módulos | Pruebas de CU-11 |
+| Un límite de reservas (2 h, 6 h, 15 min, 7 días) | `src/modulos/reservas/dominio/` (política de reservas) y RN correspondiente en `01-requerimientos-contexto-y-alcance.md` | Otros módulos | Pruebas de CU-11 |
 | Una regla al asignar turnos | `src/modulos/horarios/dominio/`, el contrato de CU-06 y su tabla de extensiones | Reservas, liquidación | Pruebas de CU-06 |
 | El protocolo del Directorio (LDAP ↔ OIDC) | `src/modulos/identidad/infraestructura/` | Todo lo demás | Pruebas del adaptador |
 | La hora o frecuencia de una tarea | `src/tareas-programadas/` | Casos de uso | Pruebas de la tarea con `RelojFijo` |
@@ -307,9 +307,9 @@ Leyenda: recuadro exterior = servidor físico; recuadro interior = red de Docker
 | Una decisión difícil de revertir | Nuevo ADR en `docs/adr/`; si reemplaza a otro, se marca el anterior como sustituido (no se borra) | ADR anteriores | — |
 
 
-## 7.11 Modelo de datos (PostgreSQL 14)
+## 5.11 Modelo de datos (PostgreSQL 14)
 
-El esquema vive solo en `database/migrations/` (Flyway, V1 a V6) y los tipos de Kysely en `backend/src/compartido/infraestructura/postgres/esquema.ts` lo reflejan. El detalle (diccionario de datos, tipos, índices y operación) está en `16-diseno-bd.md`.
+El esquema vive solo en `database/migrations/` (Flyway, V1 a V6) y los tipos de Kysely en `backend/src/compartido/infraestructura/postgres/esquema.ts` lo reflejan. El detalle (diccionario de datos, tipos, índices y operación) está en `15-diseno-bd.md`.
 
 ```mermaid
 ---

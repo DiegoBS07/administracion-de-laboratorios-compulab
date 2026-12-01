@@ -5,7 +5,7 @@
 ## Contexto
 - QA-9: el Directorio institucional es un sistema ajeno; en matrícula puede estar lento o caído.
 - QA-7: nadie debe operar en CompuLab sin una identidad verificada.
-- Compromiso C-1 (`05-atributos-de-calidad.md`): continuidad del servicio frente a control de acceso. Es una decisión de negocio; el equipo propone y la Coordinación de Soporte la valida.
+- Compromiso C-1 (`03-atributos-de-calidad.md`): continuidad del servicio frente a control de acceso. Es una decisión de negocio; el equipo propone y la Coordinación de Soporte la valida.
 
 ## Decisión
 - El adaptador `DirectorioInstitucional` espera como máximo **3 segundos**. Ante un error transitorio hace **un** reintento con espera aleatoria de 200–500 ms.

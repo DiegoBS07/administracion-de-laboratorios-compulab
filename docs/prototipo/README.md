@@ -1,6 +1,6 @@
 # Prototipo navegable de CompuLab
 
-Prototipo de alta fidelidad de la navegación por rol y de las tres pantallas del núcleo ejecutable, según `docs/diseno-ux-ui.md`. Es HTML, CSS y JavaScript sin dependencias ni compilación; los datos son ficticios y "hoy" está fijo en el martes 24 de noviembre de 2026 a las 10:00.
+Prototipo de alta fidelidad de la navegación por rol y de las tres pantallas del núcleo ejecutable, según `docs/14-diseno-ux-ui.md`. Es HTML, CSS y JavaScript sin dependencias ni compilación; los datos son ficticios y "hoy" está fijo en el martes 24 de noviembre de 2026 a las 10:00.
 
 ## Cómo abrirlo
 
@@ -25,7 +25,7 @@ Luego abrir `http://localhost:5180`. También funciona abriendo `index.html` dir
 
 Muestran cómo se verá la versión final, con datos de ejemplo. Se puede navegar entre ellas y escribir en los campos, pero **ningún botón ejecuta una acción**: al pulsarlo aparece el aviso "Vista de diseño: esta acción no se ejecuta en el prototipo". Los de acciones irreversibles (rechazar un turno, marcar una máquina fuera de servicio, cerrar la convocatoria, rechazar una postulación, dar de baja) abren antes la confirmación que tendrá la versión final, y confirmar tampoco ejecuta nada. Cada pantalla lo dice también en un recuadro al inicio.
 
-Estas maquetas también están en la aplicación real, en `frontend/src/funcionalidades/maquetas/`, con el mismo comportamiento y sin llamar a la API. Su evaluación heurística está en `docs/diseno-ux-ui.md` (15.11).
+Estas maquetas también están en la aplicación real, en `frontend/src/funcionalidades/maquetas/`, con el mismo comportamiento y sin llamar a la API. Su evaluación heurística está en `docs/14-diseno-ux-ui.md` (14.11).
 
 | Entrar como | Pantalla | Ruta | Caso de uso |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Para volver al selector de rol: menú de usuario › Cerrar sesión.
 
 ## Identidad visual del TEC
 
-Sigue el *Manual de Identidad Institucional del Tecnológico de Costa Rica* (2025, págs. 18-19). La justificación completa, la proporción 70/20/5/5 y la tabla de contraste están en `docs/diseno-ux-ui.md` (15.9).
+Sigue el *Manual de Identidad Institucional del Tecnológico de Costa Rica* (2025, págs. 18-19). La justificación completa, la proporción 70/20/5/5 y la tabla de contraste están en `docs/14-diseno-ux-ui.md` (14.9).
 
 | Token | Valor | Uso |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Figma no importa HTML por sí solo; se usa el plugin **html.to.design** (de terc
    - Entrar con el rol correspondiente y dejar la pantalla en el estado deseado (por ejemplo, la hoja de confirmación abierta o el panel de asignar turno con un asistente elegido).
    - Para vistas móviles, activar en Chrome el modo dispositivo (F12 › Toggle device toolbar) con un ancho de 390 px; para escritorio, una ventana de 1440 px.
    - Capturar la página con la extensión y abrir la captura con el plugin en Figma.
-4. En Figma, ordenar los marcos por rol y unirlos con las conexiones de *Prototype* para reproducir el flujo de `diseno-ux-ui.md`.
+4. En Figma, ordenar los marcos por rol y unirlos con las conexiones de *Prototype* para reproducir el flujo de `14-diseno-ux-ui.md`.
 
 La importación trae la estructura visual y los textos, no la interacción: los enlaces entre pantallas se rehacen en el modo Prototype de Figma. La importación por URL del plugin solo funciona con páginas publicadas en internet, por eso para este prototipo local se usa la extensión.
 
