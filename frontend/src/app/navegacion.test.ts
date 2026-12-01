@@ -39,5 +39,10 @@ describe("navegación por rol", () => {
     expect(laboratorios && estaActivo(laboratorios, "/laboratorios/c2/horario", SOPORTE)).toBe(true);
     const reservar = menuDeLaSesion(ESTUDIANTE)[0];
     expect(reservar && estaActivo(reservar, "/reservar/c1", ESTUDIANTE)).toBe(true);
+    const [miTurno, misTurnos] = menuDeLaSesion(ASISTENTE);
+    expect(miTurno && estaActivo(miTurno, "/mi-turno/reportar", ASISTENTE)).toBe(true);
+    expect(misTurnos && estaActivo(misTurnos, "/mi-turno/reportar", ASISTENTE)).toBe(false);
+    const asistentes = menuDeLaSesion(SOPORTE).find((i) => i.ruta === "/asistentes");
+    expect(asistentes && estaActivo(asistentes, "/asistentes/a3", SOPORTE)).toBe(true);
   });
 });

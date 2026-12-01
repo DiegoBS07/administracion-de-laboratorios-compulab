@@ -1,10 +1,11 @@
-// Pantallas comunes y las que quedan fuera del núcleo ejecutable (docs/diseno-ux-ui.md, 15.5):
-// estas últimas muestran un estado vacío que explica qué contendrán, como en el prototipo.
+// Pantallas comunes (docs/diseno-ux-ui.md, 15.5). Las que quedan fuera del núcleo ejecutable están
+// en src/funcionalidades/maquetas: muestran la versión final con datos de ejemplo y sin funcionalidad.
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 import { api } from "../compartido/api/cliente";
 import type { Laboratorio, MesDelAnio, Rol } from "../compartido/api/tipos";
 import { Cargando, Mensaje, Vacio } from "../compartido/ui/componentes";
+import { AdministracionDeLaboratorios } from "../funcionalidades/maquetas/pantallas";
 import { MESES, mayuscula } from "../compartido/ui/formato";
 import { inicioDe, menuDeLaSesion, puedeVerLaboratorio, tieneRol } from "./navegacion";
 import { Pagina } from "./Pagina";
@@ -25,33 +26,12 @@ export function Inicio() {
   return <Navigate to={sesion ? inicioDe(sesion) : "/ingresar"} replace />;
 }
 
-export function FueraDelNucleo({ titulo, texto, acciones }: { titulo: string; texto: string; acciones?: ReactNode }) {
-  return (
-    <Pagina titulo={titulo}>
-      <Vacio titulo={titulo} acciones={acciones}>
-        <p>{texto}</p>
-        <p className="subtitulo">Esta pantalla está fuera del núcleo ejecutable y se implementará en una siguiente iteración.</p>
-      </Vacio>
-    </Pagina>
-  );
-}
-
 export function SinPermiso() {
   const { sesion } = useSesion();
   return (
     <Pagina titulo="Sin permiso">
       <Vacio titulo="Esta pantalla no está disponible para tu rol." acciones={sesion && <Link className="boton" to={inicioDe(sesion)}>Ir a mi inicio</Link>}>
         <p>Si crees que deberías tener acceso, pídelo a la Coordinación de Soporte.</p>
-      </Vacio>
-    </Pagina>
-  );
-}
-
-export function Avisos() {
-  return (
-    <Pagina titulo="Avisos">
-      <Vacio titulo="No hay avisos para mostrar.">
-        <p>Aquí aparecerán las reservas canceladas o liberadas, los turnos por aceptar y el estado del cierre del mes. La bandeja de avisos se conecta en una siguiente iteración.</p>
       </Vacio>
     </Pagina>
   );
@@ -115,6 +95,7 @@ export function ListaDeLaboratorios() {
               </ul>
             </section>
           ))}
+          <AdministracionDeLaboratorios />
         </div>
       )}
     </Pagina>
@@ -178,20 +159,5 @@ export function Panel() {
         </section>
       </div>
     </Pagina>
-  );
-}
-
-export function PendientesDelLaboratorio() {
-  const { idLaboratorio } = useParams();
-  return (
-    <FueraDelNucleo
-      titulo="Pendientes"
-      texto="Turnos vacantes de la semana, turnos sin entrada hoy, cambios por aprobar y máquinas fuera de servicio, cada uno con un enlace a su pantalla."
-      acciones={
-        <Link className="boton" to={`/laboratorios/${idLaboratorio ?? ""}/horario`}>
-          Ir al horario
-        </Link>
-      }
-    />
   );
 }

@@ -109,11 +109,13 @@ export function puedeVerLaboratorio(sesion: Sesion, idLaboratorio: string): bool
   return tieneRol(sesion, "COORDINADOR_SOPORTE") || laboratorioDe(sesion) === idLaboratorio;
 }
 
+/** Elementos del menú cuyas subrutas (detalle o paso siguiente) los mantienen marcados. */
+const CON_SUBRUTAS = ["/reservar", "/cierres", "/mi-turno", "/seleccion", "/asistentes"];
+
 /** El elemento del menú que corresponde a la ruta actual (también para sus subrutas). */
 export function estaActivo(item: ItemDeMenu, ruta: string, sesion: Sesion): boolean {
   if (ruta === item.ruta) return true;
-  if (item.ruta === "/reservar" && ruta.startsWith("/reservar/")) return true;
-  if (item.ruta === "/cierres" && ruta.startsWith("/cierres/")) return true;
+  if (CON_SUBRUTAS.includes(item.ruta) && ruta.startsWith(`${item.ruta}/`)) return true;
   return item.ruta === "/laboratorios" && ruta.startsWith("/laboratorios/") && tieneRol(sesion, "COORDINADOR_SOPORTE");
 }
 
