@@ -36,7 +36,7 @@ export function crearServidor(opciones: OpcionesServidor = {}): FastifyInstance 
   instalarFormatoDeLaApi(app);
   app.addHook("onClose", async () => a.cerrar());
 
-  // identidad (ADR-0008)
+  // identidad
   const depsSesion = { directorio: a.directorio, roles: a.roles, sesiones: a.sesiones, tokens: new identidad.GeneradorDeTokensAleatorio(), reloj };
   identidad.instalarGanchoDeSesion(app, new identidad.ObtenerSesion(depsSesion));
 

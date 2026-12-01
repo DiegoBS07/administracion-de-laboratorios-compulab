@@ -76,7 +76,7 @@ export function exigirRol(solicitud: FastifyRequest, ...roles: Rol[]): UsuarioDe
   return usuario;
 }
 
-/** ADR-0010: la cabecera Idempotency-Key es obligatoria en las operaciones que crean. */
+/** La cabecera Idempotency-Key es obligatoria en las operaciones que crean. */
 export function claveDeSolicitud(solicitud: FastifyRequest): string {
   const valor = solicitud.headers["idempotency-key"];
   const clave = Array.isArray(valor) ? valor[0] : valor;
