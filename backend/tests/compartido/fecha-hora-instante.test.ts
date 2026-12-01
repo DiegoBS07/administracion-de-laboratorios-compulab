@@ -87,7 +87,7 @@ describe("Instante", () => {
     expect(i.hora.aTexto()).toBe("18:00");
   });
 
-  it("lee ISO con cualquier zona y lo lleva a la hora oficial de Costa Rica (7.8)", () => {
+  it("lee ISO con cualquier zona y lo lleva a la hora oficial de Costa Rica", () => {
     expect(Instante.desdeISO("2026-11-24T18:00:00-06:00").aISO()).toBe("2026-11-24T18:00:00-06:00");
     expect(Instante.desdeISO("2026-11-25T00:00:00Z").aISO()).toBe("2026-11-24T18:00:00-06:00");
     expect(Instante.desdeISO("2026-11-24T20:00-04:00").aISO()).toBe("2026-11-24T18:00:00-06:00");

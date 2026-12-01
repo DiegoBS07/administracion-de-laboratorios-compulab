@@ -1,4 +1,4 @@
-// Dobles de las interfaces requeridas del módulo liquidacion (docs/08-componentes.md, 8.6).
+// Dobles de las interfaces requeridas del módulo liquidacion.
 import { Fecha, Franja, Hora, Instante } from "../../../src/compartido/dominio/index.js";
 import {
   type Archivo,
@@ -45,7 +45,7 @@ export class DatosDeAsistentesEnMemoria implements DatosDeAsistentes {
   }
 }
 
-/** Devuelve las vigencias que tocan el periodo, como pide el contrato de TablaTarifas (8.6). */
+/** Devuelve las vigencias que tocan el periodo, como pide el contrato de TablaTarifas. */
 export class TablaTarifasEnMemoria implements TablaTarifas {
   readonly #vigencias: readonly VigenciaDeTarifas[];
 

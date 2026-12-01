@@ -1,4 +1,4 @@
-// Consultas del módulo horarios (docs/08-componentes.md, 8.4): cobertura, horario y asistentes.
+// Consultas del módulo horarios: cobertura, horario y asistentes.
 import { describe, expect, it } from "vitest";
 import { DatoInvalido, Fecha, Franja, Hora } from "../../../src/compartido/dominio/index.js";
 import {

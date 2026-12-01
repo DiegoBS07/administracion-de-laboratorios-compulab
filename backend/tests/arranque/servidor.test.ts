@@ -1,4 +1,4 @@
-// Formato común de la API (docs/08-componentes.md, 8.7): healthcheck, errores y X-Request-Id.
+// Formato común de la API: healthcheck, errores y X-Request-Id.
 import type { FastifyInstance } from "fastify";
 import { afterEach, describe, expect, it } from "vitest";
 import { crearServidor, iniciarServidor } from "../../src/arranque/servidor.js";

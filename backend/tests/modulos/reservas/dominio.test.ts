@@ -1,4 +1,4 @@
-// Invariantes de las clases de dominio del módulo reservas (docs/09-clases.md, 9.3).
+// Invariantes de las clases de dominio del módulo reservas.
 import { describe, expect, it } from "vitest";
 import { DatoInvalido, Fecha, Franja, Hora, Instante, Semana } from "../../../src/compartido/dominio/index.js";
 import { AgendaDeLaMaquina } from "../../../src/modulos/reservas/dominio/agenda-de-la-maquina.js";

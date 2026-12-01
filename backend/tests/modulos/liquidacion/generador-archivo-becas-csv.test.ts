@@ -1,4 +1,4 @@
-// Adaptador GeneradorArchivoBecas (docs/08-componentes.md, 8.6; formato SUP-03).
+// Adaptador GeneradorArchivoBecas (formato SUP-03).
 import { describe, expect, it } from "vitest";
 import { Dinero, Fecha, Hora, Instante } from "../../../src/compartido/dominio/index.js";
 import {

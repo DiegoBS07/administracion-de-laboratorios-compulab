@@ -36,7 +36,7 @@ module.exports = {
     {
       name: "FA-2-modulos-aislados",
       comment:
-        "FA-2 · Un módulo no importa a otro módulo; solo src/arranque/ los conecta mediante sus interfaces (ADR-0001).",
+        "FA-2 · Un módulo no importa a otro módulo; solo src/arranque/ los conecta mediante sus interfaces.",
       severity: "error",
       from: { path: "^src/modulos/([^/]+)/" },
       to: { path: "^src/modulos/", pathNot: "^src/modulos/$1/" }

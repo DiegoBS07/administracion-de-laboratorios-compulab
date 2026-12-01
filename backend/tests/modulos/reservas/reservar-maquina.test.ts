@@ -1,4 +1,4 @@
-// CU-11 · Reservar una máquina (docs/04-casos-de-uso.md, 4.3).
+// CU-11 · Reservar una máquina.
 // Una prueba por el escenario principal, una por cada poscondición (P1–P7) y una por cada extensión.
 import { beforeEach, describe, expect, it } from "vitest";
 import { DatoInvalido, Fecha, Franja, Hora } from "../../../src/compartido/dominio/index.js";
@@ -273,7 +273,7 @@ describe("CU-11 · precondiciones y formato", () => {
     await esperarRechazo(reservarMaquina.ejecutar(ANA, solicitud({ claveSolicitud: "" })), DatoInvalido);
   });
 
-  it("los errores traen el código que usa la API (8.7)", async () => {
+  it("los errores traen el código que usa la API", async () => {
     const error = await errorDe(reservarMaquina.ejecutar(ANA, solicitud({ idMaquina: "m2" })), MaquinaFueraDeServicio);
     expect(error.codigo).toBe("MAQUINA_FUERA_DE_SERVICIO");
   });

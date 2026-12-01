@@ -1,4 +1,4 @@
-// Dobles de las interfaces requeridas del módulo reservas (docs/08-componentes.md, 8.5).
+// Dobles de las interfaces requeridas del módulo reservas.
 import { Franja } from "../../../src/compartido/dominio/index.js";
 import { type CoberturaDeLaboratorio, LaboratorioNoExiste } from "../../../src/modulos/reservas/index.js";
 
@@ -7,7 +7,7 @@ export { RepositorioReservasEnMemoria } from "../../../src/modulos/reservas/infr
 
 /**
  * Doble de CoberturaDeLaboratorio: franjas de turnos asignados por laboratorio. Las devuelve unidas
- * y recortadas al periodo pedido, como dice el contrato de 8.4.
+ * y recortadas al periodo pedido, como dice su contrato.
  */
 export class CoberturaFija implements CoberturaDeLaboratorio {
   readonly #porLaboratorio: Record<string, readonly Franja[]>;

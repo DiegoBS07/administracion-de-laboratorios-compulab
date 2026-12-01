@@ -1,4 +1,4 @@
-// CU-14 · Cerrar el mes (docs/04-casos-de-uso.md, 4.4).
+// CU-14 · Cerrar el mes.
 // Una prueba por el escenario principal, una por cada poscondición (P1–P8) y una por cada extensión.
 import { beforeEach, describe, expect, it } from "vitest";
 import { DatoInvalido, Dinero, Fecha } from "../../../src/compartido/dominio/index.js";

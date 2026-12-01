@@ -1,4 +1,4 @@
-// Pruebas de las funciones de aptitud (docs/07-arquitectura.md, 7.5).
+// Pruebas de las funciones de aptitud.
 // Cada prueba arma un src/ de juguete con una violación plantada a propósito, ejecuta la misma
 // línea de comandos que usan `npm test` y `npm run build`, y exige que la regla la encuentre.
 import { afterAll, describe, expect, it } from "vitest";

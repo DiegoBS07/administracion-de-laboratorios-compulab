@@ -1,4 +1,4 @@
-// Reglas del dominio de liquidación (docs/09-clases.md, 9.4): invariantes y casos de borde.
+// Reglas del dominio de liquidación: invariantes y casos de borde.
 import { describe, expect, it } from "vitest";
 import { DatoInvalido, Dinero, Fecha, Hora, Instante } from "../../../src/compartido/dominio/index.js";
 import { CierreMensual, LineaDeLiquidacion, MesDeLiquidacion, TarifaNoDefinida } from "../../../src/modulos/liquidacion/index.js";

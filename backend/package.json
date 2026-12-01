@@ -1,7 +1,7 @@
 {
   "name": "compulab-backend",
   "version": "0.1.0",
-  "description": "Backend de CompuLab: monolito modular con puertos y adaptadores (docs/07-arquitectura.md).",
+  "description": "Backend de CompuLab: monolito modular con puertos y adaptadores.",
   "private": true,
   "type": "module",
   "engines": {

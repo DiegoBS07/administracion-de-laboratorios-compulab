@@ -1,7 +1,7 @@
 import { Instante, type Reloj } from "../../src/compartido/dominio/index.js";
 
 /**
- * Doble del puerto Reloj (docs/08-componentes.md, 8.3): devuelve siempre la hora que se le fija.
+ * Doble del puerto Reloj: devuelve siempre la hora que se le fija.
  * Permite probar vencimientos, "en el pasado" y cierres de mes sin depender del reloj real.
  */
 export class RelojFijo implements Reloj {

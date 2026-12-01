@@ -1,4 +1,4 @@
-// Módulo identidad (ADR-0008, ADR-0011): sesión propia de 8 h, roles internos y Directorio caído.
+// Módulo identidad: sesión propia de 8 h, roles internos y Directorio caído.
 import { beforeEach, describe, expect, it } from "vitest";
 import { DatoInvalido, Instante } from "../../../src/compartido/dominio/index.js";
 import {

@@ -1,4 +1,4 @@
-// Dobles de las interfaces requeridas del módulo horarios (docs/08-componentes.md, 8.4).
+// Dobles de las interfaces requeridas del módulo horarios.
 import { Fecha } from "../../../src/compartido/dominio/index.js";
 import type {
   AsistenteParaHorario,

@@ -1,4 +1,4 @@
-// API HTTP del núcleo ejecutable (docs/08-componentes.md, 8.7) con los datos de demostración.
+// API HTTP del núcleo ejecutable con los datos de demostración.
 // Prueba el borde: rutas, sesión, permisos por rol, Idempotency-Key y traducción de errores a
 // estados HTTP. Las reglas de negocio ya tienen sus pruebas por contrato en tests/modulos/.
 import type { FastifyInstance, LightMyRequestResponse } from "fastify";
@@ -72,7 +72,7 @@ describe.each(MODOS)("API con persistencia en %s", (modo) => {
       expect((await pedir(cookie, "GET", "/api/v1/sesion")).json()).toMatchObject({ id: "coord-c1" });
     });
 
-    it("un estudiante de la Escuela recibe el rol ESTUDIANTE sin registro previo (ADR-0008)", async () => {
+    it("un estudiante de la Escuela recibe el rol ESTUDIANTE sin registro previo", async () => {
       const cookie = await ingresar("ana.estudiante");
 
       expect((await pedir(cookie, "GET", "/api/v1/sesion")).json()).toEqual({ id: "est-ana", nombre: "Ana Rodríguez Mora", roles: [{ rol: "ESTUDIANTE" }] });
@@ -93,7 +93,7 @@ describe.each(MODOS)("API con persistencia en %s", (modo) => {
       expect(codigo(await pedir(cookie, "GET", "/api/v1/sesion"))).toEqual([401, "NO_AUTENTICADO"]);
     });
 
-    it("lista los usuarios de demostración para el selector de 15.7", async () => {
+    it("lista los usuarios para el selector de demostración", async () => {
       const respuesta = await app.inject({ method: "GET", url: "/api/v1/sesion/usuarios-de-demostracion" });
 
       expect(respuesta.json<{ usuario: string }[]>().map((u) => u.usuario)).toContain("ana.estudiante");
@@ -320,13 +320,13 @@ describe.each(MODOS)("API con persistencia en %s", (modo) => {
   });
 
   describe("apoyo a la interfaz", () => {
-    it("GET /api/v1/hora da la hora oficial del servidor, sin sesión (8.3)", async () => {
+    it("GET /api/v1/hora da la hora oficial del servidor, sin sesión", async () => {
       const respuesta = await app.inject({ method: "GET", url: "/api/v1/hora" });
 
       expect(respuesta.json()).toEqual({ ahora: AHORA });
     });
 
-    it("GET /api/v1/reservas/mias da la reserva activa y los minutos de la semana (apoyo a CU-11, 15.6)", async () => {
+    it("GET /api/v1/reservas/mias da la reserva activa y los minutos de la semana (apoyo a CU-11)", async () => {
       const luis = await ingresar("luis.estudiante");
       const coordinadora = await ingresar("marta.coordinadora");
 

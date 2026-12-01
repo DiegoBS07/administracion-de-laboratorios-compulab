@@ -1,4 +1,4 @@
-// CU-06 · Asignar un turno a un asistente (docs/04-casos-de-uso.md, 4.2).
+// CU-06 · Asignar un turno a un asistente.
 // Una prueba por el escenario principal, una por cada poscondición (P1–P7) y una por cada extensión.
 import { beforeEach, describe, expect, it } from "vitest";
 import { DatoInvalido, Fecha, Franja, Hora } from "../../../src/compartido/dominio/index.js";
@@ -291,7 +291,7 @@ describe("CU-06 · precondiciones y formato", () => {
     await esperarRechazo(asignarTurno.ejecutar(LAURA, solicitud({ claveSolicitud: " " })), DatoInvalido);
   });
 
-  it("los errores traen el código que usa la API (8.7)", async () => {
+  it("los errores traen el código que usa la API", async () => {
     const error = await errorDe(asignarTurno.ejecutar(LAURA, solicitud({ idLaboratorio: "s1" })), SinPermisoSobreLaboratorio);
     expect(error.codigo).toBe("SIN_PERMISO_SOBRE_LABORATORIO");
   });

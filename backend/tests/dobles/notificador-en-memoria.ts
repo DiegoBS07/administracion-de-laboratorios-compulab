@@ -5,7 +5,7 @@ export interface AvisoRegistrado {
   datos: Record<string, string>;
 }
 
-/** Doble del puerto Notificador (docs/08-componentes.md, 8.3): guarda los avisos en memoria. */
+/** Doble del puerto Notificador: guarda los avisos en memoria. */
 export class NotificadorEnMemoria {
   readonly avisos: AvisoRegistrado[] = [];
 

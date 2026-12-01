@@ -1,4 +1,4 @@
-// Repositorios PostgreSQL contra una base real (ADR-0009, ADR-0010). Comprueban que FOR UPDATE, las
+// Repositorios PostgreSQL contra una base real. Comprueban que FOR UPDATE, las
 // restricciones EXCLUDE y UNIQUE y las transacciones hacen lo que los dobles en memoria imitan.
 // Se saltan si no existe APP_DB_PRUEBAS (ver base-de-pruebas.ts).
 import type { Kysely } from "kysely";
@@ -159,7 +159,7 @@ describe.skipIf(!URL_DE_PRUEBAS)("repositorios PostgreSQL", () => {
       expect((await repo().delPeriodo(franja("2026-11-25", "00:00", "24:00"))).map((t) => t.id)).toEqual(["t1", "t3"]);
     });
 
-    it("bloquearAgendaDe serializa dos transacciones del mismo asistente (ADR-0009)", async () => {
+    it("bloquearAgendaDe serializa dos transacciones del mismo asistente", async () => {
       const visto: number[] = [];
       const primera = unidad.ejecutar(async () => {
         await repo().bloquearAgendaDe("a1");

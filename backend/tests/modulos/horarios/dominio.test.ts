@@ -1,4 +1,4 @@
-// Invariantes de las clases de dominio del módulo horarios (docs/09-clases.md, 9.2).
+// Invariantes de las clases de dominio del módulo horarios.
 import { describe, expect, it } from "vitest";
 import { DatoInvalido, Fecha, Franja, Hora, Instante, Semana } from "../../../src/compartido/dominio/index.js";
 import { AgendaDelAsistente } from "../../../src/modulos/horarios/dominio/agenda-del-asistente.js";
