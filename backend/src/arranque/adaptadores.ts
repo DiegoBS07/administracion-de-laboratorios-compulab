@@ -1,4 +1,4 @@
-// Los dos juegos de adaptadores del backend (docs/08-componentes.md, 8.2 "prueba de reemplazo"):
+// Los dos juegos de adaptadores del backend:
 // en memoria (pruebas y demostración sin base) y PostgreSQL (contenedor). Los casos de uso reciben
 // los mismos puertos en ambos casos y no se enteran de cuál se usa.
 import { sql } from "kysely";
@@ -67,7 +67,7 @@ export function crearAdaptadoresEnMemoria(reloj: Reloj): Adaptadores {
 export interface OpcionesPostgres {
   conexion: ConfiguracionPostgres;
   reloj: Reloj;
-  /** Si la base está vacía, la llena con los datos de demostración (APP_DATOS_DEMO=true). */
+  /** Si la base está vacía, la llena con los datos de demostración. */
   sembrarDatosDeDemostracion: boolean;
 }
 
