@@ -1,4 +1,4 @@
-# administracion-de-laboratorios-compulab
+# Administracion de laboratorios CompuLab
 
 Requisitos: Node.js 24 o superior (y Docker para levantar los contenedores).
 
@@ -30,4 +30,4 @@ Los datos de demostración se generan alrededor de la fecha de arranque: siempre
 - **Cerrar el mes (CU-14):** como `carlos.soporte`, en Cierre mensual abrir el mes anterior, cerrarlo y descargar el archivo para Becas; José Brenes aparece con horas sobre el tope que no se pagan.
 - **Pantallas fuera del núcleo:** el resto del menú (postulación, mis turnos, ofertas, pendientes, cambios, cobertura, selección, asistentes, tarifas, uso, avisos) son maquetas: se ven como la versión final, pero no ejecutan acciones ni llaman a la API.
 
-Variables útiles en `.env`: `APP_DATOS_DEMO=false` deja la base vacía; `APP_HORA_SIMULADA` fija la hora de arranque para una demostración; `FRONTEND_PORT` cambia el puerto de la aplicación.
+
