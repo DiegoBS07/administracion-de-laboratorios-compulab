@@ -21,7 +21,26 @@ Luego abrir `http://localhost:5180`. También funciona abriendo `index.html` dir
 | Coordinación de laboratorio (Laura) | Pendientes, **horario semanal y asignación de turnos** (CU-06) | `#/laboratorios/c1/horario` |
 | Coordinación de soporte (Marco) | Panel, laboratorios por sede, **cierre mensual** con descarga del CSV para Becas (CU-14) | `#/cierres` |
 
-Pantallas fuera del núcleo muestran un estado vacío que explica qué contendrán. Si un rol escribe una ruta que no le corresponde, llega a `#/sin-permiso`.
+### Pantallas fuera del núcleo (maquetas)
+
+Muestran cómo se verá la versión final, con datos de ejemplo. Se puede navegar entre ellas y escribir en los campos, pero **ningún botón ejecuta una acción**: al pulsarlo aparece el aviso "Vista de diseño: esta acción no se ejecuta en el prototipo". Los de acciones irreversibles (rechazar un turno, marcar una máquina fuera de servicio, cerrar la convocatoria, rechazar una postulación, dar de baja) abren antes la confirmación que tendrá la versión final, y confirmar tampoco ejecuta nada. Cada pantalla lo dice también en un recuadro al inicio.
+
+Estas maquetas también están en la aplicación real, en `frontend/src/funcionalidades/maquetas/`, con el mismo comportamiento y sin llamar a la API. Su evaluación heurística está en `docs/diseno-ux-ui.md` (15.11).
+
+| Entrar como | Pantalla | Ruta | Caso de uso |
+| --- | --- | --- | --- |
+| Estudiante (Ana) | Postulación: cuadrícula semanal de disponibilidad y laboratorios de interés | `#/postulacion` | CU-02 |
+| Asistente (Diego) | Mis turnos: aceptar o rechazar un turno pendiente, ofrecer un turno o retirar la oferta | `#/mis-turnos` | CU-07, RF-13 |
+| Asistente (Diego) | Ofertas: turnos que otros ofrecen, con la revisión del tope | `#/ofertas` | CU-08 |
+| Asistente (Diego) | Reportar una máquina dañada y registrar una reparación | `#/mi-turno/reportar`, `#/mi-turno/reparar` | CU-12, CU-13 |
+| Coordinación de laboratorio (Laura) | Cambios por aprobar, cobertura de la semana (con regularización de marcas) y máquinas | `#/laboratorios/c1/cambios`, `…/cobertura`, `…/maquinas` | CU-09, CU-16, RF-21, CU-13 |
+| Coordinación de soporte (Marco) | Administración de laboratorios y coordinación (al final de Laboratorios) | `#/laboratorios` | RF-02, RF-30 |
+| Coordinación de soporte (Marco) | Selección: convocatoria, postulaciones y, en cada una, entrevista y decisión | `#/seleccion`, `#/seleccion/postulaciones/p1` | CU-01, CU-03 |
+| Coordinación de soporte (Marco) | Asistentes y su detalle: historial y corrección del tope, baja | `#/asistentes`, `#/asistentes/a2` | CU-04, CU-05 |
+| Coordinación de soporte (Marco) | Tarifas: vigencias y nueva vigencia | `#/tarifas` | CU-15 |
+| Coordinación de soporte (Marco) | Uso de máquinas: barras de uso por laboratorio y máquinas fuera de servicio | `#/uso-de-maquinas` | CU-17 |
+
+Los datos de estas maquetas están en `datos.js`, en `DATOS.maquetas`, separados de los del núcleo. Si un rol escribe una ruta que no le corresponde, llega a `#/sin-permiso`.
 
 El control **Prototipo** (esquina inferior derecha) simula la respuesta del servidor:
 - **Normal:** la operación se confirma.

@@ -107,9 +107,61 @@
       descripcion: "Coordina soporte: todos los laboratorios, asistentes y pagos." }
   ];
 
+  /* Datos de las pantallas fuera del núcleo ejecutable. Solo se muestran: ninguna acción los cambia. */
+  var bloque = function (dia, ini, fin) { return { dia: dia, ini: ini * 60, fin: fin * 60 }; };
+  var maquetas = {
+    convocatoria: { semestre: "I semestre 2027", abre: "2026-11-16", cierra: "2026-12-04", estado: "ABIERTA" },
+    postulaciones: [
+      { id: "p1", nombre: "Sofía Arias Montero", carne: "2024034512", correo: "sarias@estudiantec.cr", enviada: "2026-11-18",
+        laboratorios: ["c1", "c2"], estado: "POR_EVALUAR",
+        bloques: [bloque(1, 7, 12), bloque(3, 7, 12), bloque(5, 7, 12), bloque(2, 13, 17)] },
+      { id: "p2", nombre: "Kevin Rojas Salas", carne: "2023091187", correo: "krojas@estudiantec.cr", enviada: "2026-11-17",
+        laboratorios: ["s1"], estado: "ENTREVISTA", entrevista: { fecha: "2026-11-26", hora: "10:00", con: "Marco Rojas" },
+        bloques: [bloque(1, 13, 21), bloque(2, 13, 21), bloque(4, 13, 21)] },
+      { id: "p3", nombre: "Daniela Campos Ureña", carne: "2024010022", correo: "dcampos@estudiantec.cr", enviada: "2026-11-16",
+        laboratorios: ["c1"], estado: "ADMITIDA", categoria: "A", topeMin: 10 * 60,
+        bloques: [bloque(2, 7, 13), bloque(4, 7, 13), bloque(6, 8, 14)] },
+      { id: "p4", nombre: "Esteban Mora Vindas", carne: "2022145678", correo: "emora@estudiantec.cr", enviada: "2026-11-19",
+        laboratorios: ["s2"], estado: "RECHAZADA", bloques: [bloque(6, 8, 12)] }
+    ],
+    // Diego (a1): un turno que ofreció y uno asignado fuera de su disponibilidad (RF-13, RF-14)
+    misTurnos: { ofrecido: { fecha: "2026-12-01", ini: 420, fin: 780, lab: "c1" },
+      pendiente: { fecha: "2026-12-05", ini: 480, fin: 720, lab: "c2" } },
+    ofertas: [
+      { id: "o1", de: "a3", lab: "c1", fecha: "2026-11-28", ini: 480, fin: 840, vence: "viernes 27 a las 8:00" },
+      { id: "o2", de: "a2", lab: "c1", fecha: "2026-12-02", ini: 780, fin: 1020, vence: "martes 1 de diciembre a las 13:00" }
+    ],
+    cambios: [
+      { id: "k1", oferta: "a4", toma: "a1", fecha: "2026-12-02", ini: 1020, fin: 1260, tomada: "2026-11-23", bloqueo: null,
+        revision: "Diego quedaría con 16 h de sus 20 h esa semana y no tiene otro turno a esa hora." },
+      { id: "k2", oferta: "a2", toma: "a5", fecha: "2026-12-02", ini: 780, fin: 1020, tomada: "2026-11-24",
+        bloqueo: "Andrés llegaría a 10 h esa semana y su tope es de 8 h." }
+    ],
+    cobertura: {
+      vacantes: [{ fecha: "2026-11-27", ini: 780, fin: 1020, motivo: "José Pablo Mora renunció al turno." }],
+      noCubiertos: [{ fecha: "2026-11-23", ini: 780, fin: 1020, asistente: "a2", nota: "Terminó sin marca de entrada. Se avisó a los 3 estudiantes con reserva." }],
+      incompletas: [{ fecha: "2026-11-20", ini: 420, fin: 780, asistente: "a1", entrada: "6:57" }]
+    },
+    danos: {
+      c1: { 5: { reporto: "Diego Solís", fecha: "2026-11-23", motivo: "El monitor no enciende." },
+        12: { reporto: "Laura Jiménez", fecha: "2026-11-20", motivo: "Varias teclas del teclado no responden." } }
+    },
+    coordinadores: { c1: "Laura Jiménez", c2: "Rebeca Solano", s1: "Óscar Valverde", s2: null },
+    historialTopes: { a2: [{ desde: "2026-08-03", minutos: 20 * 60 }, { desde: "2026-10-01", minutos: 10 * 60 }] },
+    historialTarifas: [
+      { vigenteDesde: "2026-02-09", vigenteHasta: "2026-06-30", porHoraCentimos: { A: 200000, B: 245000 }, porcentajeRecargo: 20 }
+    ],
+    // SUP-16: horas reservadas con presentación ÷ (horas abierto × máquinas en servicio)
+    uso: {
+      "2026-11-16": { c1: 0.58, c2: 0.44, s1: 0.69, s2: 0.31 },
+      "2026-11-23": { c1: 0.62, c2: 0.48, s1: 0.71, s2: 0.35 }
+    }
+  };
+
   window.DATOS = {
     HOY: HOY, campus: campus, laboratorios: laboratorios, asistentes: asistentes,
     turnos: turnos, tarifas: tarifas, liquidaciones: liquidaciones, usuarios: usuarios,
-    maquinasPorLaboratorio: 16, limiteSemanalMin: 360, duracionMaximaMin: 120
+    maquinasPorLaboratorio: 16, limiteSemanalMin: 360, duracionMaximaMin: 120,
+    maquetas: maquetas
   };
 })();

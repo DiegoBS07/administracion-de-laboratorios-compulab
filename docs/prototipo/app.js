@@ -87,6 +87,7 @@
     horario: { semana: lunesDe(D.HOY.fecha), panel: null },
     cierres: { cerrados: { "2026-9": "2026-10-01T00:05" }, confirmar: false, calculando: false, error: null },
     marca: { entrada: "6:58", salida: null },
+    maquetaModal: null,
     clave: null
   };
   var sesion = leer("sesion");
@@ -165,17 +166,21 @@
     { re: /^\/reservar$/, roles: EST, vista: vReservar, titulo: "Reservar una máquina" },
     { re: /^\/reservar\/(\w+)$/, roles: EST, vista: vReservarLab, titulo: "Reservar una máquina" },
     { re: /^\/mis-reservas$/, roles: EST, vista: vMisReservas, titulo: "Mis reservas" },
-    { re: /^\/postulacion$/, roles: ["ESTUDIANTE"], vista: vPendienteDe("Postulación", "Aquí el estudiante marcará en una cuadrícula semanal los bloques en que puede trabajar y elegirá los laboratorios que le interesan."), titulo: "Postulación" },
+    { re: /^\/postulacion$/, roles: ["ESTUDIANTE"], vista: vPostulacion, titulo: "Postulación" },
     { re: /^\/mi-turno$/, roles: ["ASISTENTE"], vista: vMiTurno, titulo: "Mi turno" },
-    { re: /^\/mis-turnos$/, roles: ["ASISTENTE"], vista: vPendienteDe("Mis turnos", "Sus turnos por semana, con la opción de aceptar los pendientes y de ofrecer un turno."), titulo: "Mis turnos" },
-    { re: /^\/ofertas$/, roles: ["ASISTENTE"], vista: vPendienteDe("Ofertas", "Turnos que otros asistentes de sus laboratorios ofrecen para que los cubra."), titulo: "Ofertas" },
+    { re: /^\/mi-turno\/reportar$/, roles: ["ASISTENTE"], vista: vReportarMaquina, titulo: "Reportar una máquina dañada" },
+    { re: /^\/mi-turno\/reparar$/, roles: ["ASISTENTE"], vista: vRegistrarReparacion, titulo: "Registrar una reparación" },
+    { re: /^\/mis-turnos$/, roles: ["ASISTENTE"], vista: vMisTurnos, titulo: "Mis turnos" },
+    { re: /^\/ofertas$/, roles: ["ASISTENTE"], vista: vOfertas, titulo: "Ofertas" },
     { re: /^\/laboratorios$/, roles: CS, vista: vLaboratorios, titulo: "Laboratorios" },
     { re: /^\/laboratorios\/(\w+)\/(pendientes|horario|cambios|cobertura|maquinas)$/, roles: ["COORDINADOR_LABORATORIO", "COORDINADOR_SOPORTE"], vista: vLaboratorio, titulo: null },
     { re: /^\/panel$/, roles: CS, vista: vPanel, titulo: "Panel" },
-    { re: /^\/seleccion$/, roles: CS, vista: vPendienteDe("Selección de asistentes", "Convocatoria del semestre, postulaciones por evaluar, entrevistas y decisión."), titulo: "Selección de asistentes" },
-    { re: /^\/asistentes$/, roles: CS, vista: vPendienteDe("Asistentes", "Asistentes del semestre: corregir el tope de horas o dar de baja."), titulo: "Asistentes" },
-    { re: /^\/tarifas$/, roles: CS, vista: vPendienteDe("Tarifas", "Tarifa por hora de cada categoría y porcentaje de recargo, con su fecha de vigencia."), titulo: "Tarifas" },
-    { re: /^\/uso-de-maquinas$/, roles: CS, vista: vPendienteDe("Uso de máquinas", "Por laboratorio y semana: máquinas fuera de servicio y porcentaje de uso de las demás."), titulo: "Uso de máquinas" },
+    { re: /^\/seleccion$/, roles: CS, vista: vSeleccion, titulo: "Selección de asistentes" },
+    { re: /^\/seleccion\/postulaciones\/(\w+)$/, roles: CS, vista: vPostulacionDetalle, titulo: "Postulación" },
+    { re: /^\/asistentes$/, roles: CS, vista: vAsistentes, titulo: "Asistentes" },
+    { re: /^\/asistentes\/(\w+)$/, roles: CS, vista: vAsistenteDetalle, titulo: "Asistente" },
+    { re: /^\/tarifas$/, roles: CS, vista: vTarifas, titulo: "Tarifas" },
+    { re: /^\/uso-de-maquinas$/, roles: CS, vista: vUsoDeMaquinas, titulo: "Uso de máquinas" },
     { re: /^\/cierres$/, roles: CS, vista: vCierres, titulo: "Cierre mensual" },
     { re: /^\/cierres\/(\d{4})\/(\d{1,2})$/, roles: CS, vista: vCierreMes, titulo: "Cierre mensual" },
     { re: /^\/avisos$/, roles: TODOS, vista: vAvisos, titulo: "Avisos" },
@@ -237,6 +242,7 @@
     var activa = function (i) {
       return ruta === i.ruta || (i.ruta === "/reservar" && ruta.indexOf("/reservar/") === 0) ||
         (i.ruta === "/cierres" && ruta.indexOf("/cierres/") === 0) ||
+        (["/seleccion", "/asistentes", "/mi-turno"].indexOf(i.ruta) >= 0 && ruta.indexOf(i.ruta + "/") === 0) ||
         (i.ruta === "/laboratorios" && ruta.indexOf("/laboratorios/") === 0 && tiene("COORDINADOR_SOPORTE"));
     };
 
@@ -270,7 +276,7 @@
       "</select></details>";
 
     return '<div class="app">' + lateral + '<div class="principal">' + cabecera +
-      '<main class="contenido" id="contenido">' + vista.html + "</main></div>" + pestanas + escenario + (vista.extra || "") + "</div>";
+      '<main class="contenido" id="contenido">' + vista.html + "</main></div>" + pestanas + escenario + (vista.extra || "") + modalMaqueta() + "</div>";
   }
   function opcion(v, t) { return '<option value="' + v + '"' + (estado.escenario === v ? " selected" : "") + ">" + t + "</option>"; }
 
@@ -529,8 +535,8 @@
       : '<button class="boton boton--marcar" data-accion="marcar-salida">Marcar salida</button>';
     return { titulo: "Mi turno", html: '<div class="pila-l"><div class="reloj"><p class="subtitulo">Laboratorio Cartago 1, hoy</p>' +
       '<p class="reloj__hora">7:00 a 13:00</p><p>Entrada marcada a las ' + M.entrada + ".</p>" + boton + "</div>" +
-      '<section class="pila"><h2>En este turno</h2><ul class="lista"><li><a href="#/mi-turno">Reportar una máquina dañada</a><small>Las reservas futuras de esa máquina se cancelan y se avisa a los estudiantes.</small></li>' +
-      '<li><a href="#/mi-turno">Registrar que una máquina se reparó</a><small>C1-05 y C1-12 están fuera de servicio.</small></li></ul></section></div>' };
+      '<section class="pila"><h2>En este turno</h2><ul class="lista"><li><a href="#/mi-turno/reportar">Reportar una máquina dañada</a><small>Las reservas futuras de esa máquina se cancelan y se avisa a los estudiantes.</small></li>' +
+      '<li><a href="#/mi-turno/reparar">Registrar que una máquina se reparó</a><small>C1-05 y C1-12 están fuera de servicio.</small></li></ul></section></div>' };
   }
 
   /* ================= Coordinación: laboratorio ================= */
@@ -543,7 +549,7 @@
           (D.maquinasPorLaboratorio - l.fueraDeServicio.length) + " de " + D.maquinasPorLaboratorio + " máquinas en servicio</span></div>" +
           '<span class="lab__horario">Hoy: ' + (hoy.length ? "abierto " + textoFranjas(hoy) : "cerrado") + "</span></a></li>";
       }).join("") + "</ul></section>";
-    }).join("") + "</div>" };
+    }).join("") + seccionAdministracion() + "</div>" };
   }
 
   function vLaboratorio(m, q) {
@@ -561,7 +567,9 @@
     var v;
     if (seccion === "horario") v = vHorario(l, q);
     else if (seccion === "pendientes") v = { html: vPendientesLab(l) };
-    else v = { html: vacioPendiente(nombres[seccion], "Esta sección se diseña en la siguiente iteración del prototipo.") };
+    else if (seccion === "cambios") v = { html: vCambiosLab(l) };
+    else if (seccion === "cobertura") v = { html: vCoberturaLab(l) };
+    else v = { html: vMaquinasLab(l) };
     return { titulo: esCS ? l.nombre : nombres[seccion], migas: migas, html: pestanasLocales + v.html, extra: v.extra };
   }
 
@@ -569,7 +577,7 @@
     return '<div class="pila-l"><section class="pila"><h2>Esta semana</h2><ul class="lista">' +
       '<li><a href="#/laboratorios/' + l.id + '/horario">Viernes 27: no hay responsable de 13:00 a 17:00</a><small>El laboratorio quedaría cerrado en esa franja. Asigna un turno.</small></li>' +
       '<li><a href="#/laboratorios/' + l.id + '/horario?semana=2026-11-30">Andrés Brenes no ha aceptado su turno del viernes 4 de diciembre</a><small>Se le asignó fuera de su disponibilidad.</small></li>' +
-      '<li><a href="#/laboratorios/' + l.id + '/cambios">1 cambio de turno por aprobar</a><small>Valeria Chaves tomó el turno del sábado 28 que ofreció José Pablo Mora.</small></li>' +
+      '<li><a href="#/laboratorios/' + l.id + '/cambios">2 cambios de turno por aprobar</a><small>Diego Solís tomó el turno del miércoles 2 de diciembre que ofreció Valeria Chaves.</small></li>' +
       "</ul></section>" +
       '<section class="pila"><h2>Máquinas fuera de servicio</h2><ul class="lista">' + l.fueraDeServicio.map(function (n) {
         return "<li><strong>" + l.prefijo + "-" + String(n).padStart(2, "0") + "</strong><small>Reportada por Diego Solís el lunes 23.</small></li>";
@@ -816,6 +824,353 @@
     anunciar("Archivo para Becas descargado.");
   }
 
+  /* ================= Maquetas: pantallas fuera del núcleo ejecutable =================
+     Muestran cómo se verá la versión final con datos de ejemplo (DATOS.maquetas). Se puede navegar
+     entre ellas y llenar los campos, pero ningún botón ejecuta una acción: todos llevan
+     data-accion="maqueta" y solo avisan que es una maqueta. */
+
+  var M = D.maquetas;
+
+  function avisoMaqueta() {
+    return '<div class="mensaje mensaje--pendiente" role="note"><p><strong>Vista de diseño.</strong> Esta pantalla está fuera del núcleo ejecutable: muestra cómo se verá en la versión final, pero sus botones no ejecutan acciones.</p></div>';
+  }
+  function botonM(texto, clase, extra) {
+    return '<button class="boton' + (clase ? " " + clase : "") + '" data-accion="maqueta"' + (extra || "") + ">" + texto + "</button>";
+  }
+  /** Botón de una acción irreversible: en la versión final abre la confirmación (N-9); aquí también, pero sin ejecutar nada. */
+  function botonConfirmar(texto, clase, titulo, cuerpo, confirmar) {
+    return '<button class="boton' + (clase ? " " + clase : "") + '" data-accion="maqueta-confirmar" data-titulo="' + esc(titulo) +
+      '" data-cuerpo="' + esc(cuerpo) + '" data-confirmar="' + esc(confirmar) + '">' + texto + "</button>";
+  }
+  function modalMaqueta() {
+    var m = estado.maquetaModal;
+    if (!m) return "";
+    return '<div class="velo" data-accion="maqueta-cerrar"><div class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-maqueta">' +
+      '<h2 id="titulo-maqueta">' + esc(m.titulo) + '</h2><div class="pila"><p>' + esc(m.cuerpo) + '</p><p class="medidor__texto">Vista de diseño: confirmar no ejecuta la acción.</p>' +
+      '<div class="acciones"><button class="boton boton--secundario" data-accion="maqueta-volver">Volver</button><button class="boton" data-accion="maqueta-confirmado">' +
+      esc(m.confirmar) + "</button></div></div></div></div>";
+  }
+  function etiqueta(texto, tipo) { return '<span class="etiqueta' + (tipo ? " etiqueta--" + tipo : "") + '">' + texto + "</span>"; }
+  function mayus(s) { return s.replace(/^./, function (c) { return c.toUpperCase(); }); }
+  function franjaTexto(f, ini, fin) { return fechaLarga(f) + ", de " + hora(ini) + " a " + hora(fin); }
+  function fechaCorta(s) { return diaMes(s) + " de " + nombreMes(s); }
+  function codigoMaquina(l, n) { return l.prefijo + "-" + String(n).padStart(2, "0"); }
+  function minutosHasta(f, ini) { return Math.round((fecha(f) - fecha(D.HOY.fecha)) / 864e5) * 1440 + ini - D.HOY.minutos; }
+  function laboratoriosDe(idAsistente) {
+    var ids = [];
+    D.turnos.forEach(function (t) { if (t.asistente === idAsistente && ids.indexOf(t.lab) < 0) ids.push(t.lab); });
+    return ids.map(function (id) { return lab(id).nombre; }).join(", ");
+  }
+
+  /** Cuadrícula semanal de lunes a sábado, de 7:00 a 21:00 (RF-04). */
+  function cuadricula(bloques, nombre) {
+    var html = '<div class="cuadricula-marco"><div class="cuadricula" role="group" aria-label="' + nombre + '"><span></span>';
+    for (var d = 1; d <= 6; d++) html += '<span class="cuadricula__cabeza">' + DIAS_CORTOS[d] + "</span>";
+    for (var h = 7; h < 21; h++) {
+      html += '<span class="cuadricula__hora">' + h + ":00</span>";
+      for (var dd = 1; dd <= 6; dd++) {
+        var marcado = bloques.some(function (b) { return b.dia === dd && b.ini <= h * 60 && h * 60 < b.fin; });
+        html += '<button data-accion="maqueta" aria-pressed="' + marcado + '" aria-label="' + DIAS[dd] + " de " + h + ":00 a " + (h + 1) + ':00"></button>';
+      }
+    }
+    return html + "</div></div>";
+  }
+  function horasDeBloques(bs) { return bs.reduce(function (s, b) { return s + b.fin - b.ini; }, 0); }
+
+  function planoMaqueta(l, elegida) {
+    var filas = "";
+    for (var f = 0; f < 4; f++) {
+      var c = [];
+      for (var k = 1; k <= 4; k++) {
+        var n = f * 4 + k, id = codigoMaquina(l, n), danada = l.fueraDeServicio.indexOf(n) >= 0;
+        c.push('<button class="puesto' + (danada ? " puesto--danado" : "") + '" data-accion="maqueta" aria-label="' + id + (danada ? ", fuera de servicio" : ", en servicio") +
+          '" aria-pressed="' + (n === elegida) + '"' + (danada ? " disabled" : "") + '><span class="cinta">' + id + "</span></button>");
+      }
+      filas += '<div class="plano__fila">' + c[0] + c[1] + '<span class="plano__pasillo" aria-hidden="true"></span>' + c[2] + c[3] + "</div>";
+    }
+    return '<div class="plano"><div class="plano__frente">Pizarra y puerta</div><div class="plano__filas">' + filas + "</div></div>";
+  }
+
+  function listaDeDanos(l, conBoton) {
+    var info = M.danos[l.id] || {};
+    if (!l.fueraDeServicio.length) return '<p class="subtitulo">Todas las máquinas están en servicio.</p>';
+    return '<ul class="lista">' + l.fueraDeServicio.map(function (n) {
+      var id = codigoMaquina(l, n), d = info[n];
+      return "<li><strong>" + id + "</strong><small>" + (d ? esc(d.motivo) + " Reportada por " + d.reporto + " el " + fechaLarga(d.fecha) + "." : "Fuera de servicio.") + "</small>" +
+        (conBoton ? '<div class="acciones" style="margin-top:10px">' + botonM("Registrar la reparación de " + id, "boton--secundario") + "</div>" : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  /* ---------- Estudiante: postulación (CU-02) ---------- */
+
+  function vPostulacion() {
+    var c = M.convocatoria;
+    var ejemplo = [{ dia: 2, ini: 780, fin: 1020 }, { dia: 4, ini: 780, fin: 1020 }, { dia: 6, ini: 480, fin: 720 }];
+    var labs = D.laboratorios.map(function (l) {
+      return '<li><label class="persona"><input type="checkbox"' + (l.id === "c1" ? " checked" : "") + '><span class="persona__nombre">' + l.nombre +
+        '</span><span class="medidor__texto">Sede ' + campusDe(l).nombre + "</span></label></li>";
+    }).join("");
+    return { titulo: "Postulación", html: '<div class="pila-l">' + avisoMaqueta() +
+      '<div class="mensaje"><p><strong>Convocatoria del ' + c.semestre + " abierta.</strong></p><p>Recibe postulaciones hasta el " + fechaLarga(c.cierra) + ". Se puede enviar una sola por convocatoria.</p></div>" +
+      '<section class="pila"><h2>¿Cuándo puedes trabajar?</h2><p class="subtitulo">Marca las horas en que podrías cubrir turnos durante el semestre.</p>' +
+      cuadricula(ejemplo, "Disponibilidad semanal") + '<p class="medidor__texto">Marcaste ' + horas(horasDeBloques(ejemplo)) + " por semana en " + ejemplo.length + " bloques.</p></section>" +
+      '<section class="pila"><h2>¿En qué laboratorios te interesa trabajar?</h2><p class="subtitulo">Elige al menos uno.</p><ul class="personas">' + labs + "</ul></section>" +
+      '<div class="acciones">' + botonM("Enviar postulación") + "</div>" +
+      '<section class="pila"><h2>Después de enviarla</h2><ol class="pasos"><li>La Coordinación de Soporte revisa tu postulación.</li><li>Si te preseleccionan, te avisamos la fecha de la entrevista.</li>' +
+      "<li>Te avisamos el resultado. Si te admiten, verás tu categoría y tu tope de horas por semana.</li></ol></section></div>" };
+  }
+
+  /* ---------- Asistente: mis turnos, ofertas, máquinas (CU-07, CU-08, CU-12, CU-13) ---------- */
+
+  function vMisTurnos() {
+    var id = estado.usuario.asistente || "a1", a = asistente(id), mt = M.misTurnos, p = mt.pendiente;
+    var html = '<div class="pila-l">' + avisoMaqueta() +
+      '<section class="pila"><h2>Por aceptar</h2><ul class="lista"><li><strong>' + mayus(franjaTexto(p.fecha, p.ini, p.fin)) + "</strong><small>" + lab(p.lab).nombre +
+      ". Te lo asignaron fuera de la disponibilidad que declaraste; si no lo aceptas antes de que empiece, se descarta.</small>" +
+      '<div class="acciones" style="margin-top:10px">' + botonM("Aceptar") + botonConfirmar("Rechazar", "boton--secundario", "¿Rechazar este turno?", "El turno se descarta y la coordinación del laboratorio tendrá que asignarlo a otra persona. No se puede deshacer.", "Rechazar el turno") + "</div></li></ul></section>";
+    [lunesDe(D.HOY.fecha), sumarDias(lunesDe(D.HOY.fecha), 7)].forEach(function (lunes) {
+      var fin = sumarDias(lunes, 7);
+      var ts = D.turnos.filter(function (t) { return t.asistente === id && t.fecha >= lunes && t.fecha < fin; })
+        .sort(function (x, y) { return x.fecha < y.fecha ? -1 : x.fecha > y.fecha ? 1 : x.ini - y.ini; });
+      html += '<section class="pila"><h2>Semana del ' + fechaCorta(lunes) + '</h2><p class="medidor__texto">' + horas(minutos(ts)) + " programadas de tus " + horas(a.topeMin) + '.</p><ul class="lista">' +
+        ts.map(function (t) {
+          var falta = minutosHasta(t.fecha, t.ini);
+          var ofrecido = t.fecha === mt.ofrecido.fecha && t.ini === mt.ofrecido.ini;
+          var detalle, accion = "";
+          if (t.estado === "EN_CURSO") detalle = etiqueta("En curso");
+          else if (minutosHasta(t.fecha, t.fin) <= 0) detalle = etiqueta("Cubierto", "suave");
+          else if (ofrecido) { detalle = etiqueta("Ofrecido: nadie lo ha tomado"); accion = botonM("Retirar la oferta", "boton--secundario"); }
+          else if (falta < 1440) detalle = '<small>Ya no se puede ofrecer: faltan menos de 24 horas.</small>';
+          else { detalle = ""; accion = botonM("Ofrecer a otro asistente", "boton--secundario"); }
+          return "<li><strong>" + mayus(franjaTexto(t.fecha, t.ini, t.fin)) + "</strong><small>" + lab(t.lab).nombre + "</small>" + detalle +
+            (accion ? '<div class="acciones" style="margin-top:10px">' + accion + "</div>" : "") + "</li>";
+        }).join("") + "</ul></section>";
+    });
+    return { titulo: "Mis turnos", html: html + "</div>" };
+  }
+
+  function vOfertas() {
+    var id = estado.usuario.asistente || "a1", a = asistente(id);
+    var items = M.ofertas.map(function (o) {
+      var total = minutos(turnosDeLaSemana(id, lunesDe(o.fecha))) + o.fin - o.ini;
+      var pasa = total > a.topeMin;
+      return "<li><strong>" + mayus(franjaTexto(o.fecha, o.ini, o.fin)) + "</strong><small>" + lab(o.lab).nombre + ". La ofrece " + asistente(o.de).nombre + "; vence el " + o.vence + ".</small>" +
+        '<p class="persona__estado persona__estado--' + (pasa ? "mal" : "bien") + '">' +
+        (pasa ? "Te dejaría en " + horas(total) + " esa semana y tu tope es de " + horas(a.topeMin) + ": no se podría aprobar." : "Quedarías con " + horas(total) + " de tus " + horas(a.topeMin) + " esa semana.") +
+        '</p><div class="acciones" style="margin-top:10px">' + botonM("Tomar este turno", "boton--secundario", pasa ? " disabled" : "") + "</div></li>";
+    }).join("");
+    return { titulo: "Ofertas", html: '<div class="pila-l">' + avisoMaqueta() +
+      '<p class="subtitulo">Turnos que otros asistentes de tus laboratorios ofrecen. Quien toma primero una oferta queda como candidato, y la coordinación del laboratorio la aprueba.</p><ul class="lista">' + items + "</ul></div>" };
+  }
+
+  function vReportarMaquina() {
+    var l = lab("c1");
+    return { titulo: "Reportar una máquina dañada", migas: '<a href="#/mi-turno">Mi turno</a> › <span aria-current="page">Reportar una máquina</span>', html: '<div class="pila-l">' + avisoMaqueta() +
+      '<p class="subtitulo">' + l.nombre + ", durante tu turno de hoy. Solo se pueden reportar máquinas del laboratorio de tu turno en curso.</p>" +
+      '<section class="pila"><h2>¿Cuál máquina?</h2>' + planoMaqueta(l, 7) + "</section>" +
+      '<section class="pila"><h2>¿Qué le pasa?</h2><div class="campo"><label for="m-motivo">Descripción del daño</label><textarea id="m-motivo">Se reinicia sola a los pocos minutos de encenderla.</textarea></div></section>' +
+      '<div class="mensaje mensaje--pendiente"><p><strong>C1-07 tiene 2 reservas en los próximos días.</strong></p><p>Al marcarla fuera de servicio, esas reservas se cancelan y se avisa a cada estudiante.</p></div>' +
+      '<div class="acciones">' + botonConfirmar("Marcar C1-07 fuera de servicio", "", "¿Marcar C1-07 fuera de servicio?", "Se cancelarán sus 2 reservas de los próximos días y se avisará a cada estudiante. La máquina vuelve a ofrecerse cuando se registre su reparación.", "Marcar fuera de servicio") + '<a class="boton boton--secundario" href="#/mi-turno">Volver</a></div></div>' };
+  }
+
+  function vRegistrarReparacion() {
+    var l = lab("c1");
+    return { titulo: "Registrar una reparación", migas: '<a href="#/mi-turno">Mi turno</a> › <span aria-current="page">Registrar una reparación</span>', html: '<div class="pila-l">' + avisoMaqueta() +
+      '<p class="subtitulo">Máquinas fuera de servicio en el ' + l.nombre + ". Al registrar la reparación, la máquina se vuelve a ofrecer para reservar.</p>" + listaDeDanos(l, true) + "</div>" };
+  }
+
+  /* ---------- Coordinación de laboratorio: cambios, cobertura, máquinas (CU-09, CU-16, CU-13) ---------- */
+
+  function vCambiosLab() {
+    var items = M.cambios.map(function (k) {
+      return "<li><strong>" + asistente(k.toma).nombre + " tomó el turno de " + asistente(k.oferta).nombre + "</strong><small>" + mayus(franjaTexto(k.fecha, k.ini, k.fin)) +
+        ". Lo tomó el " + fechaLarga(k.tomada) + ".</small>" +
+        (k.bloqueo ? '<div class="mensaje mensaje--error" style="margin-top:10px"><p>No se puede aprobar: ' + k.bloqueo + "</p></div>" : '<p class="persona__estado persona__estado--bien">' + k.revision + "</p>") +
+        '<div class="acciones" style="margin-top:10px">' + botonM("Aprobar", "boton--secundario", k.bloqueo ? " disabled" : "") + botonM("Rechazar", "boton--secundario") + "</div></li>";
+    }).join("");
+    return '<div class="pila-l">' + avisoMaqueta() +
+      '<p class="subtitulo">Al aprobar, el turno pasa a quien lo tomó. Antes se revisa otra vez que no choque con sus otros turnos ni pase su tope.</p><ul class="lista">' + items + "</ul></div>";
+  }
+
+  function vCoberturaLab(l) {
+    var C2 = M.cobertura;
+    var vacantes = C2.vacantes.map(function (v) {
+      return "<li><strong>" + mayus(franjaTexto(v.fecha, v.ini, v.fin)) + "</strong><small>" + v.motivo + " El laboratorio quedaría cerrado en esa franja.</small>" +
+        '<div class="acciones" style="margin-top:10px"><a class="boton boton--secundario" href="#/laboratorios/' + l.id + '/horario">Asignar en el horario</a></div></li>';
+    }).join("");
+    var noCubiertos = C2.noCubiertos.map(function (n) {
+      return "<li><strong>" + mayus(franjaTexto(n.fecha, n.ini, n.fin)) + "</strong><small>" + asistente(n.asistente).nombre + ". " + n.nota + "</small></li>";
+    }).join("");
+    var incompletas = C2.incompletas.map(function (m) {
+      return "<li><strong>" + asistente(m.asistente).nombre + ", " + franjaTexto(m.fecha, m.ini, m.fin) + "</strong><small>Marcó entrada a las " + m.entrada +
+        " y no marcó salida. Si no se regulariza antes del cierre del mes, esas horas no se pagan.</small>" +
+        '<div class="campos" style="margin-top:12px"><div class="campo"><label for="r-salida">Hora real de salida</label><select id="r-salida"><option>13:00</option><option>12:30</option><option>12:00</option></select></div>' +
+        '<div class="campo campo--ancho"><label for="r-motivo">Justificación</label><textarea id="r-motivo">Olvidó marcar la salida; la bitácora del laboratorio registra que salió a las 13:00.</textarea></div></div>' +
+        '<div class="acciones" style="margin-top:10px">' + botonM("Regularizar la marca") + "</div></li>";
+    }).join("");
+    return '<div class="pila-l">' + avisoMaqueta() +
+      '<div class="barra-semana__nav"><button class="icono-boton" data-accion="maqueta" aria-label="Semana anterior" title="Semana anterior">' + icono("atras") + "</button><strong>Semana del 23 al 29 de noviembre</strong>" +
+      '<button class="icono-boton" data-accion="maqueta" aria-label="Semana siguiente" title="Semana siguiente">' + icono("adelante") + "</button></div>" +
+      '<section class="pila"><h2>Turnos vacantes</h2><ul class="lista">' + vacantes + "</ul></section>" +
+      '<section class="pila"><h2>Turnos no cubiertos</h2><ul class="lista">' + noCubiertos + "</ul></section>" +
+      '<section class="pila"><h2>Marcas incompletas por regularizar</h2><ul class="lista">' + incompletas + "</ul></section></div>";
+  }
+
+  function vMaquinasLab(l) {
+    var enServicio = D.maquinasPorLaboratorio - l.fueraDeServicio.length;
+    return '<div class="pila-l">' + avisoMaqueta() +
+      '<div class="barra-semana"><p class="subtitulo">' + enServicio + " de " + D.maquinasPorLaboratorio + " máquinas en servicio.</p>" + botonM("Marcar una máquina fuera de servicio", "boton--secundario") + "</div>" +
+      planoMaqueta(l, null) + '<div class="leyenda"><span><i></i>En servicio</span><span><i class="danado"></i>Fuera de servicio</span></div>' +
+      '<section class="pila"><h2>Fuera de servicio</h2>' + listaDeDanos(l, true) + "</section></div>";
+  }
+
+  /* ---------- Coordinación de soporte (CU-01, CU-03, CU-04, CU-05, CU-15, CU-17, RF-02, RF-30) ---------- */
+
+  function seccionAdministracion() {
+    var filas = D.laboratorios.map(function (l) {
+      var coord = M.coordinadores[l.id];
+      return "<tr><td><strong>" + l.nombre + '</strong><span class="carne">Prefijo ' + l.prefijo + "</span></td><td>" + campusDe(l).nombre + "</td><td>" +
+        (coord ? coord : etiqueta("Sin coordinación", "alerta")) + '</td><td class="num">' + (D.maquinasPorLaboratorio - l.fueraDeServicio.length) + " de " + D.maquinasPorLaboratorio +
+        "</td><td>" + botonM("Editar", "boton--texto") + "</td></tr>";
+    }).join("");
+    return '<section class="pila"><div class="barra-semana"><h2>Administración</h2><div class="acciones">' + botonM("Agregar laboratorio", "boton--secundario") + botonM("Asignar coordinación", "boton--secundario") + "</div></div>" +
+      '<p class="medidor__texto">Vista de diseño: los botones de esta sección no ejecutan acciones.</p>' +
+      '<div class="tabla-marco"><table><caption class="visualmente-oculto">Laboratorios, coordinación y máquinas</caption><thead><tr><th scope="col">Laboratorio</th><th scope="col">Sede</th><th scope="col">Coordinación</th>' +
+      '<th scope="col" class="num">Máquinas en servicio</th><th scope="col"><span class="visualmente-oculto">Acciones</span></th></tr></thead><tbody>' + filas + "</tbody></table></div></section>";
+  }
+
+  var ESTADO_POSTULACION = {
+    POR_EVALUAR: ["Por evaluar", "alerta"], ENTREVISTA: ["Entrevista agendada", ""], ADMITIDA: ["Admitida", "suave"], RECHAZADA: ["Rechazada", "suave"]
+  };
+
+  function vSeleccion() {
+    var c = M.convocatoria;
+    var filas = M.postulaciones.map(function (p) {
+      var e = ESTADO_POSTULACION[p.estado];
+      return '<tr><td><a href="#/seleccion/postulaciones/' + p.id + '"><strong>' + esc(p.nombre) + '</strong></a><span class="carne">Carné ' + p.carne + "</span></td><td>" +
+        p.laboratorios.map(function (id) { return lab(id).nombre; }).join(", ") + '</td><td class="num">' + horas(horasDeBloques(p.bloques)) + "</td><td>" + fechaCorta(p.enviada) + "</td><td>" + etiqueta(e[0], e[1]) + "</td></tr>";
+    }).join("");
+    return { titulo: "Selección de asistentes", html: '<div class="pila-l">' + avisoMaqueta() +
+      '<div class="barra-semana"><div><h2>Convocatoria del ' + c.semestre + '</h2><p class="subtitulo">Abierta del ' + fechaCorta(c.abre) + " al " + fechaCorta(c.cierra) + ". " +
+      M.postulaciones.length + " postulaciones recibidas.</p></div>" + botonConfirmar("Cerrar la convocatoria", "boton--secundario", "¿Cerrar la convocatoria?", "Ya no se recibirán postulaciones para el " + c.semestre + ". Las que ya llegaron se siguen evaluando.", "Cerrar la convocatoria") + "</div>" +
+      '<div class="tabla-marco"><table><caption class="visualmente-oculto">Postulaciones</caption><thead><tr><th scope="col">Postulante</th><th scope="col">Laboratorios</th>' +
+      '<th scope="col" class="num">Disponibilidad por semana</th><th scope="col">Enviada</th><th scope="col">Estado</th></tr></thead><tbody>' + filas + "</tbody></table></div></div>" };
+  }
+
+  function vPostulacionDetalle(m) {
+    var p = M.postulaciones.filter(function (x) { return x.id === m[1]; })[0];
+    if (!p) return { titulo: "Postulación", html: vacioPendiente("Postulación no encontrada", "No existe una postulación con ese identificador.") };
+    var e = ESTADO_POSTULACION[p.estado], resuelta = p.estado === "ADMITIDA" || p.estado === "RECHAZADA";
+    var bloqueo = resuelta ? " disabled" : "";
+    var entrevista = p.entrevista || { fecha: "2026-11-27", hora: "09:00", con: "Marco Rojas" };
+    var decision = resuelta
+      ? '<div class="mensaje"><p><strong>Postulación resuelta: ' + e[0].toLowerCase() + ".</strong></p>" +
+        (p.estado === "ADMITIDA" ? "<p>Categoría " + p.categoria + ", tope de " + horas(p.topeMin) + " por semana. Ya aparece en Asistentes.</p>" : "<p>Puede volver a postularse en la próxima convocatoria.</p>") + "</div>"
+      : '<div class="dos-columnas"><div class="tarjeta"><h3>Admitir</h3><fieldset class="campo" style="border:0;padding:0;margin:0"><legend>Categoría</legend>' +
+        '<div class="acciones"><label class="opcion"><input type="radio" name="categoria" checked> A</label><label class="opcion"><input type="radio" name="categoria"> B</label></div></fieldset>' +
+        '<div class="campo"><label for="d-tope">Tope semanal (horas)</label><input id="d-tope" type="number" min="1" value="10"></div>' + botonM("Admitir a " + esc(p.nombre.split(" ")[0])) + "</div>" +
+        '<div class="tarjeta"><h3>Rechazar</h3><div class="campo"><label for="d-motivo">Motivo (lo verá el postulante)</label><textarea id="d-motivo">No hay cupo en los laboratorios elegidos para este semestre.</textarea></div>' +
+        botonConfirmar("Rechazar la postulación", "boton--secundario", "¿Rechazar la postulación de " + esc(p.nombre) + "?", "Se le avisará con el motivo escrito. Podrá postularse de nuevo en la próxima convocatoria.", "Rechazar la postulación") + "</div></div>";
+    return { titulo: esc(p.nombre), migas: '<a href="#/seleccion">Selección de asistentes</a> › <span aria-current="page">' + esc(p.nombre) + "</span>", html: '<div class="pila-l">' + avisoMaqueta() +
+      '<div class="barra-semana"><dl class="detalle"><dt>Carné</dt><dd>' + p.carne + "</dd><dt>Correo</dt><dd>" + p.correo + "</dd><dt>Enviada</dt><dd>" + fechaLarga(p.enviada) + "</dd><dt>Laboratorios</dt><dd>" +
+      p.laboratorios.map(function (id) { return lab(id).nombre; }).join(", ") + "</dd></dl>" + etiqueta(e[0], e[1]) + "</div>" +
+      '<section class="pila"><h2>Disponibilidad declarada</h2><p class="medidor__texto">' + horas(horasDeBloques(p.bloques)) + " por semana.</p>" + cuadricula(p.bloques, "Disponibilidad de " + esc(p.nombre)) + "</section>" +
+      '<section class="pila"><h2>Entrevista</h2><div class="campos"><div class="campo"><label for="e-fecha">Fecha</label><input id="e-fecha" type="date" value="' + entrevista.fecha + '"' + bloqueo + "></div>" +
+      '<div class="campo"><label for="e-hora">Hora</label><input id="e-hora" type="time" value="' + entrevista.hora + '"' + bloqueo + "></div>" +
+      '<div class="campo campo--ancho"><label for="e-con">Entrevistador</label><input id="e-con" value="' + entrevista.con + '"' + bloqueo + "></div>" +
+      '<div class="campo campo--ancho"><label for="e-notas">Notas</label><textarea id="e-notas"' + bloqueo + ">" + (resuelta ? "Entrevista realizada." : "") + "</textarea></div></div>" +
+      (resuelta ? "" : '<div class="acciones">' + botonM("Guardar la entrevista", "boton--secundario") + "</div>") + "</section>" +
+      '<section class="pila"><h2>Decisión</h2>' + decision + "</section></div>" };
+  }
+
+  function vAsistentes() {
+    var lunes = lunesDe(D.HOY.fecha);
+    var filas = D.asistentes.map(function (a) {
+      var prog = minutos(turnosDeLaSemana(a.id, lunes));
+      return '<tr><td><a href="#/asistentes/' + a.id + '"><strong>' + esc(a.nombre) + '</strong></a><span class="carne">Carné ' + a.carne + "</span></td><td>" + a.categoria +
+        '</td><td class="num">' + horas(a.topeMin) + '</td><td class="num">' + horas(prog) + "</td><td>" + laboratoriosDe(a.id) + "</td><td>" + etiqueta("Activo", "suave") + "</td></tr>";
+    }).join("");
+    return { titulo: "Asistentes", html: '<div class="pila-l">' + avisoMaqueta() +
+      '<p class="subtitulo">Asistentes del II semestre 2026. Las horas de esta semana incluyen los turnos pendientes de aceptar.</p>' +
+      '<div class="tabla-marco"><table><caption class="visualmente-oculto">Asistentes del semestre</caption><thead><tr><th scope="col">Asistente</th><th scope="col">Categoría</th>' +
+      '<th scope="col" class="num">Tope semanal</th><th scope="col" class="num">Esta semana</th><th scope="col">Laboratorios</th><th scope="col">Estado</th></tr></thead><tbody>' + filas + "</tbody></table></div></div>" };
+  }
+
+  function vAsistenteDetalle(m) {
+    var a = asistente(m[1]);
+    if (!a) return { titulo: "Asistente", html: vacioPendiente("Asistente no encontrado", "No existe un asistente con ese identificador.") };
+    var historial = (M.historialTopes[a.id] || [{ desde: "2026-08-03", minutos: a.topeMin }]).slice().reverse();
+    var futuros = D.turnos.filter(function (t) { return t.asistente === a.id && minutosHasta(t.fecha, t.ini) > 0; }).length;
+    var prog = minutos(turnosDeLaSemana(a.id, lunesDe(D.HOY.fecha)));
+    return { titulo: esc(a.nombre), migas: '<a href="#/asistentes">Asistentes</a> › <span aria-current="page">' + esc(a.nombre) + "</span>", html: '<div class="pila-l">' + avisoMaqueta() +
+      '<dl class="detalle"><dt>Carné</dt><dd>' + a.carne + "</dd><dt>Categoría</dt><dd>" + a.categoria + "</dd><dt>Tope actual</dt><dd>" + horas(a.topeMin) + " por semana</dd><dt>Esta semana</dt><dd>" +
+      horas(prog) + " programadas</dd><dt>Laboratorios</dt><dd>" + laboratoriosDe(a.id) + "</dd></dl>" +
+      '<section class="pila"><h2>Historial de topes</h2><div class="tabla-marco"><table><thead><tr><th scope="col">Vigente desde</th><th scope="col" class="num">Tope semanal</th></tr></thead><tbody>' +
+      historial.map(function (h, i) { return "<tr><td>" + fechaLarga(h.desde) + (i === 0 ? " " + etiqueta("Vigente", "suave") : "") + '</td><td class="num">' + horas(h.minutos) + "</td></tr>"; }).join("") +
+      "</tbody></table></div></section>" +
+      '<section class="pila"><h2>Corregir el tope</h2><p class="subtitulo">Úsalo cuando Becas fije un tope distinto. El historial se conserva.</p>' +
+      '<div class="campos"><div class="campo"><label for="t-horas">Nuevo tope (horas por semana)</label><input id="t-horas" type="number" min="1" value="' + a.topeMin / 60 + '"></div>' +
+      '<div class="campo"><label for="t-desde">Vigente desde</label><input id="t-desde" type="date" value="2026-11-30"></div></div>' +
+      '<div class="mensaje mensaje--pendiente"><p>Si el nuevo tope deja semanas futuras con más horas programadas, se avisa a la coordinación con los turnos afectados.</p></div>' +
+      '<div class="acciones">' + botonM("Guardar el nuevo tope") + "</div></section>" +
+      '<section class="pila zona-peligro"><h2>Terminar la asistencia</h2><p>' + esc(a.nombre) + " tiene " + futuros + " turnos futuros. Al darle de baja, esos turnos quedan vacantes, se avisa a la coordinación de cada laboratorio y se cancelan las reservas de esas franjas.</p>" +
+      '<div class="acciones">' + botonConfirmar("Dar de baja", "boton--peligro", "¿Dar de baja a " + esc(a.nombre) + "?", "Sus " + futuros + " turnos futuros quedarán vacantes y se cancelarán las reservas de esas franjas. No se puede deshacer.", "Dar de baja") + "</div></section></div>" };
+  }
+
+  function vTarifas() {
+    var vigente = D.tarifas[0];
+    var todas = [vigente].concat(M.historialTarifas);
+    var filas = todas.map(function (t, i) {
+      return "<tr><td>" + (t.vigenteHasta ? "Del " + fechaCorta(t.vigenteDesde) + " al " + fechaCorta(t.vigenteHasta) + " de " + t.vigenteHasta.slice(0, 4) : "Desde el " + fechaCorta(t.vigenteDesde) + " de " + t.vigenteDesde.slice(0, 4)) +
+        (i === 0 ? " " + etiqueta("Vigente", "suave") : "") + '</td><td class="num">' + dinero(t.porHoraCentimos.A) + '</td><td class="num">' + dinero(t.porHoraCentimos.B) + '</td><td class="num">' + t.porcentajeRecargo + " %</td></tr>";
+    }).join("");
+    return { titulo: "Tarifas", html: '<div class="pila-l">' + avisoMaqueta() +
+      '<section class="pila"><h2>Tarifas por hora</h2><div class="tabla-marco"><table><caption class="visualmente-oculto">Vigencias de tarifas</caption><thead><tr><th scope="col">Vigencia</th>' +
+      '<th scope="col" class="num">Categoría A</th><th scope="col" class="num">Categoría B</th><th scope="col" class="num">Recargo</th></tr></thead><tbody>' + filas + "</tbody></table></div>" +
+      '<p class="subtitulo">El recargo aplica a los turnos que empiezan a las 18:00 o después y a los de sábado y domingo. Los meses cerrados conservan las tarifas que usaron.</p></section>' +
+      '<section class="pila"><h2>Nueva vigencia</h2><div class="campos"><div class="campo campo--ancho"><label for="v-desde">Vigente desde</label><input id="v-desde" type="date" value="2027-02-08"></div>' +
+      '<div class="campo"><label for="v-a">Categoría A, por hora (₡)</label><input id="v-a" type="number" min="0" step="50" value="2250"></div>' +
+      '<div class="campo"><label for="v-b">Categoría B, por hora (₡)</label><input id="v-b" type="number" min="0" step="50" value="2700"></div>' +
+      '<div class="campo"><label for="v-r">Recargo (%)</label><input id="v-r" type="number" min="0" value="25"></div></div>' +
+      '<div class="mensaje mensaje--pendiente"><p>La vigencia actual terminará el día anterior. Una vigencia no puede empezar dentro de un mes ya cerrado.</p></div>' +
+      '<div class="acciones">' + botonM("Guardar la vigencia") + "</div></section></div>" };
+  }
+
+  function vUsoDeMaquinas() {
+    var semana = "2026-11-23", uso = M.uso[semana], previo = M.uso["2026-11-16"];
+    var barras = D.laboratorios.map(function (l) {
+      if (uso[l.id] === undefined) return '<div class="barra"><span class="barra__nombre">' + l.nombre + '</span><span class="medidor__texto">Sin datos esta semana</span><span></span></div>';
+      var p = Math.round(uso[l.id] * 100), dif = p - Math.round(previo[l.id] * 100);
+      return '<div class="barra"><span class="barra__nombre">' + l.nombre + '<small>Sede ' + campusDe(l).nombre + "</small></span>" +
+        '<span class="barra__pista" role="img" aria-label="' + p + ' por ciento de uso"><span class="barra__valor" style="width:' + p + '%"></span></span>' +
+        '<span class="barra__cifra">' + p + " %<small>" + (dif >= 0 ? "+" : "") + dif + (Math.abs(dif) === 1 ? " punto" : " puntos") + "</small></span></div>";
+    }).join("");
+    var filas = D.laboratorios.map(function (l) {
+      return "<tr><td>" + l.nombre + '</td><td class="num">' + (D.maquinasPorLaboratorio - l.fueraDeServicio.length) + '</td><td class="num">' +
+        (l.fueraDeServicio.length ? l.fueraDeServicio.map(function (n) { return codigoMaquina(l, n); }).join(", ") : "Ninguna") + "</td></tr>";
+    }).join("");
+    return { titulo: "Uso de máquinas", html: '<div class="pila-l">' + avisoMaqueta() +
+      '<div class="barra-semana__nav"><button class="icono-boton" data-accion="maqueta" aria-label="Semana anterior" title="Semana anterior">' + icono("atras") + "</button><strong>Semana del 23 al 29 de noviembre</strong>" +
+      '<button class="icono-boton" data-accion="maqueta" aria-label="Semana siguiente" title="Semana siguiente">' + icono("adelante") + "</button></div>" +
+      '<section class="pila"><h2>Uso por laboratorio</h2><p class="subtitulo">Horas reservadas en que el estudiante se presentó, entre las horas que el laboratorio estuvo abierto por sus máquinas en servicio. Debajo de cada porcentaje, la diferencia con la semana anterior.</p>' +
+      '<div class="barras">' + barras + '</div><p class="medidor__texto">Datos al cierre del domingo 29 de noviembre. Fuente: reservas en que el estudiante confirmó su presentación.</p></section>' +
+      '<section class="pila"><h2>Máquinas fuera de servicio</h2><div class="tabla-marco"><table><thead><tr><th scope="col">Laboratorio</th><th scope="col" class="num">En servicio</th>' +
+      '<th scope="col" class="num">Fuera de servicio</th></tr></thead><tbody>' + filas + "</tbody></table></div></section></div>" };
+  }
+
+  var temporizadorAviso = null;
+  function avisoFlotante(texto) {
+    var el = document.getElementById("aviso-flotante");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "aviso-flotante"; el.className = "aviso-flotante"; el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = texto; el.hidden = false;
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(function () { el.hidden = true; }, 2800);
+  }
+
   /* ================= Otras vistas ================= */
 
   function vacioPendiente(titulo, texto) {
@@ -877,6 +1232,22 @@
         estado.escenario = el.value; anunciar("Escenario: " + el.options[el.selectedIndex].text); return;
       case "ir":
         ir(el.getAttribute("data-ruta")); return;
+      case "maqueta-confirmar":
+        estado.maquetaModal = { titulo: el.getAttribute("data-titulo"), cuerpo: el.getAttribute("data-cuerpo"), confirmar: el.getAttribute("data-confirmar") };
+        render(); enfocar('[data-accion="maqueta-volver"]'); return;
+      case "maqueta-cerrar":
+        if (ev.target !== el) return;
+        estado.maquetaModal = null; render(); return;
+      case "maqueta-volver":
+        estado.maquetaModal = null; render(); return;
+      case "maqueta-confirmado":
+        estado.maquetaModal = null; render();
+        avisoFlotante("Vista de diseño: esta acción no se ejecuta en el prototipo.");
+        return;
+      case "maqueta":
+        // Pantallas fuera del núcleo: se ven como en la versión final, pero no ejecutan acciones.
+        avisoFlotante("Vista de diseño: esta acción no se ejecuta en el prototipo.");
+        return;
 
       // Reservar
       case "sede":
@@ -1010,7 +1381,8 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (estado.reserva.confirmar) { estado.reserva.confirmar = false; render(); }
+    if (estado.maquetaModal) { estado.maquetaModal = null; render(); }
+    else if (estado.reserva.confirmar) { estado.reserva.confirmar = false; render(); }
     else if (estado.cierres.confirmar) { estado.cierres.confirmar = false; render(); }
     else if (estado.horario.panel) { estado.horario.panel = null; render(); }
   });
